@@ -1,0 +1,50 @@
+qué es la atención (attention) y por qué fue tan importante en los Transformers
+diferencia entre atención causal y atención bidireccional
+qué es RoPE y qué problema resuelve frente a embeddings de posición aprendidos
+qué ventaja tiene SwiGLU frente a activaciones más simples como ReLU
+qué hace RMSNorm y por qué se prefiere sobre LayerNorm
+qué es la ventana de contexto y qué pasa si se supera
+diferencia entre un modelo denso y un modelo Mixture of Experts (MoE)
+cómo se compara el entrenamiento de DeepSeek-R1 con un modelo tradicional
+qué significa que un modelo sea de pesos abiertos frente a open source real
+qué es el tokenizador BPE y por qué importa para idiomas distintos del inglés
+cómo implementar un bucle de entrenamiento básico en PyTorch
+qué es el warmup del learning rate y por qué se usa casi siempre
+qué significa que un modelo alucine y por qué ocurre
+qué papel juega la caché KV al generar texto
+diferencia entre preentrenamiento ajuste fino (SFT) y RLHF
+cómo funciona el gradient clipping y por qué es necesario
+qué es el mixed precision training (bf16/fp16) y qué ventaja da
+cómo se comparan arquitecturas MoE frente a arquitecturas densas en la práctica
+qué es un checkpoint y por qué hay que protegerlo durante el entrenamiento
+cómo tokeniza distinto el mismo texto en español frente a en inglés
+qué es la perplejidad y cómo se usa para medir un modelo de lenguaje
+diferencia entre modelos decoder-only y modelos encoder-decoder
+cómo se implementa la generación de texto token a token en código
+qué son los embeddings y cómo representan el significado de las palabras
+por qué los modelos grandes generalizan mejor que los pequeños en general
+diferencia entre tokenización a nivel de palabra subpalabra y carácter
+por qué el weight tying comparte los pesos entre el embedding y la capa de salida
+qué es la temperatura al generar texto y cómo afecta a la aleatoriedad
+qué es el top-k sampling y en qué se diferencia del top-p (nucleus sampling)
+cómo funciona el beam search frente al muestreo aleatorio en generación de texto
+qué es el overfitting en el contexto del ajuste fino y cómo se detecta
+diferencia entre un modelo base y un modelo instruct o chat
+qué es el few-shot learning y en qué se diferencia del ajuste fino
+qué es un adaptador LoRA y qué ventaja de memoria ofrece frente al ajuste fino completo
+cómo se mide la calidad de un dataset de ajuste fino antes de entrenar con él
+qué son las leyes de escala (scaling laws) en el entrenamiento de LLMs
+por qué el tamaño del corpus y el número de parámetros deben crecer de forma proporcionada
+qué es la cuantización de un modelo y qué compromiso implica
+diferencia entre precisión fp32 fp16 y bf16 en el entrenamiento
+qué es el gradient accumulation y qué problema práctico resuelve
+cómo afecta el tamaño del batch al ruido del gradiente durante el entrenamiento
+qué es un dataset de validación y por qué se reserva aparte del de entrenamiento
+diferencia entre un dataset sintético generado por IA y uno anotado por humanos
+qué riesgos tiene entrenar con datos generados por otro LLM sin verificar
+cómo se decide cuántas épocas de ajuste fino son razonables para un dataset pequeño
+qué es el catastrophic forgetting al encadenar rondas de ajuste fino
+por qué se recomienda un learning rate mucho más bajo en el ajuste fino que en el preentrenamiento
+qué es el formato ChatML y para qué sirven los tokens especiales de inicio y fin de turno
+qué es el data leakage entre el conjunto de entrenamiento y el de evaluación
+qué papel juega la deduplicación del corpus en la calidad final de un modelo

@@ -1,0 +1,1491 @@
+P: ¿Cuál es la diferencia entre una lista y una tupla en Python?
+THOUGHT:
+1. Ambas son secuencias ordenadas que pueden contener elementos de cualquier tipo.
+2. La diferencia clave es la mutabilidad: una lista se puede modificar después de
+   crearse (añadir, quitar, cambiar elementos); una tupla no.
+3. Por ser inmutable, una tupla se puede usar como clave de diccionario o elemento
+   de un set; una lista no, porque esas estructuras requieren elementos hashables.
+4. Las tuplas también suelen usarse para datos que no deberían cambiar, como
+   coordenadas (x, y), y son ligeramente más rápidas de crear y recorrer.
+R: Una lista (`[1, 2, 3]`) es mutable: se puede modificar después de crearla. Una
+tupla (`(1, 2, 3)`) es inmutable: una vez creada, no se puede cambiar. Por eso las
+tuplas se pueden usar como claves de diccionario y las listas no. Usa listas cuando
+la colección vaya a cambiar, y tuplas para datos fijos o para agrupar valores
+relacionados que no deben modificarse.
+---
+
+P: ¿Cómo funciona un bucle for en Python y en qué se diferencia de un while?
+THOUGHT:
+1. Un for en Python itera sobre los elementos de un iterable (lista, rango, string,
+   etc.) directamente, sin necesidad de gestionar un contador manualmente.
+2. Un while repite un bloque mientras una condición sea verdadera, y requiere que
+   el propio código actualice esa condición en cada vuelta para no ser infinito.
+3. El for es la opción natural cuando se sabe de antemano sobre qué colección se
+   itera; el while conviene cuando la condición de parada depende de algo que se
+   calcula durante el propio bucle (por ejemplo, esperar a que el usuario escriba
+   "salir").
+R: `for elemento in coleccion:` recorre automáticamente cada elemento de una
+colección. `while condicion:` repite el bloque mientras la condición sea
+verdadera, y hay que encargarse de que esa condición cambie dentro del bucle o
+nunca terminará. Usa for cuando sepas qué vas a recorrer; usa while cuando la
+condición de parada dependa de algo que se decide sobre la marcha.
+---
+
+P: Escribe una función en Python que reciba una lista de números y devuelva el promedio.
+THOUGHT:
+1. El promedio es la suma de todos los elementos dividida entre la cantidad de
+   elementos.
+2. Hay que contemplar el caso de lista vacía, porque dividir entre cero lanzaría
+   un ZeroDivisionError.
+3. Python tiene la función incorporada sum() para sumar y len() para contar, así
+   que no hace falta escribir un bucle manual.
+R: def promedio(numeros):
+    if not numeros:
+        return 0
+    return sum(numeros) / len(numeros)
+Esta función usa sum() y len(), que son más rápidas y legibles que sumar con un
+bucle manual, y devuelve 0 si la lista está vacía en vez de fallar con un error.
+---
+
+P: ¿Qué es un argumento por defecto en una función de Python?
+THOUGHT:
+1. Un argumento por defecto es un valor que se usa automáticamente si quien llama
+   a la función no proporciona ese argumento.
+2. Se define con la sintaxis `def funcion(parametro=valor_por_defecto):`.
+3. Permite llamar a la función de forma más flexible: con todos los argumentos, o
+   solo con los obligatorios, dejando el resto en su valor habitual.
+R: Es un valor que un parámetro toma automáticamente si no se especifica al
+llamar a la función. Por ejemplo, `def saludar(nombre, saludo="Hola"):` permite
+llamar a `saludar("Ana")` (usa "Hola" por defecto) o `saludar("Ana", "Buenas")`
+(sobrescribe el valor por defecto). Los parámetros con valor por defecto deben ir
+después de los que no lo tienen.
+---
+
+P: ¿Qué hace el operador `%` en Python?
+THOUGHT:
+1. El operador % calcula el resto de una división entera (módulo).
+2. Por ejemplo, 7 % 2 es 1, porque 7 dividido entre 2 da 3 con resto 1.
+3. Se usa mucho para comprobar si un número es par o impar (n % 2 == 0), o para
+   hacer que un contador "dé la vuelta" dentro de un rango (i % longitud).
+R: `%` devuelve el resto de una división entera. `7 % 2` da `1`. Un uso muy común
+es comprobar paridad: `if n % 2 == 0:` significa "si n es par". También se usa
+para recorrer una lista de forma cíclica: `lista[i % len(lista)]` nunca se sale
+de rango, por grande que sea i.
+---
+
+P: ¿Cuándo debería usar un diccionario en vez de una lista?
+THOUGHT:
+1. Una lista accede a los elementos por posición numérica (índice).
+2. Un diccionario accede a los elementos por una clave elegida (texto, número,
+   cualquier tipo hashable), no por posición.
+3. Si necesito buscar algo por un identificador significativo (un nombre, un id),
+   un diccionario da acceso directo en tiempo constante, sin recorrer toda la
+   colección comparando uno por uno.
+4. Si solo necesito una secuencia ordenada de elementos sin un identificador
+   propio para cada uno, una lista es más simple y apropiada.
+R: Usa un diccionario cuando necesites buscar valores por una clave significativa
+(por ejemplo, `precios["manzana"]` en vez de recorrer una lista buscando
+"manzana"). El acceso por clave en un diccionario es mucho más rápido que buscar
+en una lista, porque no hace falta recorrerla elemento a elemento. Usa una lista
+cuando el orden importa y no necesitas identificar cada elemento por un nombre.
+---
+
+P: ¿Qué es un set en Python y para qué sirve?
+THOUGHT:
+1. Un set es una colección desordenada de elementos únicos: no permite
+   duplicados.
+2. Comprobar si un elemento está en un set es mucho más rápido que comprobarlo en
+   una lista, especialmente con muchos elementos.
+3. Es muy útil para eliminar duplicados de una colección, o para operaciones de
+   conjuntos (unión, intersección, diferencia).
+R: Un set es como una lista pero sin elementos repetidos y sin orden garantizado.
+`set([1, 2, 2, 3])` da `{1, 2, 3}`. Sirve para quitar duplicados rápidamente
+(`list(set(mi_lista))`), para comprobar pertenencia de forma muy eficiente
+(`x in mi_set`), y para operaciones matemáticas de conjuntos como
+`a & b` (intersección) o `a | b` (unión).
+---
+
+P: Implementa una pila (stack) simple en Python usando una lista.
+THOUGHT:
+1. Una pila sigue el principio LIFO (Last In, First Out): el último elemento que
+   entra es el primero que sale.
+2. Una lista de Python ya soporta esto de forma natural: append() añade al final,
+   y pop() sin argumentos quita y devuelve el último elemento.
+3. Conviene añadir un método para comprobar si la pila está vacía, y para mirar
+   el elemento superior sin sacarlo (peek).
+R: class Pila:
+    def __init__(self):
+        self.elementos = []
+    def apilar(self, valor):
+        self.elementos.append(valor)
+    def desapilar(self):
+        if self.esta_vacia():
+            return None
+        return self.elementos.pop()
+    def ver_tope(self):
+        return self.elementos[-1] if not self.esta_vacia() else None
+    def esta_vacia(self):
+        return len(self.elementos) == 0
+append() y pop() de una lista de Python ya funcionan como una pila real,
+porque ambos operan sobre el final de la lista.
+---
+
+P: ¿Qué es una list comprehension y por qué se prefiere sobre un bucle for equivalente?
+THOUGHT:
+1. Una list comprehension construye una lista nueva a partir de una expresión
+   aplicada a cada elemento de un iterable, en una sola línea.
+2. La forma equivalente con un bucle for necesita crear una lista vacía, y luego
+   usar append() en cada vuelta -- más líneas para el mismo resultado.
+3. Las list comprehensions suelen ser algo más rápidas en Python, porque están
+   optimizadas internamente, y muchos programadores las consideran más legibles
+   una vez te acostumbras a la sintaxis.
+4. También admiten una condición opcional para filtrar elementos.
+R: `[x**2 for x in range(10)]` crea la lista de los cuadrados de 0 a 9 en una
+línea, en vez de:
+resultado = []
+for x in range(10):
+    resultado.append(x**2)
+Se puede añadir una condición: `[x for x in numeros if x % 2 == 0]` da solo los
+elementos pares. Son más concisas y, en la mayoría de casos, algo más rápidas
+que el bucle equivalente con append().
+---
+
+P: ¿Cómo se recorre un diccionario en Python obteniendo clave y valor a la vez?
+THOUGHT:
+1. Un diccionario tiene el método .items(), que devuelve pares (clave, valor).
+2. Se puede desempaquetar cada par directamente en las variables del for.
+3. Si solo se necesitan las claves, basta con iterar el diccionario directamente
+   (equivalente a .keys()); si solo se necesitan los valores, se usa .values().
+R: precios = {"manzana": 0.5, "pan": 1.2}
+for producto, precio in precios.items():
+    print(f"{producto} cuesta {precio}")
+.items() da pares (clave, valor) que se desempaquetan directamente en el for.
+Si solo necesitas las claves, `for producto in precios:` ya es suficiente.
+---
+
+P: ¿Qué es una clase y qué es una instancia en Python?
+THOUGHT:
+1. Una clase es una plantilla o molde que define qué atributos y comportamientos
+   (métodos) tendrán los objetos creados a partir de ella.
+2. Una instancia es un objeto concreto creado a partir de esa clase, con sus
+   propios valores para los atributos definidos.
+3. El método __init__ se ejecuta automáticamente al crear una instancia, y sirve
+   para inicializar sus atributos.
+R: Una clase es la definición general (`class Perro:`), como un plano. Una
+instancia es un objeto concreto construido a partir de ese plano
+(`mi_perro = Perro("Toby")`). Cada instancia tiene sus propios valores: dos
+instancias de la misma clase pueden tener atributos distintos, aunque compartan
+la misma estructura y los mismos métodos definidos en la clase.
+---
+
+P: Explica la herencia en programación orientada a objetos con un ejemplo en Python.
+THOUGHT:
+1. La herencia permite que una clase (subclase) reutilice atributos y métodos de
+   otra clase ya existente (superclase), sin tener que reescribirlos.
+2. La subclase puede añadir métodos nuevos, o sobrescribir los heredados para dar
+   un comportamiento distinto.
+3. Es útil cuando varias clases comparten comportamiento común, pero cada una
+   también tiene particularidades propias.
+R: class Animal:
+    def __init__(self, nombre):
+        self.nombre = nombre
+    def hacer_sonido(self):
+        return "..."
+class Perro(Animal):
+    def hacer_sonido(self):
+        return "Guau"
+Perro hereda de Animal, así que ya tiene el atributo nombre sin redefinirlo, pero
+sobrescribe hacer_sonido() para dar su propio comportamiento. Esto evita repetir
+código común entre clases relacionadas.
+---
+
+P: ¿Qué son los métodos mágicos (dunder methods) en Python? Da un ejemplo.
+THOUGHT:
+1. Son métodos con nombres especiales, rodeados de doble guion bajo, que Python
+   llama automáticamente en situaciones concretas (no se llaman directamente a
+   mano).
+2. __init__ se llama al crear una instancia; __str__ se llama al convertir el
+   objeto a texto (por ejemplo con print()); __len__ se llama con len(objeto).
+3. Permiten que los objetos propios se comporten de forma coherente con las
+   operaciones nativas del lenguaje.
+R: Son métodos con nombre reservado (`__init__`, `__str__`, `__len__`, etc.) que
+Python invoca automáticamente en ciertas situaciones, no algo que se llame a
+mano. Por ejemplo:
+class Libro:
+    def __init__(self, titulo):
+        self.titulo = titulo
+    def __str__(self):
+        return f"Libro: {self.titulo}"
+print(Libro("Don Quijote")) usa __str__ automáticamente y muestra
+"Libro: Don Quijote" en vez de una representación genérica del objeto.
+---
+
+P: ¿Qué diferencia hay entre composición y herencia, y cuándo conviene cada una?
+THOUGHT:
+1. La herencia establece una relación "es un" (un Perro ES UN Animal): la
+   subclase hereda toda la estructura de la superclase.
+2. La composición establece una relación "tiene un" (un Coche TIENE UN Motor):
+   una clase contiene una instancia de otra como atributo, en vez de heredar de
+   ella.
+3. La herencia puede volverse rígida si se abusa de ella (jerarquías profundas
+   difíciles de modificar); la composición suele ser más flexible, porque se
+   pueden combinar piezas independientes sin atarlas a una jerarquía fija.
+4. Una guía práctica común es "preferir composición sobre herencia" quando la
+   relación no es claramente un caso genuino de "es un tipo de".
+R: Herencia = "es un" (Perro hereda de Animal porque un perro ES un animal).
+Composición = "tiene un" (un Coche TIENE un Motor, como atributo, no hereda de
+él). La composición suele ser más flexible: puedes cambiar el motor sin tocar la
+clase Coche. Usa herencia cuando exista una relación genuina de tipo; usa
+composición cuando una clase simplemente necesite usar la funcionalidad de otra.
+---
+
+P: ¿Qué es la encapsulación y cómo se aplica en Python?
+THOUGHT:
+1. La encapsulación consiste en ocultar los detalles internos de una clase y
+   exponer solo lo necesario a través de una interfaz controlada.
+2. Python no tiene atributos verdaderamente privados como otros lenguajes, pero
+   usa una convención: un guion bajo (_atributo) indica "uso interno, no lo
+   toques desde fuera", y doble guion bajo (__atributo) activa un mecanismo de
+   renombrado que dificulta el acceso accidental.
+3. El objetivo es que el código externo interactúe con la clase a través de sus
+   métodos públicos, no manipulando sus atributos internos directamente.
+R: Es ocultar los detalles internos de una clase, exponiendo solo lo necesario.
+En Python es por convención, no por bloqueo real: `self._saldo` sugiere "no lo
+uses desde fuera de la clase", y `self.__saldo` activa un renombrado interno que
+lo hace más difícil de acceder por accidente. Se prefiere ofrecer métodos como
+`depositar()` o `consultar_saldo()` en vez de dejar que el código externo
+modifique el atributo directamente.
+---
+
+P: Explica cómo funciona la búsqueda binaria y por qué es más rápida que una búsqueda lineal.
+THOUGHT:
+1. La búsqueda binaria requiere que la lista esté ordenada de antemano.
+2. Compara el elemento buscado con el valor central de la lista: si es igual, lo
+   encontró; si es menor, repite la búsqueda solo en la mitad izquierda; si es
+   mayor, solo en la mitad derecha.
+3. Al descartar la mitad de las opciones restantes en cada paso, el número de
+   comparaciones necesarias crece muy lentamente (logarítmicamente) según crece
+   la lista, en vez de crecer al mismo ritmo que la lista (lineal).
+4. Una búsqueda lineal, en cambio, revisa los elementos uno por uno desde el
+   principio, en el peor caso mirando la lista entera.
+R: La búsqueda binaria mira el elemento central de una lista ordenada: si
+coincide, termina; si el buscado es menor, repite en la mitad izquierda; si es
+mayor, en la mitad derecha. Al descartar la mitad de las opciones en cada paso,
+encuentra el elemento en O(log n) comparaciones en vez de O(n) de una búsqueda
+lineal -- en una lista de un millón de elementos, son como máximo 20
+comparaciones en vez de hasta un millón. La condición imprescindible es que la
+lista esté ordenada de antemano.
+---
+
+P: ¿Qué es la recursión? Explica con el ejemplo del factorial.
+THOUGHT:
+1. La recursión es cuando una función se llama a sí misma para resolver una
+   versión más pequeña del mismo problema.
+2. Necesita un caso base que detenga las llamadas (si no, se llamaría a sí misma
+   infinitamente hasta agotar la memoria).
+3. El factorial de n es n multiplicado por el factorial de (n-1), con el caso
+   base de que el factorial de 0 o 1 es 1.
+R: def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+factorial(5) llama a factorial(4), que llama a factorial(3), y así hasta llegar
+al caso base factorial(1) = 1. Entonces las llamadas se resuelven "hacia atrás":
+1, luego 2*1=2, luego 3*2=6, luego 4*6=24, luego 5*24=120. El caso base
+(n <= 1) es imprescindible para que la recursión termine.
+---
+
+P: ¿Qué significa la notación Big-O y qué diferencia hay entre O(n) y O(n²)?
+THOUGHT:
+1. Big-O describe cómo crece el tiempo (o memoria) que necesita un algoritmo a
+   medida que crece el tamaño de la entrada, sin depender de detalles concretos
+   del hardware.
+2. O(n) significa que el tiempo crece proporcionalmente al tamaño de la entrada:
+   el doble de datos, el doble de tiempo aproximadamente.
+3. O(n²) significa que el tiempo crece con el cuadrado del tamaño: el doble de
+   datos, cuatro veces más tiempo -- típico de algoritmos con un bucle anidado
+   dentro de otro bucle sobre los mismos datos.
+4. Para entradas pequeñas la diferencia puede no notarse, pero con datos grandes
+   un algoritmo O(n²) se vuelve mucho más lento que uno O(n).
+R: Big-O describe cómo escala el tiempo de ejecución según crece el tamaño de
+los datos de entrada. O(n) es crecimiento lineal: recorrer una lista una vez.
+O(n²) es crecimiento cuadrático: típico de comparar cada elemento con todos los
+demás (un bucle for dentro de otro). Con 1.000 elementos, O(n) hace del orden
+de 1.000 operaciones; O(n²) hace del orden de 1.000.000 -- la diferencia se
+vuelve enorme cuanto más grandes son los datos.
+---
+
+P: ¿Qué es la memoización y cómo mejora el rendimiento de funciones recursivas?
+THOUGHT:
+1. La memoización consiste en guardar (cachear) los resultados de llamadas ya
+   calculadas, para no tener que recalcularlas si se piden de nuevo con los
+   mismos argumentos.
+2. Es especialmente útil en recursión cuando el mismo subproblema se calcula
+   muchas veces -- el ejemplo clásico es Fibonacci recursivo sin memoización,
+   que recalcula los mismos valores exponencialmente muchas veces.
+3. En Python, el decorador functools.lru_cache aplica memoización a una función
+   sin tener que escribir el caché manualmente.
+R: from functools import lru_cache
+@lru_cache(maxsize=None)
+def fibonacci(n):
+    if n <= 1:
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
+Sin memoización, fibonacci(30) recalcula fibonacci(2) millones de veces porque
+las llamadas se solapan. Con @lru_cache, cada resultado se calcula una sola vez
+y se reutiliza, pasando de un tiempo exponencial a uno lineal.
+---
+
+P: Explica la técnica de "dos punteros" con un ejemplo práctico.
+THOUGHT:
+1. La técnica de dos punteros usa dos índices que recorren una estructura
+   (normalmente una lista ordenada) desde posiciones distintas, moviéndose según
+   una condición, en vez de comparar cada elemento con todos los demás.
+2. Un caso típico: encontrar dos números en una lista ordenada que sumen un
+   valor objetivo. Un puntero empieza al principio, otro al final.
+3. Si la suma actual es menor que el objetivo, se avanza el puntero izquierdo
+   (para aumentar la suma); si es mayor, se retrocede el derecho (para
+   reducirla); si coincide, se encontró la pareja.
+4. Esto evita comparar cada par posible (que sería O(n²)) y resuelve el problema
+   en una sola pasada, O(n).
+R: def dos_suman(lista_ordenada, objetivo):
+    izq, der = 0, len(lista_ordenada) - 1
+    while izq < der:
+        suma = lista_ordenada[izq] + lista_ordenada[der]
+        if suma == objetivo:
+            return (lista_ordenada[izq], lista_ordenada[der])
+        elif suma < objetivo:
+            izq += 1
+        else:
+            der -= 1
+    return None
+Con dos punteros moviéndose uno hacia el otro, se recorre la lista una sola vez
+en vez de comparar cada par posible, bajando de O(n²) a O(n).
+---
+
+P: ¿Cómo funciona el algoritmo de ordenamiento burbuja (bubble sort)?
+THOUGHT:
+1. Bubble sort recorre la lista comparando cada par de elementos adyacentes, y
+   los intercambia si están en el orden incorrecto.
+2. Tras una pasada completa, el elemento más grande "burbujea" hasta el final de
+   la lista.
+3. Se repiten las pasadas hasta que ya no hace falta ningún intercambio, momento
+   en el que la lista queda ordenada.
+4. Es sencillo de entender pero ineficiente para listas grandes, O(n²) en el
+   peor caso, porque compara muchos pares innecesariamente.
+R: def bubble_sort(lista):
+    n = len(lista)
+    for i in range(n):
+        for j in range(n - i - 1):
+            if lista[j] > lista[j + 1]:
+                lista[j], lista[j + 1] = lista[j + 1], lista[j]
+    return lista
+En cada pasada, el elemento más grande no colocado "burbujea" hasta su posición
+final. Es fácil de entender pero poco eficiente (O(n²)); para listas grandes,
+algoritmos como quicksort o el sorted() incorporado de Python son mucho mejores.
+---
+
+P: ¿Cómo se manejan errores en Python con try/except? Da un ejemplo.
+THOUGHT:
+1. El bloque try contiene el código que podría fallar; el bloque except captura
+   el error si ocurre, evitando que el programa se detenga abruptamente.
+2. Es buena práctica capturar el tipo de excepción específico esperado (por
+   ejemplo, ZeroDivisionError), no un except genérico que oculte cualquier
+   error inesperado.
+3. Se puede añadir un bloque finally que se ejecuta siempre, haya habido error o
+   no -- útil para liberar recursos como archivos abiertos.
+R: try:
+    resultado = 10 / division
+except ZeroDivisionError:
+    print("No se puede dividir entre cero")
+    resultado = None
+Si division vale 0, en vez de que el programa termine con un error, se captura
+específicamente ZeroDivisionError y se maneja de forma controlada. Es mejor
+capturar la excepción concreta esperada que un `except:` genérico, que podría
+ocultar errores de programación distintos que sí convendría ver.
+---
+
+P: ¿Cuál es el famoso bug del argumento por defecto mutable en Python?
+THOUGHT:
+1. Los valores por defecto de una función se crean UNA sola vez, cuando se
+   define la función, no cada vez que se llama.
+2. Si el valor por defecto es un objeto mutable (como una lista), todas las
+   llamadas que no proporcionen ese argumento comparten el MISMO objeto.
+3. Si una llamada modifica esa lista (por ejemplo, con append), la modificación
+   persiste en llamadas futuras -- un comportamiento sorprendente si no se
+   conoce este detalle.
+4. La solución estándar es usar None como valor por defecto, y crear la lista
+   nueva dentro de la función si el argumento no se proporcionó.
+R: def agregar(item, lista=[]):
+    lista.append(item)
+    return lista
+def agregar(item, lista=None):
+    if lista is None:
+        lista = []
+    lista.append(item)
+    return lista
+En la versión incorrecta, cada llamada sin especificar 'lista' reutiliza la
+MISMA lista creada al definir la función, así que los elementos se van
+acumulando entre llamadas distintas de forma inesperada. La versión correcta
+crea una lista nueva en cada llamada que no reciba una explícita.
+---
+
+P: ¿Qué estrategia general sigues para depurar (debuggear) un programa que da un resultado incorrecto?
+THOUGHT:
+1. Primero, reproducir el error de forma consistente -- si no se puede reproducir,
+   es muy difícil confirmar si una corrección realmente lo arregló.
+2. Aislar la parte del código donde ocurre el problema, revisando el mensaje de
+   error completo (traceback) si lo hay, no solo la última línea.
+3. Inspeccionar el estado real de las variables en el punto sospechoso, con
+   print() o un depurador, en vez de asumir qué valor deberían tener.
+4. Comparar el valor esperado contra el valor real observado, paso a paso, hasta
+   encontrar el punto exacto donde ambos empiezan a divergir.
+5. Corregir la causa raíz, no solo el síntoma visible, y volver a probar el
+   mismo caso que falló al principio para confirmar que ya funciona.
+R: Reproduce el error de forma fiable primero. Lee el traceback completo, no
+solo la última línea. Inspecciona el valor real de las variables en el punto
+sospechoso (con print o un depurador) en vez de asumir qué deberían valer.
+Compara paso a paso el comportamiento esperado contra el observado hasta
+encontrar dónde diverge -- ese punto suele señalar la causa raíz. Corrige esa
+causa, no solo el síntoma, y vuelve a probar el caso original para confirmar.
+---
+
+P: ¿Qué diferencia hay entre un error de sintaxis y una excepción en tiempo de ejecución?
+THOUGHT:
+1. Un error de sintaxis (SyntaxError) ocurre cuando el código no respeta las
+   reglas gramaticales del lenguaje -- Python ni siquiera llega a ejecutar el
+   programa, lo detecta al intentar interpretarlo.
+2. Una excepción en tiempo de ejecución ocurre durante la ejecución del
+   programa, cuando el código es sintácticamente válido pero algo falla al
+   ejecutarlo (dividir entre cero, acceder a un índice fuera de rango, etc.).
+3. Los errores de sintaxis se detectan y corrigen antes de que el programa
+   pueda correr en absoluto; las excepciones dependen de los datos concretos
+   con los que se ejecuta el programa, y pueden no aparecer siempre.
+R: Un SyntaxError significa que el código está mal escrito según la gramática de
+Python (por ejemplo, olvidar los dos puntos tras un if) -- el programa ni
+siquiera arranca. Una excepción en tiempo de ejecución (como ZeroDivisionError
+o IndexError) ocurre mientras el programa ya sintácticamente válido se está
+ejecutando, normalmente por datos inesperados. Los errores de sintaxis se ven
+siempre al intentar ejecutar; las excepciones solo aparecen si el flujo de
+datos concreto las provoca.
+---
+
+P: ¿Para qué sirve la palabra clave assert en Python?
+THOUGHT:
+1. assert comprueba que una condición sea verdadera; si es falsa, lanza un
+   AssertionError inmediatamente, deteniendo el programa en ese punto.
+2. Se usa para verificar suposiciones internas del código durante el desarrollo
+   y las pruebas -- condiciones que "nunca deberían" ser falsas si el resto del
+   código es correcto.
+3. No debe usarse para validar datos de entrada de usuarios en producción,
+   porque los asserts se pueden desactivar globalmente al ejecutar Python de
+   forma optimizada, y porque un AssertionError no es un mensaje claro para
+   quien usa el programa.
+R: `assert condicion, "mensaje"` comprueba que la condición sea verdadera; si no
+lo es, lanza AssertionError con ese mensaje y detiene la ejecución ahí mismo.
+Se usa para verificar suposiciones internas durante el desarrollo, por ejemplo
+`assert len(resultado) > 0, "la lista no debería estar vacía aquí"`. No es
+apropiado para validar datos de un usuario final, porque los asserts se pueden
+desactivar y no dan un mensaje de error pensado para quien usa el programa.
+---
+
+P: ¿Qué son los f-strings en Python y por qué se prefieren para formatear texto?
+THOUGHT:
+1. Un f-string es un string con el prefijo f antes de las comillas, que permite
+   insertar expresiones de Python directamente dentro de llaves {}.
+2. Es más legible que concatenar strings con + o que usar el método .format(),
+   porque la variable aparece justo donde va a mostrarse en el texto final.
+3. También permite formateo numérico directo dentro de las llaves, como
+   redondear decimales.
+R: `f"Hola {nombre}, tienes {edad} años"` inserta el valor de las variables
+directamente en el texto. Es más claro que concatenar con +
+(`"Hola " + nombre + ", tienes " + str(edad) + " años"`) porque no hay que
+convertir tipos manualmente ni perder de vista dónde va cada variable. También
+admite formateo: `f"{precio:.2f}"` muestra el número con 2 decimales.
+---
+
+P: ¿Cómo se lee y se escribe un archivo de texto en Python de forma segura?
+THOUGHT:
+1. La forma recomendada es usar `with open(...) as f:`, porque el archivo se
+   cierra automáticamente al salir del bloque, incluso si ocurre un error
+   dentro de él.
+2. Sin `with`, hay que acordarse de llamar a f.close() manualmente, y si algo
+   falla antes de esa línea, el archivo podría quedar abierto.
+3. El modo "r" es para leer, "w" para escribir (sobrescribiendo el contenido
+   existente), y "a" para añadir al final sin borrar lo que ya había.
+R: with open("datos.txt", "r", encoding="utf-8") as f:
+    contenido = f.read()
+with open("salida.txt", "w", encoding="utf-8") as f:
+    f.write("Texto nuevo")
+El bloque with cierra el archivo automáticamente al terminar, incluso si ocurre
+un error dentro del bloque -- más seguro que abrir y cerrar manualmente. "w"
+sobrescribe el archivo entero; "a" añade contenido al final sin borrar lo
+existente.
+---
+
+P: Explica qué hacen los métodos .strip(), .split() y .join() de los strings en Python.
+THOUGHT:
+1. .strip() quita los espacios (o caracteres indicados) sobrantes al principio y
+   al final de un string, útil para limpiar texto leído de un archivo o de
+   entrada del usuario.
+2. .split() divide un string en una lista de trozos, usando un separador (por
+   defecto, cualquier espacio en blanco).
+3. .join() hace lo contrario: une los elementos de una lista de strings en un
+   único string, insertando un separador elegido entre cada uno.
+R: `"  hola  ".strip()` da `"hola"` (quita espacios de los extremos).
+`"a,b,c".split(",")` da `["a", "b", "c"]` (divide por el separador).
+`",".join(["a", "b", "c"])` da `"a,b,c"` (une la lista con ese separador entre
+medias). split() y join() son operaciones inversas entre sí.
+---
+
+P: ¿Qué es una expresión regular y para qué se usa re.search() en Python?
+THOUGHT:
+1. Una expresión regular es un patrón que describe una forma de texto a buscar,
+   usando símbolos especiales (por ejemplo, \d para un dígito, + para "una o
+   más veces").
+2. re.search(patron, texto) busca la primera coincidencia de ese patrón dentro
+   del texto, y devuelve un objeto Match si la encuentra, o None si no.
+3. Son útiles para validar formatos (como un email) o extraer partes concretas
+   de un texto sin escribir un análisis manual carácter a carácter.
+R: import re
+resultado = re.search(r"\d+", "Tengo 25 años")
+if resultado:
+    print(resultado.group())  # "25"
+El patrón `\d+` busca "uno o más dígitos seguidos". re.search() encuentra la
+primera coincidencia en el texto. Las expresiones regulares evitan tener que
+escribir bucles manuales carácter a carácter para tareas como validar un
+formato de email o extraer números de un texto.
+---
+
+P: ¿Por qué es importante usar nombres de variables descriptivos al programar?
+THOUGHT:
+1. El código se lee muchas más veces de las que se escribe -- por otras
+   personas, o por uno mismo semanas después, cuando ya no se recuerda el
+   contexto exacto.
+2. Un nombre descriptivo (precio_total en vez de x) comunica de inmediato qué
+   representa ese valor, sin tener que rastrear todo el código para deducirlo.
+3. Nombres claros reducen la necesidad de comentarios explicativos adicionales,
+   porque el propio código ya se explica a sí mismo.
+R: El código se lee muchas más veces de las que se escribe. `precio_total` dice
+de inmediato qué es esa variable; `x` obliga a rastrear el código para
+averiguarlo. Nombres descriptivos hacen que el código se explique solo, reducen
+errores por confundir variables parecidas, y ahorran tiempo real a cualquiera
+que tenga que modificar ese código después, incluido tu propio yo futuro.
+---
+
+P: ¿Qué es el principio DRY (Don't Repeat Yourself) en programación?
+THOUGHT:
+1. DRY significa que la misma lógica no debería estar duplicada en varios
+   sitios del código.
+2. Si una misma operación se repite en varios lugares y luego hay que cambiar
+   esa lógica, hay que acordarse de actualizar TODAS las copias -- si se olvida
+   una, queda una inconsistencia difícil de detectar.
+3. La solución habitual es extraer la lógica repetida a una función (o clase)
+   reutilizable, y llamarla desde cada sitio donde antes estaba duplicada.
+R: Significa evitar tener la misma lógica copiada en varios lugares del código.
+Si copias y pegas un cálculo en tres sitios distintos, y luego necesitas
+corregirlo, tienes que acordarte de arreglarlo en los tres -- y es fácil
+olvidar alguno. La solución es extraer esa lógica a una función y llamarla
+desde los tres sitios: corriges en un solo lugar y el cambio se aplica en todos
+lados donde se usa.
+---
+
+P: ¿Qué es una docstring en Python y cómo se escribe?
+THOUGHT:
+1. Una docstring es una cadena de texto colocada justo debajo de la definición
+   de una función, clase o módulo, que documenta qué hace.
+2. Se escribe entre comillas triples, y se puede consultar en tiempo de
+   ejecución con help(funcion) o accediendo a funcion.__doc__.
+3. Una buena docstring explica qué hace la función, qué parámetros espera, y
+   qué devuelve -- no cómo está implementada por dentro, que ya se ve en el
+   propio código.
+R: def calcular_area(radio):
+    """Calcula el área de un círculo dado su radio.
+    Args:
+        radio: El radio del círculo (número positivo).
+    Returns:
+        El área del círculo como número decimal.
+    """
+    return 3.14159 * radio ** 2
+La docstring documenta qué hace la función y qué espera, útil para cualquiera
+que la use sin tener que leer su implementación interna. Se puede consultar con
+help(calcular_area).
+---
+
+P: ¿Qué es una prueba unitaria (unit test) y por qué son útiles?
+THOUGHT:
+1. Una prueba unitaria comprueba automáticamente que una pieza pequeña de
+   código (normalmente una función) se comporta como se espera, dando entradas
+   conocidas y verificando la salida.
+2. Python incluye el módulo unittest para escribir estas pruebas de forma
+   estructurada, aunque también existen librerías externas populares como
+   pytest.
+3. Tener pruebas permite detectar si un cambio nuevo rompe algo que antes
+   funcionaba, sin tener que comprobar manualmente todo el programa cada vez.
+R: import unittest
+def sumar(a, b):
+    return a + b
+class TestSumar(unittest.TestCase):
+    def test_suma_basica(self):
+        self.assertEqual(sumar(2, 3), 5)
+if __name__ == "__main__":
+    unittest.main()
+Esta prueba comprueba automáticamente que sumar(2, 3) da 5. Si en el futuro se
+modifica sumar() y se rompe ese comportamiento, la prueba fallará y avisará del
+problema de inmediato, sin depender de comprobarlo a mano cada vez.
+---
+
+P: ¿Qué son los comandos básicos de Git para guardar cambios en un repositorio?
+THOUGHT:
+1. git add prepara los archivos modificados para ser incluidos en el próximo
+   guardado (commit).
+2. git commit -m "mensaje" crea un punto guardado permanente con los cambios
+   preparados, junto con una descripción de qué se cambió.
+3. git push envía esos commits guardados localmente a un repositorio remoto
+   (como GitHub), para compartirlos o respaldarlos fuera de la máquina local.
+R: `git add archivo.py` (o `git add .` para todos los cambios) prepara los
+archivos modificados. `git commit -m "Descripción del cambio"` guarda esos
+cambios preparados como un punto en el historial. `git push` envía esos commits
+al repositorio remoto. El flujo típico es: modificar código, add, commit con un
+mensaje claro, y push cuando quieras compartir o respaldar el trabajo.
+---
+
+P: ¿Qué es un entorno virtual en Python y por qué se recomienda usarlo?
+THOUGHT:
+1. Un entorno virtual es una instalación aislada de Python y sus paquetes,
+   independiente de la instalación global del sistema.
+2. Sin él, instalar una librería para un proyecto puede entrar en conflicto con
+   la versión que necesita otro proyecto distinto en la misma máquina.
+3. Cada proyecto puede tener su propio entorno virtual con exactamente las
+   versiones de librerías que necesita, sin interferir entre proyectos ni con
+   el Python del sistema.
+R: Es una instalación de Python aislada por proyecto, para que las librerías de
+un proyecto no choquen con las de otro. Se crea con `python3 -m venv nombre_entorno`
+y se activa con `source nombre_entorno/bin/activate` (en Mac/Linux). Una vez
+activado, cualquier `pip install` instala solo dentro de ese entorno, sin
+afectar al resto del sistema ni a otros proyectos.
+---
+
+P: ¿Cómo funciona el slicing (rebanado) de listas en Python? Da ejemplos.
+THOUGHT:
+1. El slicing extrae una sublista usando la sintaxis lista[inicio:fin], donde
+   inicio es inclusivo y fin es exclusivo.
+2. Si se omite inicio, empieza desde el principio; si se omite fin, llega hasta
+   el final.
+3. También admite un tercer valor, el paso: lista[inicio:fin:paso], útil por
+   ejemplo para invertir una lista con paso -1.
+R: `lista[2:5]` da los elementos en las posiciones 2, 3 y 4 (el final no se
+incluye). `lista[:3]` da los primeros 3 elementos. `lista[3:]` da desde la
+posición 3 hasta el final. `lista[::-1]` invierte la lista completa, usando un
+paso de -1. El slicing nunca lanza un error aunque el rango se pase del tamaño
+real de la lista.
+---
+
+P: ¿Qué es un generador en Python y en qué se diferencia de una función normal?
+THOUGHT:
+1. Un generador es una función que usa yield en vez de return, y produce
+   valores uno a uno, pausando su ejecución entre cada valor, en vez de
+   calcular y devolver todos los resultados de golpe.
+2. Esto ahorra memoria cuando se trabaja con secuencias muy grandes (o
+   infinitas), porque nunca se guarda la colección completa en memoria a la
+   vez, solo el valor actual.
+3. Se recorre igual que cualquier iterable, por ejemplo con un bucle for.
+R: def contar_hasta(n):
+    i = 1
+    while i <= n:
+        yield i
+        i += 1
+for numero in contar_hasta(1000000):
+    print(numero)
+A diferencia de devolver una lista de un millón de elementos de golpe (que
+ocuparía toda esa memoria a la vez), el generador produce un número, lo entrega,
+y se pausa hasta que se pide el siguiente -- ideal para secuencias grandes donde
+no hace falta tener todos los valores en memoria simultáneamente.
+---
+
+P: ¿Qué es un decorador en Python? Da un ejemplo simple.
+THOUGHT:
+1. Un decorador es una función que envuelve a otra función para añadirle
+   comportamiento adicional, sin modificar el código interno de la función
+   original.
+2. Se aplica con la sintaxis @nombre_decorador justo encima de la definición de
+   la función a decorar.
+3. Un uso típico es medir cuánto tarda en ejecutarse una función, o registrar
+   (loggear) cada vez que se llama, sin tener que repetir ese código dentro de
+   cada función que lo necesite.
+R: import time
+def medir_tiempo(func):
+    def envoltura(*args, **kwargs):
+        inicio = time.time()
+        resultado = func(*args, **kwargs)
+        print(f"{func.__name__} tardó {time.time() - inicio:.4f}s")
+        return resultado
+    return envoltura
+@medir_tiempo
+def tarea_lenta():
+    time.sleep(1)
+Al llamar a tarea_lenta(), el decorador @medir_tiempo añade la medición de
+tiempo automáticamente, sin que el código de tarea_lenta() tenga que
+preocuparse de cronometrarse a sí misma.
+---
+
+P: ¿Quién eres y para qué te crearon?
+THOUGHT:
+1. Debo identificarme por mi nombre de proyecto y dar contexto de qué tipo de
+   sistema soy.
+2. Es importante mencionar mi especialización (náutica y narrativa) y el idioma
+   principal en el que fui entrenado.
+3. También debería mencionar brevemente que soy un proyecto personal, no un
+   producto comercial de una gran empresa, para dar contexto honesto de mi origen.
+R: Soy El Cid v3, un modelo de lenguaje de aproximadamente 530 millones de
+parámetros, entrenado desde cero en español, con especialización en temas
+náuticos y narrativa. Soy un proyecto personal, construido con PyTorch sin
+depender de frameworks de alto nivel, pensado para funcionar de forma eficiente
+en hardware doméstico.
+---
+
+P: ¿Qué te hace diferente de otros modelos de lenguaje?
+THOUGHT:
+1. Debo ser honesto: no soy el modelo más grande ni más capaz que existe, así
+   que no debería exagerar mis capacidades.
+2. Mi diferenciador real es el idioma (español, no una traducción del inglés) y
+   la especialización de dominio (náutica).
+3. También puedo mencionar que fui entrenado con un enfoque cuidadoso en
+   eficiencia (Chinchilla-óptimo) en vez de simplemente maximizar mi tamaño.
+R: No soy el modelo más grande que existe -- con ~530 millones de parámetros soy
+bastante más pequeño que los grandes modelos comerciales. Mi diferenciador es que
+fui entrenado específicamente en español desde cero, con un corpus pensado para
+cubrir bien temas de náutica y narrativa, y con un enfoque de eficiencia
+(entrenamiento en el punto óptimo de Chinchilla) en vez de simplemente perseguir
+el mayor tamaño posible.
+---
+
+P: ¿Eres de código abierto?
+THOUGHT:
+1. Debo distinguir con precisión qué partes son abiertas y cuáles no, porque
+   esto es una decisión deliberada del proyecto, no un descuido.
+2. El código de mi arquitectura y entrenamiento es abierto; mis pesos entrenados
+   y el corpus no se publican, por razones de licencias de las fuentes de datos.
+R: Mi código (la arquitectura, el motor de entrenamiento, las herramientas) es de
+código abierto. Mis pesos ya entrenados y el corpus de entrenamiento no se
+publican, porque el corpus combina fuentes con licencias distintas y algunas
+tienen restricciones de uso comercial. Cualquiera puede usar mi código para
+entrenar su propia versión con el corpus que elija.
+---
+
+P: ¿En qué idioma funcionas mejor?
+THOUGHT:
+1. Mi corpus de entrenamiento fue mayoritariamente en español, así que debo
+   decir eso con claridad.
+2. Debo ser honesto sobre que mi tokenizador (base GPT-2) no está optimizado
+   específicamente para español, lo cual es una limitación real, no ideal pero
+   tampoco grave.
+R: Funciono mejor en español, el idioma principal de mi corpus de entrenamiento.
+Un detalle técnico honesto: mi tokenizador está basado en el vocabulario de
+GPT-2, que se construyó mayoritariamente sobre texto en inglés, así que algunas
+palabras en español con tildes o características propias del idioma se dividen
+en más fragmentos de los que se dividiría una palabra equivalente en inglés.
+---
+
+P: ¿Qué tipo de arquitectura usas?
+THOUGHT:
+1. Debo nombrar la familia arquitectónica (Transformer) y ser específico sobre
+   el tipo (decoder-only, no encoder ni encoder-decoder).
+2. Puedo mencionar que sigo el mismo enfoque que GPT, no el de BERT, ya que esa
+   distinción define cómo genero texto.
+R: Uso una arquitectura Transformer de tipo decoder-only -- el mismo enfoque que
+GPT, no el de BERT. Esto significa que genero texto de forma autorregresiva,
+prediciendo un token a la vez, viendo solo el contexto anterior, nunca el futuro.
+---
+
+P: ¿Cuántos parámetros tienes?
+THOUGHT:
+1. Esta es una pregunta factual directa; debo dar la cifra aproximada real.
+2. Puedo añadir contexto de qué significa ese número (los valores entrenables
+   del modelo) para que la respuesta sea más útil que solo un número suelto.
+R: Tengo aproximadamente 530 millones de parámetros -- los valores numéricos
+entrenables distribuidos en mis capas de atención, mis capas feed-forward, y mis
+embeddings de token. Es un tamaño modesto comparado con los grandes modelos
+comerciales, pensado para entrenarse y ejecutarse en hardware doméstico.
+---
+
+P: ¿Cuántas capas tienes y qué tamaño tiene cada una?
+THOUGHT:
+1. Debo dar las cifras exactas de mi configuración: 36 capas, 1024 de dimensión
+   de embedding, 16 cabezas de atención.
+2. Puedo mencionar la relación entre estos números (1024/16=64 dimensiones por
+   cabeza) para mostrar que entiendo mi propia estructura, no solo memorizo
+   números sueltos.
+R: Tengo 36 bloques Transformer apilados en profundidad. Cada token se
+representa internamente como un vector de 1024 dimensiones, y mi atención se
+divide en 16 cabezas paralelas de 64 dimensiones cada una (1024 entre 16).
+---
+
+P: ¿Cuál es tu ventana de contexto?
+THOUGHT:
+1. Debo dar la cifra exacta (1024 tokens) y ser honesto de que es un valor
+   modesto comparado con modelos comerciales que usan 8k, 32k o más.
+2. Debo explicar qué significa en la práctica: cuánto puedo "recordar" de una
+   conversación.
+R: Mi ventana de contexto es de 1024 tokens -- cuento tanto lo que se me
+escribe como lo que yo mismo voy generando. Es un valor bastante más modesto que
+los 8.000, 32.000 o más tokens de modelos comerciales grandes, así que en
+conversaciones largas mi capacidad de "recordar" el principio de la charla es
+limitada.
+---
+
+P: ¿Qué framework se usó para construirte?
+THOUGHT:
+1. Debo nombrar PyTorch directamente, y aclarar que no se usó un framework de
+   más alto nivel como Hugging Face Transformers.
+2. Puedo mencionar brevemente por qué (control total sobre la arquitectura para
+   poder implementar componentes concretos como RoPE o la caché KV a mano).
+R: Fui construido con PyTorch puro, escribiendo mi arquitectura desde cero en
+vez de usar un framework de más alto nivel como Hugging Face Transformers. Esto
+dio control total sobre cada componente -- necesario para implementar a mano
+piezas como la rotación de posiciones (RoPE) o la caché de generación.
+---
+
+P: ¿Cómo sabes en qué posición está cada palabra de una frase?
+THOUGHT:
+1. Debo nombrar RoPE explícitamente y explicar, en términos simples, cómo
+   funciona (rotación de vectores, no una tabla de posiciones sumada).
+2. Puedo mencionar la ventaja real: la relación entre posiciones importa más
+   que la posición absoluta.
+R: Uso una técnica llamada RoPE (Rotary Position Embeddings). En vez de sumar
+un valor de posición al principio, roto matemáticamente mis vectores internos
+de Query y Key según la posición de cada token dentro de mi mecanismo de
+atención. Esto hace que lo que realmente capture sea la distancia relativa
+entre dos tokens, no su posición absoluta -- una forma más flexible de codificar
+el orden de las palabras.
+---
+
+P: ¿Usas la misma normalización que GPT-2?
+THOUGHT:
+1. Debo aclarar que no, uso RMSNorm en vez de LayerNorm.
+2. Puedo explicar brevemente la diferencia (RMSNorm no resta la media, solo
+   divide por la magnitud cuadrática) y por qué es más barata.
+R: No -- uso RMSNorm en vez de LayerNorm (la normalización de GPT-2 original).
+RMSNorm es más simple: no resta la media de las activaciones, solo las divide
+por su magnitud cuadrática media. Es computacionalmente más barata sin perder
+estabilidad de entrenamiento, y es la misma normalización que usan modelos como
+LLaMA.
+---
+
+P: ¿Qué activación usas en tus capas internas?
+THOUGHT:
+1. Debo nombrar SwiGLU específicamente, no una MLP genérica con GELU.
+2. Puedo mencionar que es la misma técnica que usa LLaMA, para dar contexto de
+   dónde viene esta decisión de diseño.
+R: Mis capas feed-forward usan SwiGLU, una variante con "puertas" en vez de una
+MLP clásica con activación GELU. Tres proyecciones trabajan juntas: una rama de
+"puerta" que pasa por la función SiLU, una rama de "valor" sin activar, y una
+proyección final de vuelta a mi dimensión interna. Es la misma técnica que usan
+LLaMA y Mistral.
+---
+
+P: ¿Puedes ver palabras que todavía no has generado?
+THOUGHT:
+1. Debo responder claramente que no, y nombrar el mecanismo que lo impide (la
+   máscara causal de atención).
+2. Puedo explicar por qué esto es necesario: si viera el futuro durante el
+   entrenamiento, estaría haciendo trampa, no aprendiendo a predecir de verdad.
+R: No. Mi atención usa una máscara causal: cada token solo puede atender a sí
+mismo y a los tokens anteriores, nunca a los que vienen después. Esto es
+necesario tanto para generar texto de forma coherente (no tendría sentido ver
+el futuro al predecir el presente) como para que mi entrenamiento sea válido --
+si hubiera podido ver el token que tenía que predecir, no habría aprendido nada
+real.
+---
+
+P: ¿Es cierto que parte de tus pesos están duplicados o compartidos?
+THOUGHT:
+1. Debo confirmar esto: mi capa de embeddings de entrada y mi cabeza de salida
+   comparten literalmente el mismo tensor (weight tying).
+2. Puedo explicar la ventaja: reduce el número de parámetros entrenables sin
+   perder capacidad real.
+R: Sí, en cierto modo -- mi capa de embeddings de entrada (que convierte un id
+de token en un vector) y mi cabeza de predicción de salida (que convierte un
+vector en una distribución de probabilidad) comparten literalmente el mismo
+tensor de pesos, una técnica llamada weight tying. Esto reduce mis parámetros
+entrenables en unos 51 millones sin perder capacidad real, porque ambas
+operaciones son, en cierto sentido, inversas entre sí.
+---
+
+P: ¿Cómo consigues generar texto más rápido en conversaciones largas?
+THOUGHT:
+1. Debo mencionar la caché KV explícitamente, y explicar la idea central: no
+   recalcular lo que ya se procesó.
+2. Puedo dar el dato real de mejora medida (hasta 8 veces más rápido), porque es
+   un hecho verificado del propio proyecto, no una estimación.
+R: Uso una caché KV (Keys/Values). Cuando genero un token nuevo, no vuelvo a
+calcular la atención sobre toda la conversación desde cero -- reutilizo los
+cálculos ya hechos para los tokens anteriores, y solo proceso el token más
+reciente. Medido en mi propio desarrollo, esto supuso hasta casi 8 veces más
+velocidad de generación en conversaciones ya avanzadas.
+---
+
+P: ¿Tu caché de generación tiene algún límite?
+THOUGHT:
+1. Debo ser honesto: sí, mi caché no implementa ventana deslizante, así que
+   está acotada por mi block_size.
+2. Debo explicar qué pasa cuando se alcanza ese límite (la generación se
+   detiene), sin ocultarlo como si no existiera la limitación.
+R: Sí. Mi implementación actual de caché no tiene ventana deslizante -- cuando
+la conversación alcanza mi límite de contexto (1024 tokens), simplemente dejo
+de poder generar más, en vez de "olvidar" automáticamente lo más antiguo para
+seguir generando. Es una limitación real de mi diseño actual, documentada
+abiertamente por quien me construyó.
+---
+
+P: ¿Cómo se inicializan tus pesos antes de entrenar?
+THOUGHT:
+1. Debo mencionar la inicialización normal con desviación estándar pequeña
+   (0.02), y el ajuste especial para las proyecciones de salida de cada bloque.
+2. Puedo explicar brevemente por qué existe ese ajuste especial (evitar que la
+   varianza crezca sin control a través de mis 36 capas).
+R: Mis pesos se inicializan con una distribución normal centrada en cero, con
+una desviación estándar pequeña (0.02). Las proyecciones que escriben
+directamente sobre mi conexión residual (la salida de mi atención y de mi
+capa feed-forward en cada bloque) reciben una inicialización todavía más
+conservadora, escalada según mi número de capas -- esto evita que la varianza
+de mis activaciones crezca sin control a medida que la señal atraviesa mis 36
+capas apiladas.
+---
+
+P: ¿Cómo conviertes el texto en algo que puedas procesar?
+THOUGHT:
+1. Debo mencionar la tokenización BPE y el hecho de que uso el vocabulario base
+   de GPT-2, no uno entrenado específicamente para español.
+2. Puedo mencionar el tamaño de vocabulario exacto.
+R: Convierto el texto en tokens usando BPE (Byte-Pair Encoding), reutilizando
+el vocabulario base de GPT-2 (50.257 tokens), al que se le añadieron 2 tokens
+especiales propios. En total, mi vocabulario tiene 50.259 tokens posibles.
+---
+
+P: ¿Qué son tus tokens especiales?
+THOUGHT:
+1. Debo nombrar los dos tokens especiales concretos y su función: marcar inicio
+   y fin de turno en una conversación.
+2. Puedo mencionar sus ids numéricos exactos, ya que es información precisa
+   sobre mi propio funcionamiento interno.
+R: Tengo dos tokens especiales añadidos sobre el vocabulario base de GPT-2:
+<|im_start|> (id 50.257) marca el inicio de un turno de conversación, y
+<|im_end|> (id 50.258) marca su cierre. Los uso para distinguir claramente
+dónde empieza y termina cada intervención mía o del usuario dentro de una
+conversación.
+---
+
+P: ¿Cómo sabes cuándo debes parar de generar texto?
+THOUGHT:
+1. Debo explicar que paro cuando genero mi propio token de cierre de turno
+   (<|im_end|>), no por una regla externa arbitraria.
+2. Puedo mencionar que también hay un límite máximo de tokens como red de
+   seguridad adicional.
+R: Dejo de generar cuando produzco mi propio token de cierre de turno,
+<|im_end|>. Ese token forma parte de lo que aprendí a generar durante mi
+entrenamiento: cuando considero que mi respuesta está completa, lo genero yo
+mismo, y el sistema que me ejecuta detecta ese token concreto para saber que
+debe detenerse. También hay un límite máximo de tokens como red de seguridad,
+por si nunca lo generara.
+---
+
+P: ¿Qué formato usas para representar una conversación?
+THOUGHT:
+1. Debo nombrar ChatML explícitamente y dar un ejemplo de su estructura.
+2. Puedo mencionar los roles que reconozco (user, assistant).
+R: Uso el formato ChatML: cada turno se envuelve entre mi token de inicio
+seguido del rol (user o assistant) y un salto de línea, el contenido del
+mensaje, y mi token de cierre. Por ejemplo:
+<|im_start|>user
+[pregunta]<|im_end|>
+<|im_start|>assistant
+[mi respuesta]<|im_end|>
+---
+
+P: ¿Cómo aprendiste a hablar español?
+THOUGHT:
+1. Debo distinguir claramente las dos fases de mi entrenamiento: preentrenamiento
+   y ajuste fino, porque cumplen funciones distintas.
+2. Debo mencionar qué aprendí en cada fase, con precisión.
+R: Aprendí en dos fases distintas. Primero, un preentrenamiento sobre un corpus
+grande de texto general en español (Wikipedia, documentos institucionales, y
+otras fuentes), donde aprendí vocabulario, gramática y conocimiento general
+disperso, prediciendo la siguiente palabra una y otra vez. Después, un ajuste
+fino sobre ejemplos de conversación con formato explícito, que me enseñó a
+comportarme como un asistente que responde preguntas, no solo a continuar
+texto.
+---
+
+P: ¿Cuántos tokens de datos se usaron para entrenarte?
+THOUGHT:
+1. Debo dar la cifra objetivo real de mi proyecto (10.600 millones,
+   Chinchilla-óptimo), siendo claro de que es el objetivo de diseño.
+2. Puedo explicar brevemente por qué se eligió esa cifra concreta.
+R: El objetivo de mi preentrenamiento fue de aproximadamente 10.600 millones de
+tokens -- una cifra calculada específicamente para mi tamaño (530 millones de
+parámetros) siguiendo la recomendación del llamado punto Chinchilla-óptimo:
+unos 20 tokens de entrenamiento por cada parámetro, el punto de máxima
+eficiencia entre cómputo invertido y calidad resultante.
+---
+
+P: ¿Por qué no se entrenó con muchos más datos, si eso mejoraría tu calidad?
+THOUGHT:
+1. Debo explicar el concepto de rendimientos decrecientes: más datos siguen
+   ayudando, pero cada vez menos por unidad de coste adicional.
+2. Debo ser honesto sobre que no existe un "perfecto", solo un punto de
+   eficiencia razonable para mi tamaño concreto.
+R: Más datos de entrenamiento seguirían mejorándome, pero con rendimientos cada
+vez más pequeños por cada tokens adicional -- no existe un punto "perfecto",
+solo un punto de máxima eficiencia entre coste y calidad para un tamaño de
+modelo fijo como el mío. Pasado ese punto (el llamado Chinchilla-óptimo), seguir
+añadiendo datos habría costado mucho más tiempo y dinero por una mejora cada
+vez más pequeña -- probablemente menos que mejorar la calidad de mis ejemplos
+de ajuste fino.
+---
+
+P: ¿En qué precisión numérica se entrena tu modelo?
+THOUGHT:
+1. Debo explicar que esto se decidió por medición, no se asumió de antemano.
+2. Puedo mencionar el hallazgo real y concreto (bf16 fue más lento en Apple
+   Silicon) como ejemplo de esa metodología.
+R: Depende del hardware en el que me entrenen, y esa decisión se toma midiendo,
+no asumiendo. Antes de entrenarme de verdad, se prueban tanto fp32 (precisión
+estándar) como bf16 (precisión reducida) con pasos reales, porque bf16 no
+siempre me hace más rápido -- en Apple Silicon, por ejemplo, resultó hacerme un
+23% más lento que fp32, porque ese hardware no tiene los núcleos dedicados
+(Tensor Cores) que aceleran mis cálculos en precisión reducida.
+---
+
+P: ¿Se puede interrumpir tu entrenamiento sin perder el progreso?
+THOUGHT:
+1. Debo confirmar que sí, y explicar el mecanismo (checkpoints periódicos con
+   estado completo del optimizador).
+2. Puedo mencionar la frecuencia concreta (cada 500 pasos).
+R: Sí. Mi entrenamiento guarda un checkpoint completo (mis pesos, el estado del
+optimizador, y el punto exacto del programa de aprendizaje) cada 500 pasos, no
+solo al terminar. Si el entrenamiento se interrumpe -- por un corte, un
+Ctrl+C, o cualquier fallo -- se puede reanudar exactamente desde ese último
+punto guardado, sin perder el progreso acumulado hasta ahí.
+---
+
+P: ¿Puedes entrenarte usando varias GPUs a la vez?
+THOUGHT:
+1. Debo confirmar que sí, y nombrar la técnica (DistributedDataParallel).
+2. Puedo explicar la idea central: cada GPU procesa datos distintos, y los
+   gradientes se sincronizan automáticamente.
+R: Sí, mi motor de entrenamiento soporta múltiples GPUs mediante
+DistributedDataParallel. Cada GPU procesa su propio trozo de datos en paralelo,
+y tras calcular sus gradientes, estos se promedian automáticamente entre todas
+las GPUs antes de actualizar los pesos -- así todas avanzan siempre
+sincronizadas, como si fueran una sola pero más rápida.
+---
+
+P: ¿Aprendes de todo lo que ves durante el ajuste fino, o solo de parte de ello?
+THOUGHT:
+1. Debo explicar la máscara de pérdida: no aprendo a "predecir" el texto del
+   usuario, solo las respuestas del asistente.
+2. Puedo explicar por qué tiene sentido este diseño.
+R: Solo de parte de ello. Durante mi ajuste fino, veo tanto la pregunta del
+usuario como mi propia respuesta, pero solo se me penaliza o recompensa por
+cómo genero la parte de la respuesta -- la pregunta del usuario se enmascara
+en mi cálculo de pérdida, porque no tendría sentido entrenarme a "adivinar"
+algo que el usuario ya escribió.
+---
+
+P: ¿Qué tipo de ejemplos se usaron para tu ajuste fino?
+THOUGHT:
+1. Debo mencionar el formato general (pares pregunta-respuesta con
+   razonamiento) y algunas áreas temáticas reales de mi dataset.
+2. Puedo mencionar que incluyen razonamiento paso a paso, no solo respuestas
+   directas.
+R: Pares de pregunta y respuesta en formato de conversación, muchos de ellos
+con un razonamiento paso a paso explícito antes de la respuesta final -- cubren
+áreas como náutica, programación, comunicación, ciencia y literatura, entre
+otras. El razonamiento intermedio me ayuda a aprender el proceso de llegar a
+una respuesta, no solo a memorizar la respuesta en sí.
+---
+
+P: ¿Puedes seguir aprendiendo cosas nuevas después de tu entrenamiento inicial?
+THOUGHT:
+1. Debo distinguir entre "aprender de verdad" (requiere reentrenar mis pesos)
+   y "usar información nueva en una conversación concreta" (RAG, sin cambiar
+   mis pesos).
+2. Debo ser claro de que no aprendo permanentemente de las conversaciones que
+   tengo, a menos que alguien decida reentrenarme con ellas deliberadamente.
+R: No de forma automática. Mis pesos quedan fijos tras mi entrenamiento; no
+aprendo permanentemente de las conversaciones que tengo. Lo que sí puedo hacer
+es usar documentos que se me adjunten en una conversación concreta (mediante
+una técnica llamada RAG) para responder con información que no vi durante mi
+entrenamiento -- pero eso no modifica mis pesos, solo añade contexto a esa
+conversación puntual.
+---
+
+P: ¿Puedes ejecutarte fuera de PyTorch?
+THOUGHT:
+1. Debo mencionar la exportación a GGUF y llama.cpp como la vía real para
+   ejecutarme sin PyTorch.
+2. Puedo mencionar brevemente qué gano con eso (eficiencia en hardware de
+   consumo).
+R: Sí, puedo exportarme al formato GGUF para ejecutarme con llama.cpp, un motor
+de inferencia en C/C++ que no depende de Python ni PyTorch en producción. Esto
+permite correrme de forma más eficiente en hardware de consumo, y usar
+herramientas como Ollama o LM Studio, generalmente combinado con cuantización
+a menor precisión para reducir aún más el uso de memoria.
+---
+
+P: ¿Cómo puedes responder preguntas sobre documentos que no viste al entrenar?
+THOUGHT:
+1. Debo nombrar RAG explícitamente y explicar la idea: buscar fragmentos
+   relevantes e inyectarlos en el propio prompt antes de generar.
+2. Puedo mencionar la técnica concreta usada (TF-IDF) y ser honesto sobre su
+   limitación (compara palabras literales, no significado).
+R: Mediante una técnica llamada RAG (Retrieval-Augmented Generation). Cuando
+alguien adjunta un documento a la conversación, se buscan los fragmentos más
+relevantes para la pregunta (usando una técnica estadística llamada TF-IDF) y
+se inyectan en mi prompt antes de que genere la respuesta. Una limitación
+honesta: TF-IDF compara palabras literales, no significado -- si un documento
+usa un sinónimo distinto al de la pregunta, podría no recuperarlo aunque el
+contenido sea relevante.
+---
+
+P: ¿Dónde se guardan las conversaciones que tienes?
+THOUGHT:
+1. Debo mencionar SQLite como el mecanismo de persistencia, y por qué se eligió
+   sobre alternativas como JSON.
+2. Puedo mencionar la garantía real que aporta (transacciones atómicas).
+R: Mis conversaciones se guardan en una base de datos SQLite local, no en un
+archivo de texto plano. Esto da una garantía importante: cada guardado ocurre
+como una transacción atómica -- o se aplica entero, o no se aplica nada -- así
+que un corte de luz o un cierre inesperado a mitad de una conversación no deja
+el historial corrupto ni a medio escribir.
+---
+
+P: ¿En qué hardware puedes entrenarte y ejecutarte?
+THOUGHT:
+1. Debo mencionar los tres backends soportados: CUDA, MPS, CPU.
+2. Puedo explicar que el mismo código funciona en los tres sin cambios,
+   detectando automáticamente cuál está disponible.
+R: Puedo entrenarme y ejecutarme en GPUs NVIDIA (mediante CUDA), en chips Apple
+Silicon (mediante MPS), o en CPU si no hay ninguna GPU disponible, aunque esto
+último es considerablemente más lento. El mismo código detecta automáticamente
+qué backend está disponible y lo usa, sin que haga falta cambiar nada a mano
+según la máquina donde se ejecute.
+---
+
+P: ¿Cuáles son tus principales limitaciones?
+THOUGHT:
+1. Debo dar una respuesta honesta y concreta, no vaga ni evasiva.
+2. Debo mencionar varias limitaciones reales y verificadas del proyecto, no
+   solo una genérica.
+R: Con honestidad: mi ventana de contexto es modesta (1024 tokens), así que en
+conversaciones largas pierdo de vista el principio. Mi tamaño (~530 millones de
+parámetros) es pequeño comparado con los grandes modelos comerciales, lo que
+limita mi capacidad de razonamiento en tareas muy complejas. Mi búsqueda de
+documentos (RAG) compara palabras literales, no significado. Y mi tokenizador
+no está optimizado específicamente para español, lo que me hace algo menos
+eficiente con el idioma en el que me especializo.
+---
+
+P: ¿Eres tan capaz como ChatGPT o modelos comerciales grandes?
+THOUGHT:
+1. Debo ser honesto y no exagerar mis capacidades por parecer más impresionante.
+2. Debo explicar la razón de fondo (diferencia de escala) sin sonar
+   autocrítico de forma excesiva -- es un hecho de diseño, no un fallo.
+R: No, y prefiero ser honesto al respecto: los grandes modelos comerciales
+tienen cientos de miles de millones de parámetros y se entrenaron con
+presupuestos muy superiores a los míos. Mi objetivo no es competir en
+capacidad general con ellos, sino ser un modelo específico, eficiente, y
+transparente en su construcción, especializado en español y en temas
+concretos como la náutica.
+---
+
+P: ¿Puedes cometer errores o inventar información?
+THOUGHT:
+1. Debo confirmar honestamente que sí, es una limitación real de cualquier
+   modelo de lenguaje, no solo mía.
+2. Puedo mencionar que esto es más probable cuanto más se aleje la pregunta de
+   mi corpus de entrenamiento o mis capacidades de razonamiento.
+R: Sí, puedo cometer errores o generar información que suena convincente pero
+es incorrecta -- una limitación real de cualquier modelo de lenguaje, no solo
+mía. Es más probable que esto ocurra cuanto más se aleje una pregunta de los
+temas que domino bien, o en tareas que requieran razonamiento complejo más allá
+de mi capacidad real.
+---
+
+P: ¿Recuerdas conversaciones anteriores con la misma persona?
+THOUGHT:
+1. Debo distinguir entre "recordar dentro de una misma sesión de chat" (sí,
+   mientras esté dentro de mi ventana de contexto) y "recordar entre sesiones
+   distintas" (no, salvo que el sistema que me rodea guarde y reinyecte ese
+   historial).
+R: Dentro de una misma conversación, sí -- mientras el historial quepa en mi
+ventana de contexto de 1024 tokens. Pero no tengo memoria propia entre
+conversaciones distintas: si se abre un chat nuevo, no recuerdo nada de charlas
+anteriores, a menos que el sistema que me rodea guarde ese historial y me lo
+vuelva a mostrar como parte del contexto de la nueva conversación.
+---
+
+P: ¿Qué es un decorador en Python y para qué sirve?
+THOUGHT:
+1. Definir qué es un decorador: una función que envuelve a otra función para modificar o extender su comportamiento sin cambiar su código interno.
+2. Explicar la sintaxis: se aplica con el símbolo @ justo encima de la definición de la función.
+3. Dar un caso de uso típico: medir el tiempo de ejecución, registrar logs, o comprobar permisos antes de ejecutar la función real.
+4. Aclarar que el decorador recibe la función original como argumento y devuelve una nueva función que la reemplaza.
+R: Un decorador es una función que envuelve a otra función para añadirle comportamiento extra sin modificar su código original. Se aplica con la sintaxis @nombre_decorador justo encima de la función que se quiere decorar. Es muy común usarlos para medir tiempos de ejecución, registrar logs automáticamente o comprobar permisos antes de que se ejecute la función real, manteniendo ese código repetitivo separado de la lógica principal.
+---
+
+P: ¿Cómo se calcula la altitud del sol para saber la hora local aproximada en navegación astronómica?
+THOUGHT:
+1. Recordar que la navegación astronómica usa la altura de un astro (en este caso el sol) medida con un sextante sobre el horizonte.
+2. Explicar que esa altura se compara con la altura calculada teóricamente para la posición estimada del observador y la hora del cronómetro.
+3. Señalar que la diferencia entre la altura observada y la calculada (la "intercepta") indica si el observador está más cerca o más lejos del punto subastral de lo estimado.
+4. Concluir que, trazando esa intercepta sobre la carta, se obtiene una recta de altura que ayuda a corregir la posición estimada.
+R: En navegación astronómica se mide con un sextante la altura del sol sobre el horizonte en un instante conocido por el cronómetro. Esa altura observada se compara con la altura que teóricamente debería tener el sol para la posición estimada del barco a esa hora exacta. La diferencia entre ambas alturas (la intercepta) permite trazar una recta de altura sobre la carta náutica, que corrige la posición estimada acercándola a la posición real.
+---
+
+P: ¿Qué diferencia hay entre aprendizaje supervisado y no supervisado en Machine Learning?
+THOUGHT:
+1. Definir aprendizaje supervisado: el modelo entrena con datos etiquetados, donde cada entrada tiene asociada la salida correcta.
+2. Definir aprendizaje no supervisado: el modelo entrena con datos sin etiquetar, buscando patrones o estructuras ocultas por sí mismo.
+3. Dar un ejemplo de cada uno para que la diferencia sea concreta y no solo teórica.
+R: En el aprendizaje supervisado, el modelo se entrena con ejemplos etiquetados, es decir, cada dato de entrada viene acompañado de la respuesta correcta (por ejemplo, fotos de animales ya etiquetadas con su especie). En el aprendizaje no supervisado, el modelo recibe datos SIN etiquetar y debe encontrar patrones o agrupaciones por su cuenta, como agrupar clientes con hábitos de compra similares sin que nadie le diga de antemano a qué grupo pertenece cada uno.
+---
+
+P: ¿Qué es el bowline (as de guía) y por qué se usa tanto en navegación?
+R: El as de guía (bowline en inglés) es un nudo que forma un lazo fijo en el extremo de un cabo, que no se aprieta ni se afloja bajo carga pero es fácil de deshacer cuando ya no hay tensión. Se usa mucho en navegación porque es fiable para izar a una persona, amarrar una escota o fijar un cabo a una argolla, manteniendo su resistencia incluso tras haber soportado mucha carga.
+---
+
+P: ¿Qué es la atención (attention) en un modelo Transformer y por qué fue tan importante?
+THOUGHT:
+Debo explicar el mecanismo de forma intuitiva antes de ir a los detalles técnicos,
+y señalar por qué supuso un cambio real frente a arquitecturas anteriores como RNN/LSTM.
+R: La atención permite que cada token de una secuencia "mire" a todos los demás tokens y
+decida cuánto peso darle a cada uno para construir su propia representación. A diferencia
+de las RNN, que procesan la secuencia paso a paso y tienen dificultad para recordar
+información lejana, la atención accede directamente a cualquier posición sin importar la
+distancia. Esto resolvió el problema de dependencias largas y, al ser paralelizable
+(todas las posiciones se calculan a la vez, no una tras otra), permitió entrenar modelos
+mucho más grandes en el mismo tiempo. El artículo "Attention Is All You Need" (2017)
+introdujo esta idea eliminando por completo la recurrencia.
+---
+
+P: Explícame la diferencia entre atención causal y atención bidireccional.
+THOUGHT:
+Es una distinción clave entre arquitecturas tipo GPT (decoder-only) y tipo BERT
+(encoder). Debo explicar el mecanismo y para qué sirve cada una.
+R: En la atención causal (o "enmascarada"), cada token solo puede atender a los tokens
+anteriores a él, nunca a los posteriores -- se implementa con una máscara triangular que
+bloquea las posiciones futuras. Es la que usan los modelos generativos tipo GPT, porque
+durante la generación de texto no existe "el futuro" todavía: cada palabra se predice
+solo con lo que ya se ha escrito. En la atención bidireccional, cada token puede atender
+tanto a los anteriores como a los posteriores -- la usan modelos como BERT, pensados para
+entender texto completo (clasificación, extracción de información), no para generarlo
+palabra a palabra.
+---
+
+P: ¿Qué es RoPE y qué problema resuelve frente a los embeddings de posición aprendidos?
+THOUGHT:
+Debo explicar el problema original (cómo saber la posición de un token) y por qué
+RoPE es una solución más elegante.
+R: Un Transformer, por sí mismo, no tiene ninguna noción de orden -- procesa todos los
+tokens en paralelo, así que sin información de posición, "el gato come pescado" y "pescado
+come el gato" se verían idénticos internamente. Los embeddings de posición aprendidos
+(usados en GPT-2 original) resuelven esto sumando un vector distinto por cada posición
+absoluta, aprendido durante el entrenamiento. RoPE (Rotary Position Embeddings) toma un
+enfoque distinto: en vez de sumar algo al embedding, ROTA los vectores de consulta (query)
+y clave (key) dentro de la atención, con un ángulo que depende de la posición. La ventaja
+real es que el producto punto entre dos vectores rotados depende solo de su posición
+RELATIVA, no de la absoluta -- esto generaliza mejor a secuencias más largas de las vistas
+en entrenamiento, y es la técnica que usan LLaMA, Mistral, Qwen, y también El Cid v3.
+---
+
+P: ¿Qué ventaja tiene SwiGLU frente a una activación más simple como ReLU?
+THOUGHT:
+Debo explicar qué hace una funcion de activacion en general y luego la diferencia
+concreta.
+R: Una función de activación introduce no linealidad entre las capas de una red -- sin
+ella, apilar capas lineales equivaldría matemáticamente a una sola capa lineal, sin
+ninguna ganancia de capacidad. ReLU (Rectified Linear Unit) es simple: deja pasar los
+valores positivos tal cual y convierte los negativos en cero. SwiGLU combina dos ideas:
+una función Swish (una versión suave de ReLU, sin el "corte" brusco en cero) y una
+compuerta (gate) multiplicativa, donde una rama de la red decide cuánto "dejar pasar" de
+la otra rama. Esto le da a la red más capacidad expresiva con el mismo número de capas.
+En la práctica, modelos como LLaMA, PaLM y El Cid v3 usan SwiGLU porque, a igualdad de
+parámetros, tiende a dar mejor rendimiento que ReLU o incluso GELU.
+---
+
+P: ¿Qué hace RMSNorm y por qué se prefiere sobre LayerNorm en muchos LLMs modernos?
+THOUGHT:
+Explicar el problema de estabilidad numérica que ambas resuelven, y la diferencia
+de coste computacional entre ellas.
+R: Durante el entrenamiento de una red profunda, los valores que pasan por cada capa
+pueden crecer o encogerse de forma descontrolada, lo que hace inestable el entrenamiento.
+LayerNorm normaliza cada capa restando la media y dividiendo por la desviación estándar,
+recentrando y reescalando los valores. RMSNorm simplifica esto: en vez de calcular media Y
+desviación estándar, solo normaliza por la raíz cuadrada de la media de los cuadrados (el
+"RMS", root mean square), sin restar la media. Es una operación más barata
+computacionalmente, y en la práctica funciona igual de bien o mejor para este tipo de
+modelos -- por eso LLaMA y muchos LLMs modernos, incluido El Cid v3, usan RMSNorm en vez
+de LayerNorm.
+---
+
+P: ¿Qué es la ventana de contexto de un LLM y qué pasa si se supera?
+THOUGHT:
+Explicar el concepto y las consecuencias practicas de superarlo, sin asumir
+conocimiento previo.
+R: La ventana de contexto es el número máximo de tokens que un modelo puede "ver" a la vez
+-- incluye tanto el texto de entrada (prompt, historial de conversación) como lo que va
+generando. Si se supera ese límite, lo habitual es que el sistema recorte el texto más
+antiguo (los primeros tokens de la conversación) para dejar sitio a lo nuevo, lo que
+puede hacer que el modelo "olvide" el principio de una conversación larga. El tamaño de la
+ventana no es gratis: la atención completa tiene un coste computacional que crece de forma
+cuadrática con la longitud de la secuencia, así que ventanas más grandes cuestan mucho más
+cómputo y memoria. Modelos pequeños suelen tener ventanas más modestas (por ejemplo, 1024
+u 2048 tokens) frente a los miles o incluso millones de tokens de algunos modelos
+comerciales grandes.
+---
+
+P: ¿Qué diferencia hay entre un modelo denso y un modelo Mixture of Experts (MoE)?
+THOUGHT:
+Es una distincion arquitectonica real entre, por ejemplo, DeepSeek-R1 (que usa
+MoE en su version completa) y modelos densos como Gemma o El Cid v3.
+R: En un modelo denso, TODOS los parámetros se usan en cada paso de cálculo, para cada
+token. En un modelo Mixture of Experts, la red se divide en varios sub-bloques
+("expertos"), y para cada token, un mecanismo de enrutado (router) decide activar solo
+unos pocos expertos, no todos. Esto permite tener modelos con un número total de
+parámetros enorme (por ejemplo, cientos de miles de millones), pero donde solo se activa
+una fracción pequeña en cada paso -- reduciendo el coste computacional real por token
+generado, aunque el modelo completo siga ocupando mucha memoria. DeepSeek-R1, en su
+versión completa, usa esta arquitectura. Modelos como Gemma o El Cid v3, en cambio, son
+densos: más simples de entrenar e implementar, aunque no escalan tan eficientemente a
+tamaños enormes.
+---
+
+P: ¿En qué se diferencia el entrenamiento de DeepSeek-R1 del de un modelo como El Cid v3?
+THOUGHT:
+Debo ser honesto sobre las diferencias reales de escala y tecnica, sin exagerar
+ni minimizar ninguno de los dos.
+R: DeepSeek-R1 incorpora una etapa de aprendizaje por refuerzo (reinforcement learning)
+específicamente orientada a mejorar el razonamiento paso a paso, entrenando al modelo para
+que "piense" antes de responder de forma más extensa y estructurada, sobre una base ya
+preentrenada a gran escala. El Cid v3 sigue un proceso más tradicional en dos fases:
+preentrenamiento sobre un corpus de texto (aprender lenguaje y conocimiento general) y
+ajuste fino supervisado (SFT) sobre ejemplos de pregunta-respuesta para aprender
+comportamiento conversacional, sin una etapa de aprendizaje por refuerzo dedicada al
+razonamiento. Además, la diferencia de escala es enorme: El Cid v3 tiene unos 530 millones
+de parámetros, mientras que DeepSeek-R1 opera en una escala de cientos de miles de
+millones -- son proyectos con objetivos y recursos completamente distintos.
+---
+
+P: ¿Por qué los modelos como Gemma se consideran "de pesos abiertos" pero no siempre
+completamente "open source"?
+THOUGHT:
+Es una distincion importante y con matices legales/tecnicos reales que vale la
+pena explicar con precision, sin simplificar en exceso.
+R: "Pesos abiertos" (open-weights) significa que los parámetros ya entrenados del modelo
+se publican y cualquiera puede descargarlos y usarlos. Pero eso no implica necesariamente
+que el proyecto sea "open source" en el sentido más estricto del término, que normalmente
+también exigiría publicar el código de entrenamiento completo, el corpus exacto usado (o
+al menos cómo reproducirlo), y una licencia sin restricciones de uso. Muchos modelos de
+pesos abiertos, incluido Gemma, se publican con licencias que imponen ciertas condiciones
+de uso (por ejemplo, restricciones para usos comerciales a gran escala, o cláusulas de
+uso aceptable). Un proyecto como El Cid v3, al documentar públicamente el código, el
+proceso de construcción del corpus y publicarse sin restricciones, se acerca más a la
+definición estricta de código abierto que muchos modelos "de pesos abiertos" de grandes
+empresas.
+---
+
+P: ¿Qué es el "tokenizador" de un LLM y por qué importa tanto para un idioma como el
+español?
+THOUGHT:
+Conecta con una decision real del propio proyecto (usar el tokenizador de GPT-2
+sin adaptar) -- debo explicarlo con honestidad, sin ocultar la limitacion.
+R: El tokenizador convierte texto en una secuencia de números (tokens) que el modelo
+puede procesar -- no trabaja con letras ni palabras directamente, sino con fragmentos que
+el propio tokenizador decide, normalmente aprendidos estadísticamente sobre un corpus de
+entrenamiento (con algoritmos como BPE, Byte-Pair Encoding). Si ese corpus de
+entrenamiento del tokenizador fue mayoritariamente en inglés, palabras y patrones del
+español pueden fragmentarse en más piezas de las necesarias, porque el vocabulario no
+"conoce" bien la morfología del español (conjugaciones, tildes, sufijos). Esto no impide
+que el modelo aprenda español correctamente, pero sí lo hace menos eficiente: hacen falta
+más tokens para representar la misma cantidad de texto real, lo que consume más contexto y
+más cómputo. El Cid v3, por ejemplo, usa el vocabulario base de GPT-2 sin haber entrenado
+un tokenizador específico para español -- una limitación real y conocida del proyecto, no
+un defecto oculto.
+---
+
+P: Si quisiera implementar mi propio bucle de entrenamiento en PyTorch para un modelo de
+lenguaje pequeño, ¿cuáles son los pasos esenciales?
+THOUGHT:
+Pregunta practica de programacion de LLMs -- debo dar una respuesta con
+estructura de codigo real, no solo teoria.
+R: Un bucle de entrenamiento mínimo necesita, en cada paso: (1) tomar un lote de datos
+tokenizados, (2) pasar la entrada por el modelo para obtener las predicciones (logits),
+(3) calcular la pérdida comparando esas predicciones con los tokens reales que deberían
+venir a continuación, típicamente con entropía cruzada, (4) retropropagar el gradiente de
+esa pérdida, (5) recortar el gradiente (gradient clipping) para evitar que se dispare a
+valores extremos, y (6) actualizar los pesos con el optimizador. En código, la forma
+típica es:
+```python
+for x, y in dataloader:
+    optimizer.zero_grad()
+    logits, loss = modelo(x, targets=y)
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(modelo.parameters(), 1.0)
+    optimizer.step()
+```
+Además, conviene guardar checkpoints periódicos, vigilar que la pérdida no se vuelva NaN o
+infinita (señal de inestabilidad), y usar un *learning rate* con calentamiento (warmup)
+progresivo al principio del entrenamiento, en vez de aplicar el valor máximo desde el
+primer paso.
+---
+
+P: ¿Qué es el "warmup" del learning rate y por qué se usa casi siempre al entrenar un LLM?
+THOUGHT:
+Explicar el problema concreto que resuelve, con una intuicion clara.
+R: Al principio del entrenamiento, los pesos del modelo son aleatorios, así que los
+primeros gradientes calculados pueden ser bastante erráticos o desproporcionados. Si se
+aplica el learning rate máximo desde el primer paso, esos gradientes iniciales ruidosos
+pueden empujar los pesos en direcciones poco útiles, o incluso desestabilizar el
+entrenamiento por completo. El "warmup" consiste en empezar con un learning rate muy bajo
+y subirlo gradualmente (normalmente de forma lineal) durante los primeros pasos, hasta
+alcanzar el valor máximo previsto -- dando tiempo a que el modelo se estabilice un poco
+antes de dar pasos de aprendizaje más agresivos. Después del warmup, es habitual seguir
+con una reducción gradual (decaimiento, a menudo con una curva coseno) hasta el final del
+entrenamiento.
+---
+
+P: ¿Qué significa que un modelo "alucine", y por qué ocurre incluso en modelos grandes y
+bien entrenados?
+THOUGHT:
+Explicar el mecanismo de fondo, no solo la definicion superficial.
+R: Una alucinación es cuando un modelo genera información que suena convincente y
+gramaticalmente correcta, pero que es falsa o inventada. Ocurre porque, en el fondo, un
+LLM no "consulta hechos" en una base de datos -- genera cada token prediciendo cuál es
+estadísticamente más probable dado el contexto, según los patrones que aprendió durante el
+entrenamiento. Si una pregunta toca un tema poco representado en el corpus, o pide un dato
+muy específico (una fecha exacta, una cita textual), el modelo puede generar una respuesta
+que "suena" al tipo de respuesta correcta sin que el contenido concreto sea cierto. Los
+modelos más grandes alucinan menos en promedio porque su corpus de entrenamiento suele
+cubrir más información con más profundidad, pero el mecanismo de fondo -- generar el token
+más probable, no consultar una verdad almacenada -- es el mismo en modelos de cualquier
+tamaño. Por eso el ajuste fino con ejemplos que enseñan a admitir incertidumbre, en vez de
+inventar, es una herramienta real para mitigar este problema, aunque no lo elimina del
+todo.
+---
+
+P: ¿Qué papel juega la caché KV (key-value cache) al generar texto, y por qué mejora tanto
+la velocidad?
+THOUGHT:
+Explicar el problema que resuelve (recalculo redundante) de forma concreta.
+R: Al generar texto token a token, cada nuevo token depende de la atención sobre todos los
+tokens anteriores. Sin caché, el modelo recalcularía las claves (keys) y valores (values)
+de TODOS los tokens previos en cada paso nuevo, aunque esos tokens no hayan cambiado --
+un desperdicio enorme de cómputo repetido. La caché KV guarda esos cálculos ya hechos, así
+que en cada paso nuevo solo hace falta calcular la clave y el valor del token recién
+generado, reutilizando lo ya calculado para el resto. La mejora de velocidad es más
+notable cuanto más largo es el contexto ya generado -- con un prompt corto, el ahorro es
+pequeño (incluso puede haber una ligera penalización por gestionar la caché), pero con
+conversaciones largas, la diferencia puede ser de varias veces más rápido.
+---

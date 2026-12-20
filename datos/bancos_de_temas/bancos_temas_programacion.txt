@@ -1,0 +1,50 @@
+cómo funciona la recursión y cuándo usarla frente a la iteración
+qué es la complejidad algorítmica O(n) y cómo afecta al rendimiento
+cómo funciona el garbage collection en lenguajes como Python o Java
+diferencia entre programación orientada a objetos y programación funcional
+qué es un puntero y por qué puede ser peligroso en lenguajes como C
+cómo funciona Git internamente más allá de los comandos básicos
+qué es el principio SOLID y cómo se aplica en la práctica
+diferencia entre una API REST y una API GraphQL y cuándo usar cada una
+cómo funciona la concurrencia y la diferencia entre procesos e hilos
+qué es Docker y por qué cambió la forma de desplegar aplicaciones
+cómo funciona una base de datos relacional frente a una NoSQL
+qué es el patrón MVC y cómo separa las responsabilidades en una aplicación
+cómo funciona la autenticación con tokens JWT y cuáles son sus riesgos
+qué es el testing unitario y por qué debería escribirse antes del código
+cómo funciona el protocolo HTTP y qué diferencia hay entre GET y POST
+qué es la inyección SQL y cómo prevenirla correctamente
+cómo funciona la herencia en programación orientada a objetos
+diferencia entre compilación e interpretación de código
+qué es la programación asíncrona y cuándo usarla frente a la síncrona
+cómo funciona el patrón de diseño Singleton y cuándo evitarlo
+qué es una expresión regular y cómo se usa para validar texto
+cómo funciona el sistema de tipos en TypeScript comparado con JavaScript
+qué es el principio DRY (Don't Repeat Yourself) y cómo aplicarlo
+cómo funciona la memoria heap frente a la stack en un programa
+qué es la programación reactiva y en qué se diferencia de la tradicional
+cómo implementar una cola de prioridad y para qué se usa
+diferencia entre el patrón Observer y el patrón Pub/Sub
+qué es el análisis estático de código y qué problemas detecta
+cómo funciona un websocket y cuándo usarlo frente a HTTP normal
+qué es la memoización y cómo mejora el rendimiento de funciones recursivas
+cómo diseñar una API RESTful que sea fácil de mantener a largo plazo
+qué es el CI/CD y cómo automatiza el proceso de entrega de software
+cómo funciona el índice de una base de datos y por qué acelera las consultas
+qué es la programación defensiva y cómo previene errores difíciles de detectar
+diferencia entre un error y una excepción y cómo manejarlos correctamente
+cómo funciona el patrón Factory y cuándo tiene sentido usarlo
+qué es la arquitectura de microservicios y cuándo tiene sentido adoptarla
+cómo funciona la compresión de datos y qué diferencia hay entre lossless y lossy
+qué es el patrón Repository y cómo separa la lógica de negocio de la persistencia
+cómo funciona la criptografía asimétrica y por qué se usa en HTTPS
+qué es el event loop en JavaScript y por qué es importante entenderlo
+cómo funciona la virtualización frente a los contenedores como Docker
+qué es la refactorización y cómo hacerla sin romper el código existente
+cómo diseñar un esquema de base de datos eficiente desde cero
+qué es el principio de responsabilidad única y cómo mejora el código
+cómo funciona el protocolo TCP/IP y qué garantías da frente a UDP
+qué es la programación orientada a eventos y dónde se usa más
+cómo funciona la serialización y deserialización de objetos
+qué es el shadowing de variables y por qué puede causar bugs difíciles
+cómo funciona un árbol de sintaxis abstracta (AST) en la compilación

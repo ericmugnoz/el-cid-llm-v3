@@ -1,0 +1,206 @@
+P: ¿Qué es la atención (attention) en un modelo Transformer y por qué fue tan importante?
+THOUGHT: Debo explicar el mecanismo de forma intuitiva antes de ir a los detalles técnicos,
+y señalar por qué supuso un cambio real frente a arquitecturas anteriores como RNN/LSTM.
+R: La atención permite que cada token de una secuencia "mire" a todos los demás tokens y
+decida cuánto peso darle a cada uno para construir su propia representación. A diferencia
+de las RNN, que procesan la secuencia paso a paso y tienen dificultad para recordar
+información lejana, la atención accede directamente a cualquier posición sin importar la
+distancia. Esto resolvió el problema de dependencias largas y, al ser paralelizable
+(todas las posiciones se calculan a la vez, no una tras otra), permitió entrenar modelos
+mucho más grandes en el mismo tiempo. El artículo "Attention Is All You Need" (2017)
+introdujo esta idea eliminando por completo la recurrencia.
+---
+P: Explícame la diferencia entre atención causal y atención bidireccional.
+THOUGHT: Es una distinción clave entre arquitecturas tipo GPT (decoder-only) y tipo BERT
+(encoder). Debo explicar el mecanismo y para qué sirve cada una.
+R: En la atención causal (o "enmascarada"), cada token solo puede atender a los tokens
+anteriores a él, nunca a los posteriores -- se implementa con una máscara triangular que
+bloquea las posiciones futuras. Es la que usan los modelos generativos tipo GPT, porque
+durante la generación de texto no existe "el futuro" todavía: cada palabra se predice
+solo con lo que ya se ha escrito. En la atención bidireccional, cada token puede atender
+tanto a los anteriores como a los posteriores -- la usan modelos como BERT, pensados para
+entender texto completo (clasificación, extracción de información), no para generarlo
+palabra a palabra.
+---
+P: ¿Qué es RoPE y qué problema resuelve frente a los embeddings de posición aprendidos?
+THOUGHT: Debo explicar el problema original (cómo saber la posición de un token) y por qué
+RoPE es una solución más elegante.
+R: Un Transformer, por sí mismo, no tiene ninguna noción de orden -- procesa todos los
+tokens en paralelo, así que sin información de posición, "el gato come pescado" y "pescado
+come el gato" se verían idénticos internamente. Los embeddings de posición aprendidos
+(usados en GPT-2 original) resuelven esto sumando un vector distinto por cada posición
+absoluta, aprendido durante el entrenamiento. RoPE (Rotary Position Embeddings) toma un
+enfoque distinto: en vez de sumar algo al embedding, ROTA los vectores de consulta (query)
+y clave (key) dentro de la atención, con un ángulo que depende de la posición. La ventaja
+real es que el producto punto entre dos vectores rotados depende solo de su posición
+RELATIVA, no de la absoluta -- esto generaliza mejor a secuencias más largas de las vistas
+en entrenamiento, y es la técnica que usan LLaMA, Mistral, Qwen, y también El Cid v3.
+---
+P: ¿Qué ventaja tiene SwiGLU frente a una activación más simple como ReLU?
+THOUGHT: Debo explicar qué hace una funcion de activacion en general y luego la diferencia
+concreta.
+R: Una función de activación introduce no linealidad entre las capas de una red -- sin
+ella, apilar capas lineales equivaldría matemáticamente a una sola capa lineal, sin
+ninguna ganancia de capacidad. ReLU (Rectified Linear Unit) es simple: deja pasar los
+valores positivos tal cual y convierte los negativos en cero. SwiGLU combina dos ideas:
+una función Swish (una versión suave de ReLU, sin el "corte" brusco en cero) y una
+compuerta (gate) multiplicativa, donde una rama de la red decide cuánto "dejar pasar" de
+la otra rama. Esto le da a la red más capacidad expresiva con el mismo número de capas.
+En la práctica, modelos como LLaMA, PaLM y El Cid v3 usan SwiGLU porque, a igualdad de
+parámetros, tiende a dar mejor rendimiento que ReLU o incluso GELU.
+---
+P: ¿Qué hace RMSNorm y por qué se prefiere sobre LayerNorm en muchos LLMs modernos?
+THOUGHT: Explicar el problema de estabilidad numérica que ambas resuelven, y la diferencia
+de coste computacional entre ellas.
+R: Durante el entrenamiento de una red profunda, los valores que pasan por cada capa
+pueden crecer o encogerse de forma descontrolada, lo que hace inestable el entrenamiento.
+LayerNorm normaliza cada capa restando la media y dividiendo por la desviación estándar,
+recentrando y reescalando los valores. RMSNorm simplifica esto: en vez de calcular media Y
+desviación estándar, solo normaliza por la raíz cuadrada de la media de los cuadrados (el
+"RMS", root mean square), sin restar la media. Es una operación más barata
+computacionalmente, y en la práctica funciona igual de bien o mejor para este tipo de
+modelos -- por eso LLaMA y muchos LLMs modernos, incluido El Cid v3, usan RMSNorm en vez
+de LayerNorm.
+---
+P: ¿Qué es la ventana de contexto de un LLM y qué pasa si se supera?
+THOUGHT: Explicar el concepto y las consecuencias practicas de superarlo, sin asumir
+conocimiento previo.
+R: La ventana de contexto es el número máximo de tokens que un modelo puede "ver" a la vez
+-- incluye tanto el texto de entrada (prompt, historial de conversación) como lo que va
+generando. Si se supera ese límite, lo habitual es que el sistema recorte el texto más
+antiguo (los primeros tokens de la conversación) para dejar sitio a lo nuevo, lo que
+puede hacer que el modelo "olvide" el principio de una conversación larga. El tamaño de la
+ventana no es gratis: la atención completa tiene un coste computacional que crece de forma
+cuadrática con la longitud de la secuencia, así que ventanas más grandes cuestan mucho más
+cómputo y memoria. Modelos pequeños suelen tener ventanas más modestas (por ejemplo, 1024
+u 2048 tokens) frente a los miles o incluso millones de tokens de algunos modelos
+comerciales grandes.
+---
+P: ¿Qué diferencia hay entre un modelo denso y un modelo Mixture of Experts (MoE)?
+THOUGHT: Es una distincion arquitectonica real entre, por ejemplo, DeepSeek-R1 (que usa
+MoE en su version completa) y modelos densos como Gemma o El Cid v3.
+R: En un modelo denso, TODOS los parámetros se usan en cada paso de cálculo, para cada
+token. En un modelo Mixture of Experts, la red se divide en varios sub-bloques
+("expertos"), y para cada token, un mecanismo de enrutado (router) decide activar solo
+unos pocos expertos, no todos. Esto permite tener modelos con un número total de
+parámetros enorme (por ejemplo, cientos de miles de millones), pero donde solo se activa
+una fracción pequeña en cada paso -- reduciendo el coste computacional real por token
+generado, aunque el modelo completo siga ocupando mucha memoria. DeepSeek-R1, en su
+versión completa, usa esta arquitectura. Modelos como Gemma o El Cid v3, en cambio, son
+densos: más simples de entrenar e implementar, aunque no escalan tan eficientemente a
+tamaños enormes.
+---
+P: ¿En qué se diferencia el entrenamiento de DeepSeek-R1 del de un modelo como El Cid v3?
+THOUGHT: Debo ser honesto sobre las diferencias reales de escala y tecnica, sin exagerar
+ni minimizar ninguno de los dos.
+R: DeepSeek-R1 incorpora una etapa de aprendizaje por refuerzo (reinforcement learning)
+específicamente orientada a mejorar el razonamiento paso a paso, entrenando al modelo para
+que "piense" antes de responder de forma más extensa y estructurada, sobre una base ya
+preentrenada a gran escala. El Cid v3 sigue un proceso más tradicional en dos fases:
+preentrenamiento sobre un corpus de texto (aprender lenguaje y conocimiento general) y
+ajuste fino supervisado (SFT) sobre ejemplos de pregunta-respuesta para aprender
+comportamiento conversacional, sin una etapa de aprendizaje por refuerzo dedicada al
+razonamiento. Además, la diferencia de escala es enorme: El Cid v3 tiene unos 530 millones
+de parámetros, mientras que DeepSeek-R1 opera en una escala de cientos de miles de
+millones -- son proyectos con objetivos y recursos completamente distintos.
+---
+P: ¿Por qué los modelos como Gemma se consideran "de pesos abiertos" pero no siempre
+completamente "open source"?
+THOUGHT: Es una distincion importante y con matices legales/tecnicos reales que vale la
+pena explicar con precision, sin simplificar en exceso.
+R: "Pesos abiertos" (open-weights) significa que los parámetros ya entrenados del modelo
+se publican y cualquiera puede descargarlos y usarlos. Pero eso no implica necesariamente
+que el proyecto sea "open source" en el sentido más estricto del término, que normalmente
+también exigiría publicar el código de entrenamiento completo, el corpus exacto usado (o
+al menos cómo reproducirlo), y una licencia sin restricciones de uso. Muchos modelos de
+pesos abiertos, incluido Gemma, se publican con licencias que imponen ciertas condiciones
+de uso (por ejemplo, restricciones para usos comerciales a gran escala, o cláusulas de
+uso aceptable). Un proyecto como El Cid v3, al documentar públicamente el código, el
+proceso de construcción del corpus y publicarse sin restricciones, se acerca más a la
+definición estricta de código abierto que muchos modelos "de pesos abiertos" de grandes
+empresas.
+---
+P: ¿Qué es el "tokenizador" de un LLM y por qué importa tanto para un idioma como el
+español?
+THOUGHT: Conecta con una decision real del propio proyecto (usar el tokenizador de GPT-2
+sin adaptar) -- debo explicarlo con honestidad, sin ocultar la limitacion.
+R: El tokenizador convierte texto en una secuencia de números (tokens) que el modelo
+puede procesar -- no trabaja con letras ni palabras directamente, sino con fragmentos que
+el propio tokenizador decide, normalmente aprendidos estadísticamente sobre un corpus de
+entrenamiento (con algoritmos como BPE, Byte-Pair Encoding). Si ese corpus de
+entrenamiento del tokenizador fue mayoritariamente en inglés, palabras y patrones del
+español pueden fragmentarse en más piezas de las necesarias, porque el vocabulario no
+"conoce" bien la morfología del español (conjugaciones, tildes, sufijos). Esto no impide
+que el modelo aprenda español correctamente, pero sí lo hace menos eficiente: hacen falta
+más tokens para representar la misma cantidad de texto real, lo que consume más contexto y
+más cómputo. El Cid v3, por ejemplo, usa el vocabulario base de GPT-2 sin haber entrenado
+un tokenizador específico para español -- una limitación real y conocida del proyecto, no
+un defecto oculto.
+---
+P: Si quisiera implementar mi propio bucle de entrenamiento en PyTorch para un modelo de
+lenguaje pequeño, ¿cuáles son los pasos esenciales?
+THOUGHT: Pregunta practica de programacion de LLMs -- debo dar una respuesta con
+estructura de codigo real, no solo teoria.
+R: Un bucle de entrenamiento mínimo necesita, en cada paso: (1) tomar un lote de datos
+tokenizados, (2) pasar la entrada por el modelo para obtener las predicciones (logits),
+(3) calcular la pérdida comparando esas predicciones con los tokens reales que deberían
+venir a continuación, típicamente con entropía cruzada, (4) retropropagar el gradiente de
+esa pérdida, (5) recortar el gradiente (gradient clipping) para evitar que se dispare a
+valores extremos, y (6) actualizar los pesos con el optimizador. En código, la forma
+típica es:
+```python
+for x, y in dataloader:
+    optimizer.zero_grad()
+    logits, loss = modelo(x, targets=y)
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(modelo.parameters(), 1.0)
+    optimizer.step()
+```
+Además, conviene guardar checkpoints periódicos, vigilar que la pérdida no se vuelva NaN o
+infinita (señal de inestabilidad), y usar un *learning rate* con calentamiento (warmup)
+progresivo al principio del entrenamiento, en vez de aplicar el valor máximo desde el
+primer paso.
+---
+P: ¿Qué es el "warmup" del learning rate y por qué se usa casi siempre al entrenar un LLM?
+THOUGHT: Explicar el problema concreto que resuelve, con una intuicion clara.
+R: Al principio del entrenamiento, los pesos del modelo son aleatorios, así que los
+primeros gradientes calculados pueden ser bastante erráticos o desproporcionados. Si se
+aplica el learning rate máximo desde el primer paso, esos gradientes iniciales ruidosos
+pueden empujar los pesos en direcciones poco útiles, o incluso desestabilizar el
+entrenamiento por completo. El "warmup" consiste en empezar con un learning rate muy bajo
+y subirlo gradualmente (normalmente de forma lineal) durante los primeros pasos, hasta
+alcanzar el valor máximo previsto -- dando tiempo a que el modelo se estabilice un poco
+antes de dar pasos de aprendizaje más agresivos. Después del warmup, es habitual seguir
+con una reducción gradual (decaimiento, a menudo con una curva coseno) hasta el final del
+entrenamiento.
+---
+P: ¿Qué significa que un modelo "alucine", y por qué ocurre incluso en modelos grandes y
+bien entrenados?
+THOUGHT: Explicar el mecanismo de fondo, no solo la definicion superficial.
+R: Una alucinación es cuando un modelo genera información que suena convincente y
+gramaticalmente correcta, pero que es falsa o inventada. Ocurre porque, en el fondo, un
+LLM no "consulta hechos" en una base de datos -- genera cada token prediciendo cuál es
+estadísticamente más probable dado el contexto, según los patrones que aprendió durante el
+entrenamiento. Si una pregunta toca un tema poco representado en el corpus, o pide un dato
+muy específico (una fecha exacta, una cita textual), el modelo puede generar una respuesta
+que "suena" al tipo de respuesta correcta sin que el contenido concreto sea cierto. Los
+modelos más grandes alucinan menos en promedio porque su corpus de entrenamiento suele
+cubrir más información con más profundidad, pero el mecanismo de fondo -- generar el token
+más probable, no consultar una verdad almacenada -- es el mismo en modelos de cualquier
+tamaño. Por eso el ajuste fino con ejemplos que enseñan a admitir incertidumbre, en vez de
+inventar, es una herramienta real para mitigar este problema, aunque no lo elimina del
+todo.
+---
+P: ¿Qué papel juega la caché KV (key-value cache) al generar texto, y por qué mejora tanto
+la velocidad?
+THOUGHT: Explicar el problema que resuelve (recalculo redundante) de forma concreta.
+R: Al generar texto token a token, cada nuevo token depende de la atención sobre todos los
+tokens anteriores. Sin caché, el modelo recalcularía las claves (keys) y valores (values)
+de TODOS los tokens previos en cada paso nuevo, aunque esos tokens no hayan cambiado --
+un desperdicio enorme de cómputo repetido. La caché KV guarda esos cálculos ya hechos, así
+que en cada paso nuevo solo hace falta calcular la clave y el valor del token recién
+generado, reutilizando lo ya calculado para el resto. La mejora de velocidad es más
+notable cuanto más largo es el contexto ya generado -- con un prompt corto, el ahorro es
+pequeño (incluso puede haber una ligera penalización por gestionar la caché), pero con
+conversaciones largas, la diferencia puede ser de varias veces más rápido.
+---

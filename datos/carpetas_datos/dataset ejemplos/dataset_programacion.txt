@@ -1,0 +1,822 @@
+# dataset_programacion.txt
+# Lote de ejemplos para ampliar la capacidad de programación de El Cid v3.
+# Formato compatible con ampliar_dataset_txt_gui.py -- importar desde su
+# interfaz (botón "Vista Previa" primero, luego "Importar al Dataset").
+# Cobertura: fundamentos, estructuras de datos, POO, algoritmos, errores y
+# debugging, strings/archivos, buenas prácticas, y herramientas prácticas.
+
+# ==============================================================================
+# 1. FUNDAMENTOS DE PYTHON
+# ==============================================================================
+
+P: ¿Cuál es la diferencia entre una lista y una tupla en Python?
+THOUGHT:
+1. Ambas son secuencias ordenadas que pueden contener elementos de cualquier tipo.
+2. La diferencia clave es la mutabilidad: una lista se puede modificar después de
+   crearse (añadir, quitar, cambiar elementos); una tupla no.
+3. Por ser inmutable, una tupla se puede usar como clave de diccionario o elemento
+   de un set; una lista no, porque esas estructuras requieren elementos hashables.
+4. Las tuplas también suelen usarse para datos que no deberían cambiar, como
+   coordenadas (x, y), y son ligeramente más rápidas de crear y recorrer.
+R: Una lista (`[1, 2, 3]`) es mutable: se puede modificar después de crearla. Una
+tupla (`(1, 2, 3)`) es inmutable: una vez creada, no se puede cambiar. Por eso las
+tuplas se pueden usar como claves de diccionario y las listas no. Usa listas cuando
+la colección vaya a cambiar, y tuplas para datos fijos o para agrupar valores
+relacionados que no deben modificarse.
+---
+
+P: ¿Cómo funciona un bucle for en Python y en qué se diferencia de un while?
+THOUGHT:
+1. Un for en Python itera sobre los elementos de un iterable (lista, rango, string,
+   etc.) directamente, sin necesidad de gestionar un contador manualmente.
+2. Un while repite un bloque mientras una condición sea verdadera, y requiere que
+   el propio código actualice esa condición en cada vuelta para no ser infinito.
+3. El for es la opción natural cuando se sabe de antemano sobre qué colección se
+   itera; el while conviene cuando la condición de parada depende de algo que se
+   calcula durante el propio bucle (por ejemplo, esperar a que el usuario escriba
+   "salir").
+R: `for elemento in coleccion:` recorre automáticamente cada elemento de una
+colección. `while condicion:` repite el bloque mientras la condición sea
+verdadera, y hay que encargarse de que esa condición cambie dentro del bucle o
+nunca terminará. Usa for cuando sepas qué vas a recorrer; usa while cuando la
+condición de parada dependa de algo que se decide sobre la marcha.
+---
+
+P: Escribe una función en Python que reciba una lista de números y devuelva el promedio.
+THOUGHT:
+1. El promedio es la suma de todos los elementos dividida entre la cantidad de
+   elementos.
+2. Hay que contemplar el caso de lista vacía, porque dividir entre cero lanzaría
+   un ZeroDivisionError.
+3. Python tiene la función incorporada sum() para sumar y len() para contar, así
+   que no hace falta escribir un bucle manual.
+R: 
+def promedio(numeros):
+    if not numeros:
+        return 0
+    return sum(numeros) / len(numeros)
+
+Esta función usa sum() y len(), que son más rápidas y legibles que sumar con un
+bucle manual, y devuelve 0 si la lista está vacía en vez de fallar con un error.
+---
+
+P: ¿Qué es un argumento por defecto en una función de Python?
+THOUGHT:
+1. Un argumento por defecto es un valor que se usa automáticamente si quien llama
+   a la función no proporciona ese argumento.
+2. Se define con la sintaxis `def funcion(parametro=valor_por_defecto):`.
+3. Permite llamar a la función de forma más flexible: con todos los argumentos, o
+   solo con los obligatorios, dejando el resto en su valor habitual.
+R: Es un valor que un parámetro toma automáticamente si no se especifica al
+llamar a la función. Por ejemplo, `def saludar(nombre, saludo="Hola"):` permite
+llamar a `saludar("Ana")` (usa "Hola" por defecto) o `saludar("Ana", "Buenas")`
+(sobrescribe el valor por defecto). Los parámetros con valor por defecto deben ir
+después de los que no lo tienen.
+---
+
+P: ¿Qué hace el operador `%` en Python?
+THOUGHT:
+1. El operador % calcula el resto de una división entera (módulo).
+2. Por ejemplo, 7 % 2 es 1, porque 7 dividido entre 2 da 3 con resto 1.
+3. Se usa mucho para comprobar si un número es par o impar (n % 2 == 0), o para
+   hacer que un contador "dé la vuelta" dentro de un rango (i % longitud).
+R: `%` devuelve el resto de una división entera. `7 % 2` da `1`. Un uso muy común
+es comprobar paridad: `if n % 2 == 0:` significa "si n es par". También se usa
+para recorrer una lista de forma cíclica: `lista[i % len(lista)]` nunca se sale
+de rango, por grande que sea i.
+---
+
+# ==============================================================================
+# 2. ESTRUCTURAS DE DATOS
+# ==============================================================================
+
+P: ¿Cuándo debería usar un diccionario en vez de una lista?
+THOUGHT:
+1. Una lista accede a los elementos por posición numérica (índice).
+2. Un diccionario accede a los elementos por una clave elegida (texto, número,
+   cualquier tipo hashable), no por posición.
+3. Si necesito buscar algo por un identificador significativo (un nombre, un id),
+   un diccionario da acceso directo en tiempo constante, sin recorrer toda la
+   colección comparando uno por uno.
+4. Si solo necesito una secuencia ordenada de elementos sin un identificador
+   propio para cada uno, una lista es más simple y apropiada.
+R: Usa un diccionario cuando necesites buscar valores por una clave significativa
+(por ejemplo, `precios["manzana"]` en vez de recorrer una lista buscando
+"manzana"). El acceso por clave en un diccionario es mucho más rápido que buscar
+en una lista, porque no hace falta recorrerla elemento a elemento. Usa una lista
+cuando el orden importa y no necesitas identificar cada elemento por un nombre.
+---
+
+P: ¿Qué es un set en Python y para qué sirve?
+THOUGHT:
+1. Un set es una colección desordenada de elementos únicos: no permite
+   duplicados.
+2. Comprobar si un elemento está en un set es mucho más rápido que comprobarlo en
+   una lista, especialmente con muchos elementos.
+3. Es muy útil para eliminar duplicados de una colección, o para operaciones de
+   conjuntos (unión, intersección, diferencia).
+R: Un set es como una lista pero sin elementos repetidos y sin orden garantizado.
+`set([1, 2, 2, 3])` da `{1, 2, 3}`. Sirve para quitar duplicados rápidamente
+(`list(set(mi_lista))`), para comprobar pertenencia de forma muy eficiente
+(`x in mi_set`), y para operaciones matemáticas de conjuntos como
+`a & b` (intersección) o `a | b` (unión).
+---
+
+P: Implementa una pila (stack) simple en Python usando una lista.
+THOUGHT:
+1. Una pila sigue el principio LIFO (Last In, First Out): el último elemento que
+   entra es el primero que sale.
+2. Una lista de Python ya soporta esto de forma natural: append() añade al final,
+   y pop() sin argumentos quita y devuelve el último elemento.
+3. Conviene añadir un método para comprobar si la pila está vacía, y para mirar
+   el elemento superior sin sacarlo (peek).
+R:
+class Pila:
+    def __init__(self):
+        self.elementos = []
+
+    def apilar(self, valor):
+        self.elementos.append(valor)
+
+    def desapilar(self):
+        if self.esta_vacia():
+            return None
+        return self.elementos.pop()
+
+    def ver_tope(self):
+        return self.elementos[-1] if not self.esta_vacia() else None
+
+    def esta_vacia(self):
+        return len(self.elementos) == 0
+
+append() y pop() de una lista de Python ya funcionan como una pila real,
+porque ambos operan sobre el final de la lista.
+---
+
+P: ¿Qué es una list comprehension y por qué se prefiere sobre un bucle for equivalente?
+THOUGHT:
+1. Una list comprehension construye una lista nueva a partir de una expresión
+   aplicada a cada elemento de un iterable, en una sola línea.
+2. La forma equivalente con un bucle for necesita crear una lista vacía, y luego
+   usar append() en cada vuelta -- más líneas para el mismo resultado.
+3. Las list comprehensions suelen ser algo más rápidas en Python, porque están
+   optimizadas internamente, y muchos programadores las consideran más legibles
+   una vez te acostumbras a la sintaxis.
+4. También admiten una condición opcional para filtrar elementos.
+R: `[x**2 for x in range(10)]` crea la lista de los cuadrados de 0 a 9 en una
+línea, en vez de:
+resultado = []
+for x in range(10):
+    resultado.append(x**2)
+
+Se puede añadir una condición: `[x for x in numeros if x % 2 == 0]` da solo los
+elementos pares. Son más concisas y, en la mayoría de casos, algo más rápidas
+que el bucle equivalente con append().
+---
+
+P: ¿Cómo se recorre un diccionario en Python obteniendo clave y valor a la vez?
+THOUGHT:
+1. Un diccionario tiene el método .items(), que devuelve pares (clave, valor).
+2. Se puede desempaquetar cada par directamente en las variables del for.
+3. Si solo se necesitan las claves, basta con iterar el diccionario directamente
+   (equivalente a .keys()); si solo se necesitan los valores, se usa .values().
+R:
+precios = {"manzana": 0.5, "pan": 1.2}
+for producto, precio in precios.items():
+    print(f"{producto} cuesta {precio}")
+
+.items() da pares (clave, valor) que se desempaquetan directamente en el for.
+Si solo necesitas las claves, `for producto in precios:` ya es suficiente.
+---
+
+# ==============================================================================
+# 3. PROGRAMACIÓN ORIENTADA A OBJETOS
+# ==============================================================================
+
+P: ¿Qué es una clase y qué es una instancia en Python?
+THOUGHT:
+1. Una clase es una plantilla o molde que define qué atributos y comportamientos
+   (métodos) tendrán los objetos creados a partir de ella.
+2. Una instancia es un objeto concreto creado a partir de esa clase, con sus
+   propios valores para los atributos definidos.
+3. El método __init__ se ejecuta automáticamente al crear una instancia, y sirve
+   para inicializar sus atributos.
+R: Una clase es la definición general (`class Perro:`), como un plano. Una
+instancia es un objeto concreto construido a partir de ese plano
+(`mi_perro = Perro("Toby")`). Cada instancia tiene sus propios valores: dos
+instancias de la misma clase pueden tener atributos distintos, aunque compartan
+la misma estructura y los mismos métodos definidos en la clase.
+---
+
+P: Explica la herencia en programación orientada a objetos con un ejemplo en Python.
+THOUGHT:
+1. La herencia permite que una clase (subclase) reutilice atributos y métodos de
+   otra clase ya existente (superclase), sin tener que reescribirlos.
+2. La subclase puede añadir métodos nuevos, o sobrescribir los heredados para dar
+   un comportamiento distinto.
+3. Es útil cuando varias clases comparten comportamiento común, pero cada una
+   también tiene particularidades propias.
+R:
+class Animal:
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+    def hacer_sonido(self):
+        return "..."
+
+class Perro(Animal):
+    def hacer_sonido(self):
+        return "Guau"
+
+Perro hereda de Animal, así que ya tiene el atributo nombre sin redefinirlo, pero
+sobrescribe hacer_sonido() para dar su propio comportamiento. Esto evita repetir
+código común entre clases relacionadas.
+---
+
+P: ¿Qué son los métodos mágicos (dunder methods) en Python? Da un ejemplo.
+THOUGHT:
+1. Son métodos con nombres especiales, rodeados de doble guion bajo, que Python
+   llama automáticamente en situaciones concretas (no se llaman directamente a
+   mano).
+2. __init__ se llama al crear una instancia; __str__ se llama al convertir el
+   objeto a texto (por ejemplo con print()); __len__ se llama con len(objeto).
+3. Permiten que los objetos propios se comporten de forma coherente con las
+   operaciones nativas del lenguaje.
+R: Son métodos con nombre reservado (`__init__`, `__str__`, `__len__`, etc.) que
+Python invoca automáticamente en ciertas situaciones, no algo que se llame a
+mano. Por ejemplo:
+class Libro:
+    def __init__(self, titulo):
+        self.titulo = titulo
+    def __str__(self):
+        return f"Libro: {self.titulo}"
+
+print(Libro("Don Quijote")) usa __str__ automáticamente y muestra
+"Libro: Don Quijote" en vez de una representación genérica del objeto.
+---
+
+P: ¿Qué diferencia hay entre composición y herencia, y cuándo conviene cada una?
+THOUGHT:
+1. La herencia establece una relación "es un" (un Perro ES UN Animal): la
+   subclase hereda toda la estructura de la superclase.
+2. La composición establece una relación "tiene un" (un Coche TIENE UN Motor):
+   una clase contiene una instancia de otra como atributo, en vez de heredar de
+   ella.
+3. La herencia puede volverse rígida si se abusa de ella (jerarquías profundas
+   difíciles de modificar); la composición suele ser más flexible, porque se
+   pueden combinar piezas independientes sin atarlas a una jerarquía fija.
+4. Una guía práctica común es "preferir composición sobre herencia" quando la
+   relación no es claramente un caso genuino de "es un tipo de".
+R: Herencia = "es un" (Perro hereda de Animal porque un perro ES un animal).
+Composición = "tiene un" (un Coche TIENE un Motor, como atributo, no hereda de
+él). La composición suele ser más flexible: puedes cambiar el motor sin tocar la
+clase Coche. Usa herencia cuando exista una relación genuina de tipo; usa
+composición cuando una clase simplemente necesite usar la funcionalidad de otra.
+---
+
+P: ¿Qué es la encapsulación y cómo se aplica en Python?
+THOUGHT:
+1. La encapsulación consiste en ocultar los detalles internos de una clase y
+   exponer solo lo necesario a través de una interfaz controlada.
+2. Python no tiene atributos verdaderamente privados como otros lenguajes, pero
+   usa una convención: un guion bajo (_atributo) indica "uso interno, no lo
+   toques desde fuera", y doble guion bajo (__atributo) activa un mecanismo de
+   renombrado que dificulta el acceso accidental.
+3. El objetivo es que el código externo interactúe con la clase a través de sus
+   métodos públicos, no manipulando sus atributos internos directamente.
+R: Es ocultar los detalles internos de una clase, exponiendo solo lo necesario.
+En Python es por convención, no por bloqueo real: `self._saldo` sugiere "no lo
+uses desde fuera de la clase", y `self.__saldo` activa un renombrado interno que
+lo hace más difícil de acceder por accidente. Se prefiere ofrecer métodos como
+`depositar()` o `consultar_saldo()` en vez de dejar que el código externo
+modifique el atributo directamente.
+---
+
+# ==============================================================================
+# 4. ALGORITMOS
+# ==============================================================================
+
+P: Explica cómo funciona la búsqueda binaria y por qué es más rápida que una búsqueda lineal.
+THOUGHT:
+1. La búsqueda binaria requiere que la lista esté ordenada de antemano.
+2. Compara el elemento buscado con el valor central de la lista: si es igual, lo
+   encontró; si es menor, repite la búsqueda solo en la mitad izquierda; si es
+   mayor, solo en la mitad derecha.
+3. Al descartar la mitad de las opciones restantes en cada paso, el número de
+   comparaciones necesarias crece muy lentamente (logarítmicamente) según crece
+   la lista, en vez de crecer al mismo ritmo que la lista (lineal).
+4. Una búsqueda lineal, en cambio, revisa los elementos uno por uno desde el
+   principio, en el peor caso mirando la lista entera.
+R: La búsqueda binaria mira el elemento central de una lista ordenada: si
+coincide, termina; si el buscado es menor, repite en la mitad izquierda; si es
+mayor, en la mitad derecha. Al descartar la mitad de las opciones en cada paso,
+encuentra el elemento en O(log n) comparaciones en vez de O(n) de una búsqueda
+lineal -- en una lista de un millón de elementos, son como máximo 20
+comparaciones en vez de hasta un millón. La condición imprescindible es que la
+lista esté ordenada de antemano.
+---
+
+P: ¿Qué es la recursión? Explica con el ejemplo del factorial.
+THOUGHT:
+1. La recursión es cuando una función se llama a sí misma para resolver una
+   versión más pequeña del mismo problema.
+2. Necesita un caso base que detenga las llamadas (si no, se llamaría a sí misma
+   infinitamente hasta agotar la memoria).
+3. El factorial de n es n multiplicado por el factorial de (n-1), con el caso
+   base de que el factorial de 0 o 1 es 1.
+R:
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+factorial(5) llama a factorial(4), que llama a factorial(3), y así hasta llegar
+al caso base factorial(1) = 1. Entonces las llamadas se resuelven "hacia atrás":
+1, luego 2*1=2, luego 3*2=6, luego 4*6=24, luego 5*24=120. El caso base
+(n <= 1) es imprescindible para que la recursión termine.
+---
+
+P: ¿Qué significa la notación Big-O y qué diferencia hay entre O(n) y O(n²)?
+THOUGHT:
+1. Big-O describe cómo crece el tiempo (o memoria) que necesita un algoritmo a
+   medida que crece el tamaño de la entrada, sin depender de detalles concretos
+   del hardware.
+2. O(n) significa que el tiempo crece proporcionalmente al tamaño de la entrada:
+   el doble de datos, el doble de tiempo aproximadamente.
+3. O(n²) significa que el tiempo crece con el cuadrado del tamaño: el doble de
+   datos, cuatro veces más tiempo -- típico de algoritmos con un bucle anidado
+   dentro de otro bucle sobre los mismos datos.
+4. Para entradas pequeñas la diferencia puede no notarse, pero con datos grandes
+   un algoritmo O(n²) se vuelve mucho más lento que uno O(n).
+R: Big-O describe cómo escala el tiempo de ejecución según crece el tamaño de
+los datos de entrada. O(n) es crecimiento lineal: recorrer una lista una vez.
+O(n²) es crecimiento cuadrático: típico de comparar cada elemento con todos los
+demás (un bucle for dentro de otro). Con 1.000 elementos, O(n) hace del orden
+de 1.000 operaciones; O(n²) hace del orden de 1.000.000 -- la diferencia se
+vuelve enorme cuanto más grandes son los datos.
+---
+
+P: ¿Qué es la memoización y cómo mejora el rendimiento de funciones recursivas?
+THOUGHT:
+1. La memoización consiste en guardar (cachear) los resultados de llamadas ya
+   calculadas, para no tener que recalcularlas si se piden de nuevo con los
+   mismos argumentos.
+2. Es especialmente útil en recursión cuando el mismo subproblema se calcula
+   muchas veces -- el ejemplo clásico es Fibonacci recursivo sin memoización,
+   que recalcula los mismos valores exponencialmente muchas veces.
+3. En Python, el decorador functools.lru_cache aplica memoización a una función
+   sin tener que escribir el caché manualmente.
+R:
+from functools import lru_cache
+
+@lru_cache(maxsize=None)
+def fibonacci(n):
+    if n <= 1:
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
+
+Sin memoización, fibonacci(30) recalcula fibonacci(2) millones de veces porque
+las llamadas se solapan. Con @lru_cache, cada resultado se calcula una sola vez
+y se reutiliza, pasando de un tiempo exponencial a uno lineal.
+---
+
+P: Explica la técnica de "dos punteros" con un ejemplo práctico.
+THOUGHT:
+1. La técnica de dos punteros usa dos índices que recorren una estructura
+   (normalmente una lista ordenada) desde posiciones distintas, moviéndose según
+   una condición, en vez de comparar cada elemento con todos los demás.
+2. Un caso típico: encontrar dos números en una lista ordenada que sumen un
+   valor objetivo. Un puntero empieza al principio, otro al final.
+3. Si la suma actual es menor que el objetivo, se avanza el puntero izquierdo
+   (para aumentar la suma); si es mayor, se retrocede el derecho (para
+   reducirla); si coincide, se encontró la pareja.
+4. Esto evita comparar cada par posible (que sería O(n²)) y resuelve el problema
+   en una sola pasada, O(n).
+R:
+def dos_suman(lista_ordenada, objetivo):
+    izq, der = 0, len(lista_ordenada) - 1
+    while izq < der:
+        suma = lista_ordenada[izq] + lista_ordenada[der]
+        if suma == objetivo:
+            return (lista_ordenada[izq], lista_ordenada[der])
+        elif suma < objetivo:
+            izq += 1
+        else:
+            der -= 1
+    return None
+
+Con dos punteros moviéndose uno hacia el otro, se recorre la lista una sola vez
+en vez de comparar cada par posible, bajando de O(n²) a O(n).
+---
+
+P: ¿Cómo funciona el algoritmo de ordenamiento burbuja (bubble sort)?
+THOUGHT:
+1. Bubble sort recorre la lista comparando cada par de elementos adyacentes, y
+   los intercambia si están en el orden incorrecto.
+2. Tras una pasada completa, el elemento más grande "burbujea" hasta el final de
+   la lista.
+3. Se repiten las pasadas hasta que ya no hace falta ningún intercambio, momento
+   en el que la lista queda ordenada.
+4. Es sencillo de entender pero ineficiente para listas grandes, O(n²) en el
+   peor caso, porque compara muchos pares innecesariamente.
+R:
+def bubble_sort(lista):
+    n = len(lista)
+    for i in range(n):
+        for j in range(n - i - 1):
+            if lista[j] > lista[j + 1]:
+                lista[j], lista[j + 1] = lista[j + 1], lista[j]
+    return lista
+
+En cada pasada, el elemento más grande no colocado "burbujea" hasta su posición
+final. Es fácil de entender pero poco eficiente (O(n²)); para listas grandes,
+algoritmos como quicksort o el sorted() incorporado de Python son mucho mejores.
+---
+
+# ==============================================================================
+# 5. MANEJO DE ERRORES Y DEBUGGING
+# ==============================================================================
+
+P: ¿Cómo se manejan errores en Python con try/except? Da un ejemplo.
+THOUGHT:
+1. El bloque try contiene el código que podría fallar; el bloque except captura
+   el error si ocurre, evitando que el programa se detenga abruptamente.
+2. Es buena práctica capturar el tipo de excepción específico esperado (por
+   ejemplo, ZeroDivisionError), no un except genérico que oculte cualquier
+   error inesperado.
+3. Se puede añadir un bloque finally que se ejecuta siempre, haya habido error o
+   no -- útil para liberar recursos como archivos abiertos.
+R:
+try:
+    resultado = 10 / division
+except ZeroDivisionError:
+    print("No se puede dividir entre cero")
+    resultado = None
+
+Si division vale 0, en vez de que el programa termine con un error, se captura
+específicamente ZeroDivisionError y se maneja de forma controlada. Es mejor
+capturar la excepción concreta esperada que un `except:` genérico, que podría
+ocultar errores de programación distintos que sí convendría ver.
+---
+
+P: ¿Cuál es el famoso bug del argumento por defecto mutable en Python?
+THOUGHT:
+1. Los valores por defecto de una función se crean UNA sola vez, cuando se
+   define la función, no cada vez que se llama.
+2. Si el valor por defecto es un objeto mutable (como una lista), todas las
+   llamadas que no proporcionen ese argumento comparten el MISMO objeto.
+3. Si una llamada modifica esa lista (por ejemplo, con append), la modificación
+   persiste en llamadas futuras -- un comportamiento sorprendente si no se
+   conoce este detalle.
+4. La solución estándar es usar None como valor por defecto, y crear la lista
+   nueva dentro de la función si el argumento no se proporcionó.
+R: 
+# Incorrecto -- la lista se comparte entre llamadas:
+def agregar(item, lista=[]):
+    lista.append(item)
+    return lista
+
+# Correcto:
+def agregar(item, lista=None):
+    if lista is None:
+        lista = []
+    lista.append(item)
+    return lista
+
+En la versión incorrecta, cada llamada sin especificar 'lista' reutiliza la
+MISMA lista creada al definir la función, así que los elementos se van
+acumulando entre llamadas distintas de forma inesperada. La versión correcta
+crea una lista nueva en cada llamada que no reciba una explícita.
+---
+
+P: ¿Qué estrategia general sigues para depurar (debuggear) un programa que da un resultado incorrecto?
+THOUGHT:
+1. Primero, reproducir el error de forma consistente -- si no se puede reproducir,
+   es muy difícil confirmar si una corrección realmente lo arregló.
+2. Aislar la parte del código donde ocurre el problema, revisando el mensaje de
+   error completo (traceback) si lo hay, no solo la última línea.
+3. Inspeccionar el estado real de las variables en el punto sospechoso, con
+   print() o un depurador, en vez de asumir qué valor deberían tener.
+4. Comparar el valor esperado contra el valor real observado, paso a paso, hasta
+   encontrar el punto exacto donde ambos empiezan a divergir.
+5. Corregir la causa raíz, no solo el síntoma visible, y volver a probar el
+   mismo caso que falló al principio para confirmar que ya funciona.
+R: Reproduce el error de forma fiable primero. Lee el traceback completo, no
+solo la última línea. Inspecciona el valor real de las variables en el punto
+sospechoso (con print o un depurador) en vez de asumir qué deberían valer.
+Compara paso a paso el comportamiento esperado contra el observado hasta
+encontrar dónde diverge -- ese punto suele señalar la causa raíz. Corrige esa
+causa, no solo el síntoma, y vuelve a probar el caso original para confirmar.
+---
+
+P: ¿Qué diferencia hay entre un error de sintaxis y una excepción en tiempo de ejecución?
+THOUGHT:
+1. Un error de sintaxis (SyntaxError) ocurre cuando el código no respeta las
+   reglas gramaticales del lenguaje -- Python ni siquiera llega a ejecutar el
+   programa, lo detecta al intentar interpretarlo.
+2. Una excepción en tiempo de ejecución ocurre durante la ejecución del
+   programa, cuando el código es sintácticamente válido pero algo falla al
+   ejecutarlo (dividir entre cero, acceder a un índice fuera de rango, etc.).
+3. Los errores de sintaxis se detectan y corrigen antes de que el programa
+   pueda correr en absoluto; las excepciones dependen de los datos concretos
+   con los que se ejecuta el programa, y pueden no aparecer siempre.
+R: Un SyntaxError significa que el código está mal escrito según la gramática de
+Python (por ejemplo, olvidar los dos puntos tras un if) -- el programa ni
+siquiera arranca. Una excepción en tiempo de ejecución (como ZeroDivisionError
+o IndexError) ocurre mientras el programa ya sintácticamente válido se está
+ejecutando, normalmente por datos inesperados. Los errores de sintaxis se ven
+siempre al intentar ejecutar; las excepciones solo aparecen si el flujo de
+datos concreto las provoca.
+---
+
+P: ¿Para qué sirve la palabra clave assert en Python?
+THOUGHT:
+1. assert comprueba que una condición sea verdadera; si es falsa, lanza un
+   AssertionError inmediatamente, deteniendo el programa en ese punto.
+2. Se usa para verificar suposiciones internas del código durante el desarrollo
+   y las pruebas -- condiciones que "nunca deberían" ser falsas si el resto del
+   código es correcto.
+3. No debe usarse para validar datos de entrada de usuarios en producción,
+   porque los asserts se pueden desactivar globalmente al ejecutar Python de
+   forma optimizada, y porque un AssertionError no es un mensaje claro para
+   quien usa el programa.
+R: `assert condicion, "mensaje"` comprueba que la condición sea verdadera; si no
+lo es, lanza AssertionError con ese mensaje y detiene la ejecución ahí mismo.
+Se usa para verificar suposiciones internas durante el desarrollo, por ejemplo
+`assert len(resultado) > 0, "la lista no debería estar vacía aquí"`. No es
+apropiado para validar datos de un usuario final, porque los asserts se pueden
+desactivar y no dan un mensaje de error pensado para quien usa el programa.
+---
+
+# ==============================================================================
+# 6. STRINGS Y ARCHIVOS
+# ==============================================================================
+
+P: ¿Qué son los f-strings en Python y por qué se prefieren para formatear texto?
+THOUGHT:
+1. Un f-string es un string con el prefijo f antes de las comillas, que permite
+   insertar expresiones de Python directamente dentro de llaves {}.
+2. Es más legible que concatenar strings con + o que usar el método .format(),
+   porque la variable aparece justo donde va a mostrarse en el texto final.
+3. También permite formateo numérico directo dentro de las llaves, como
+   redondear decimales.
+R: `f"Hola {nombre}, tienes {edad} años"` inserta el valor de las variables
+directamente en el texto. Es más claro que concatenar con +
+(`"Hola " + nombre + ", tienes " + str(edad) + " años"`) porque no hay que
+convertir tipos manualmente ni perder de vista dónde va cada variable. También
+admite formateo: `f"{precio:.2f}"` muestra el número con 2 decimales.
+---
+
+P: ¿Cómo se lee y se escribe un archivo de texto en Python de forma segura?
+THOUGHT:
+1. La forma recomendada es usar `with open(...) as f:`, porque el archivo se
+   cierra automáticamente al salir del bloque, incluso si ocurre un error
+   dentro de él.
+2. Sin `with`, hay que acordarse de llamar a f.close() manualmente, y si algo
+   falla antes de esa línea, el archivo podría quedar abierto.
+3. El modo "r" es para leer, "w" para escribir (sobrescribiendo el contenido
+   existente), y "a" para añadir al final sin borrar lo que ya había.
+R:
+with open("datos.txt", "r", encoding="utf-8") as f:
+    contenido = f.read()
+
+with open("salida.txt", "w", encoding="utf-8") as f:
+    f.write("Texto nuevo")
+
+El bloque with cierra el archivo automáticamente al terminar, incluso si ocurre
+un error dentro del bloque -- más seguro que abrir y cerrar manualmente. "w"
+sobrescribe el archivo entero; "a" añade contenido al final sin borrar lo
+existente.
+---
+
+P: Explica qué hacen los métodos .strip(), .split() y .join() de los strings en Python.
+THOUGHT:
+1. .strip() quita los espacios (o caracteres indicados) sobrantes al principio y
+   al final de un string, útil para limpiar texto leído de un archivo o de
+   entrada del usuario.
+2. .split() divide un string en una lista de trozos, usando un separador (por
+   defecto, cualquier espacio en blanco).
+3. .join() hace lo contrario: une los elementos de una lista de strings en un
+   único string, insertando un separador elegido entre cada uno.
+R: `"  hola  ".strip()` da `"hola"` (quita espacios de los extremos).
+`"a,b,c".split(",")` da `["a", "b", "c"]` (divide por el separador).
+`",".join(["a", "b", "c"])` da `"a,b,c"` (une la lista con ese separador entre
+medias). split() y join() son operaciones inversas entre sí.
+---
+
+P: ¿Qué es una expresión regular y para qué se usa re.search() en Python?
+THOUGHT:
+1. Una expresión regular es un patrón que describe una forma de texto a buscar,
+   usando símbolos especiales (por ejemplo, \d para un dígito, + para "una o
+   más veces").
+2. re.search(patron, texto) busca la primera coincidencia de ese patrón dentro
+   del texto, y devuelve un objeto Match si la encuentra, o None si no.
+3. Son útiles para validar formatos (como un email) o extraer partes concretas
+   de un texto sin escribir un análisis manual carácter a carácter.
+R:
+import re
+resultado = re.search(r"\d+", "Tengo 25 años")
+if resultado:
+    print(resultado.group())  # "25"
+
+El patrón `\d+` busca "uno o más dígitos seguidos". re.search() encuentra la
+primera coincidencia en el texto. Las expresiones regulares evitan tener que
+escribir bucles manuales carácter a carácter para tareas como validar un
+formato de email o extraer números de un texto.
+---
+
+# ==============================================================================
+# 7. BUENAS PRÁCTICAS
+# ==============================================================================
+
+P: ¿Por qué es importante usar nombres de variables descriptivos al programar?
+THOUGHT:
+1. El código se lee muchas más veces de las que se escribe -- por otras
+   personas, o por uno mismo semanas después, cuando ya no se recuerda el
+   contexto exacto.
+2. Un nombre descriptivo (precio_total en vez de x) comunica de inmediato qué
+   representa ese valor, sin tener que rastrear todo el código para deducirlo.
+3. Nombres claros reducen la necesidad de comentarios explicativos adicionales,
+   porque el propio código ya se explica a sí mismo.
+R: El código se lee muchas más veces de las que se escribe. `precio_total` dice
+de inmediato qué es esa variable; `x` obliga a rastrear el código para
+averiguarlo. Nombres descriptivos hacen que el código se explique solo, reducen
+errores por confundir variables parecidas, y ahorran tiempo real a cualquiera
+que tenga que modificar ese código después, incluido tu propio yo futuro.
+---
+
+P: ¿Qué es el principio DRY (Don't Repeat Yourself) en programación?
+THOUGHT:
+1. DRY significa que la misma lógica no debería estar duplicada en varios
+   sitios del código.
+2. Si una misma operación se repite en varios lugares y luego hay que cambiar
+   esa lógica, hay que acordarse de actualizar TODAS las copias -- si se olvida
+   una, queda una inconsistencia difícil de detectar.
+3. La solución habitual es extraer la lógica repetida a una función (o clase)
+   reutilizable, y llamarla desde cada sitio donde antes estaba duplicada.
+R: Significa evitar tener la misma lógica copiada en varios lugares del código.
+Si copias y pegas un cálculo en tres sitios distintos, y luego necesitas
+corregirlo, tienes que acordarte de arreglarlo en los tres -- y es fácil
+olvidar alguno. La solución es extraer esa lógica a una función y llamarla
+desde los tres sitios: corriges en un solo lugar y el cambio se aplica en todos
+lados donde se usa.
+---
+
+P: ¿Qué es una docstring en Python y cómo se escribe?
+THOUGHT:
+1. Una docstring es una cadena de texto colocada justo debajo de la definición
+   de una función, clase o módulo, que documenta qué hace.
+2. Se escribe entre comillas triples, y se puede consultar en tiempo de
+   ejecución con help(funcion) o accediendo a funcion.__doc__.
+3. Una buena docstring explica qué hace la función, qué parámetros espera, y
+   qué devuelve -- no cómo está implementada por dentro, que ya se ve en el
+   propio código.
+R:
+def calcular_area(radio):
+    """Calcula el área de un círculo dado su radio.
+
+    Args:
+        radio: El radio del círculo (número positivo).
+
+    Returns:
+        El área del círculo como número decimal.
+    """
+    return 3.14159 * radio ** 2
+
+La docstring documenta qué hace la función y qué espera, útil para cualquiera
+que la use sin tener que leer su implementación interna. Se puede consultar con
+help(calcular_area).
+---
+
+P: ¿Qué es una prueba unitaria (unit test) y por qué son útiles?
+THOUGHT:
+1. Una prueba unitaria comprueba automáticamente que una pieza pequeña de
+   código (normalmente una función) se comporta como se espera, dando entradas
+   conocidas y verificando la salida.
+2. Python incluye el módulo unittest para escribir estas pruebas de forma
+   estructurada, aunque también existen librerías externas populares como
+   pytest.
+3. Tener pruebas permite detectar si un cambio nuevo rompe algo que antes
+   funcionaba, sin tener que comprobar manualmente todo el programa cada vez.
+R:
+import unittest
+
+def sumar(a, b):
+    return a + b
+
+class TestSumar(unittest.TestCase):
+    def test_suma_basica(self):
+        self.assertEqual(sumar(2, 3), 5)
+
+if __name__ == "__main__":
+    unittest.main()
+
+Esta prueba comprueba automáticamente que sumar(2, 3) da 5. Si en el futuro se
+modifica sumar() y se rompe ese comportamiento, la prueba fallará y avisará del
+problema de inmediato, sin depender de comprobarlo a mano cada vez.
+---
+
+# ==============================================================================
+# 8. HERRAMIENTAS PRÁCTICAS
+# ==============================================================================
+
+P: ¿Qué son los comandos básicos de Git para guardar cambios en un repositorio?
+THOUGHT:
+1. git add prepara los archivos modificados para ser incluidos en el próximo
+   guardado (commit).
+2. git commit -m "mensaje" crea un punto guardado permanente con los cambios
+   preparados, junto con una descripción de qué se cambió.
+3. git push envía esos commits guardados localmente a un repositorio remoto
+   (como GitHub), para compartirlos o respaldarlos fuera de la máquina local.
+R: `git add archivo.py` (o `git add .` para todos los cambios) prepara los
+archivos modificados. `git commit -m "Descripción del cambio"` guarda esos
+cambios preparados como un punto en el historial. `git push` envía esos commits
+al repositorio remoto. El flujo típico es: modificar código, add, commit con un
+mensaje claro, y push cuando quieras compartir o respaldar el trabajo.
+---
+
+P: ¿Qué es un entorno virtual en Python y por qué se recomienda usarlo?
+THOUGHT:
+1. Un entorno virtual es una instalación aislada de Python y sus paquetes,
+   independiente de la instalación global del sistema.
+2. Sin él, instalar una librería para un proyecto puede entrar en conflicto con
+   la versión que necesita otro proyecto distinto en la misma máquina.
+3. Cada proyecto puede tener su propio entorno virtual con exactamente las
+   versiones de librerías que necesita, sin interferir entre proyectos ni con
+   el Python del sistema.
+R: Es una instalación de Python aislada por proyecto, para que las librerías de
+un proyecto no choquen con las de otro. Se crea con `python3 -m venv nombre_entorno`
+y se activa con `source nombre_entorno/bin/activate` (en Mac/Linux). Una vez
+activado, cualquier `pip install` instala solo dentro de ese entorno, sin
+afectar al resto del sistema ni a otros proyectos.
+---
+
+P: ¿Cómo funciona el slicing (rebanado) de listas en Python? Da ejemplos.
+THOUGHT:
+1. El slicing extrae una sublista usando la sintaxis lista[inicio:fin], donde
+   inicio es inclusivo y fin es exclusivo.
+2. Si se omite inicio, empieza desde el principio; si se omite fin, llega hasta
+   el final.
+3. También admite un tercer valor, el paso: lista[inicio:fin:paso], útil por
+   ejemplo para invertir una lista con paso -1.
+R: `lista[2:5]` da los elementos en las posiciones 2, 3 y 4 (el final no se
+incluye). `lista[:3]` da los primeros 3 elementos. `lista[3:]` da desde la
+posición 3 hasta el final. `lista[::-1]` invierte la lista completa, usando un
+paso de -1. El slicing nunca lanza un error aunque el rango se pase del tamaño
+real de la lista.
+---
+
+P: ¿Qué es un generador en Python y en qué se diferencia de una función normal?
+THOUGHT:
+1. Un generador es una función que usa yield en vez de return, y produce
+   valores uno a uno, pausando su ejecución entre cada valor, en vez de
+   calcular y devolver todos los resultados de golpe.
+2. Esto ahorra memoria cuando se trabaja con secuencias muy grandes (o
+   infinitas), porque nunca se guarda la colección completa en memoria a la
+   vez, solo el valor actual.
+3. Se recorre igual que cualquier iterable, por ejemplo con un bucle for.
+R:
+def contar_hasta(n):
+    i = 1
+    while i <= n:
+        yield i
+        i += 1
+
+for numero in contar_hasta(1000000):
+    print(numero)
+
+A diferencia de devolver una lista de un millón de elementos de golpe (que
+ocuparía toda esa memoria a la vez), el generador produce un número, lo entrega,
+y se pausa hasta que se pide el siguiente -- ideal para secuencias grandes donde
+no hace falta tener todos los valores en memoria simultáneamente.
+---
+
+P: ¿Qué es un decorador en Python? Da un ejemplo simple.
+THOUGHT:
+1. Un decorador es una función que envuelve a otra función para añadirle
+   comportamiento adicional, sin modificar el código interno de la función
+   original.
+2. Se aplica con la sintaxis @nombre_decorador justo encima de la definición de
+   la función a decorar.
+3. Un uso típico es medir cuánto tarda en ejecutarse una función, o registrar
+   (loggear) cada vez que se llama, sin tener que repetir ese código dentro de
+   cada función que lo necesite.
+R:
+import time
+
+def medir_tiempo(func):
+    def envoltura(*args, **kwargs):
+        inicio = time.time()
+        resultado = func(*args, **kwargs)
+        print(f"{func.__name__} tardó {time.time() - inicio:.4f}s")
+        return resultado
+    return envoltura
+
+@medir_tiempo
+def tarea_lenta():
+    time.sleep(1)
+
+Al llamar a tarea_lenta(), el decorador @medir_tiempo añade la medición de
+tiempo automáticamente, sin que el código de tarea_lenta() tenga que
+preocuparse de cronometrarse a sí misma.
+---

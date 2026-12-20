@@ -1,0 +1,33 @@
+# Ejemplo de archivo para ampliar_dataset_txt_gui.py
+# Las líneas que empiezan por "#" son comentarios y se ignoran al importar.
+# Puedes generar bloques como estos conmigo y pegarlos aquí antes de subir el archivo.
+
+P: ¿Qué es un decorador en Python y para qué sirve?
+THOUGHT:
+1. Definir qué es un decorador: una función que envuelve a otra función para modificar o extender su comportamiento sin cambiar su código interno.
+2. Explicar la sintaxis: se aplica con el símbolo @ justo encima de la definición de la función.
+3. Dar un caso de uso típico: medir el tiempo de ejecución, registrar logs, o comprobar permisos antes de ejecutar la función real.
+4. Aclarar que el decorador recibe la función original como argumento y devuelve una nueva función que la reemplaza.
+R: Un decorador es una función que envuelve a otra función para añadirle comportamiento extra sin modificar su código original. Se aplica con la sintaxis @nombre_decorador justo encima de la función que se quiere decorar. Es muy común usarlos para medir tiempos de ejecución, registrar logs automáticamente o comprobar permisos antes de que se ejecute la función real, manteniendo ese código repetitivo separado de la lógica principal.
+---
+
+P: ¿Cómo se calcula la altitud del sol para saber la hora local aproximada en navegación astronómica?
+THOUGHT:
+1. Recordar que la navegación astronómica usa la altura de un astro (en este caso el sol) medida con un sextante sobre el horizonte.
+2. Explicar que esa altura se compara con la altura calculada teóricamente para la posición estimada del observador y la hora del cronómetro.
+3. Señalar que la diferencia entre la altura observada y la calculada (la "intercepta") indica si el observador está más cerca o más lejos del punto subastral de lo estimado.
+4. Concluir que, trazando esa intercepta sobre la carta, se obtiene una recta de altura que ayuda a corregir la posición estimada.
+R: En navegación astronómica se mide con un sextante la altura del sol sobre el horizonte en un instante conocido por el cronómetro. Esa altura observada se compara con la altura que teóricamente debería tener el sol para la posición estimada del barco a esa hora exacta. La diferencia entre ambas alturas (la intercepta) permite trazar una recta de altura sobre la carta náutica, que corrige la posición estimada acercándola a la posición real.
+---
+
+P: ¿Qué diferencia hay entre aprendizaje supervisado y no supervisado en Machine Learning?
+THOUGHT:
+1. Definir aprendizaje supervisado: el modelo entrena con datos etiquetados, donde cada entrada tiene asociada la salida correcta.
+2. Definir aprendizaje no supervisado: el modelo entrena con datos sin etiquetar, buscando patrones o estructuras ocultas por sí mismo.
+3. Dar un ejemplo de cada uno para que la diferencia sea concreta y no solo teórica.
+R: En el aprendizaje supervisado, el modelo se entrena con ejemplos etiquetados, es decir, cada dato de entrada viene acompañado de la respuesta correcta (por ejemplo, fotos de animales ya etiquetadas con su especie). En el aprendizaje no supervisado, el modelo recibe datos SIN etiquetar y debe encontrar patrones o agrupaciones por su cuenta, como agrupar clientes con hábitos de compra similares sin que nadie le diga de antemano a qué grupo pertenece cada uno.
+---
+
+P: ¿Qué es el bowline (as de guía) y por qué se usa tanto en navegación?
+R: El as de guía (bowline en inglés) es un nudo que forma un lazo fijo en el extremo de un cabo, que no se aprieta ni se afloja bajo carga pero es fácil de deshacer cuando ya no hay tensión. Se usa mucho en navegación porque es fiable para izar a una persona, amarrar una escota o fijar un cabo a una argolla, manteniendo su resistencia incluso tras haber soportado mucha carga.
+---

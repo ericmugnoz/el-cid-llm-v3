@@ -1,0 +1,87 @@
+El Cid v3 — Guía de Entrenamiento, Ajuste Fino y Reentrenamiento
+
+Esta guía se centra en decisiones y peligros reales, no en el manejo detallado de cada herramienta. Cubre qué diferencia hay entre preentrenar, ajustar y reentrenar un modelo de lenguaje; cómo afecta cada proceso al modelo por dentro; qué conviene hacer cuando el corpus de entrenamiento crece; los errores graves más comunes; cómo se puede llegar a corromper un modelo; y cómo decidir si conviene reentrenar con más corpus o si basta con un ajuste fino.
+
+
+LOS TRES PROCESOS, SIN CONFUNDIRLOS
+
+Es fácil mezclar estos tres términos porque, técnicamente, los tres entrenan el modelo de alguna forma, pero cada uno enseña algo distinto, con costes y riesgos distintos.
+
+El preentrenamiento construye el conocimiento base del modelo desde cero: vocabulario, gramática, hechos, patrones generales del lenguaje. Parte de pesos completamente aleatorios y suele costar días de cómputo en una GPU alquilada.
+
+El reentrenamiento, entendido como continuar el preentrenamiento de un modelo ya existente, amplía ese conocimiento base con corpus nuevo, sin tener que empezar de cero. Parte de un checkpoint ya preentrenado, y su coste va de varias horas a varios días, según cuánto corpus nuevo haya que procesar.
+
+El ajuste fino enseña comportamiento: cómo responder, cuándo pedir aclaraciones, qué tono usar. También parte de un checkpoint ya preentrenado, pero su coste es mucho menor, de minutos a unas pocas horas.
+
+La confusión más peligrosa entre estos tres procesos es tratar un reentrenamiento, que añade conocimiento, como si fuera un ajuste fino, que enseña comportamiento, o al revés. Usar el ritmo de aprendizaje (lo que en el campo se llama learning rate) propio de un ajuste fino para reentrenar con mucho corpus nuevo apenas produce cambios notables. Usar, en cambio, el ritmo de aprendizaje propio de un preentrenamiento para hacer un ajuste fino puede destruir de golpe el comportamiento que el modelo ya había aprendido.
+
+
+CÓMO AFECTA CADA PROCESO AL MODELO POR DENTRO
+
+El preentrenamiento modifica todos los pesos del modelo de forma sustancial, partiendo de valores aleatorios. No existe ningún conocimiento previo que proteger, así que no hay riesgo real de destruir nada: todavía no hay nada que conservar.
+
+El reentrenamiento, al partir de un checkpoint ya útil, sí tiene algo que proteger: el conocimiento y el comportamiento que el modelo ya tiene. Aquí hay dos riesgos reales a tener en cuenta. El primero es usar un ritmo de aprendizaje demasiado alto para esta fase: si se usa el mismo valor máximo que en el preentrenamiento original, el modelo puede olvidar de golpe una parte notable de lo que ya sabía, antes incluso de que el corpus nuevo termine de compensar esa pérdida. El segundo riesgo es que la composición del corpus nuevo sea muy distinta a la del corpus anterior: si antes el corpus estaba, por ejemplo, repartido de forma equilibrada entre varios temas, y el corpus nuevo que se añade está muy concentrado en uno solo, el comportamiento general del modelo puede desplazarse hacia ese tema de forma más marcada de lo que cabría esperar, simplemente porque en esa sesión de entrenamiento ese contenido domina el ajuste de los pesos.
+
+El ajuste fino modifica los pesos de una forma mucho más sutil y dirigida, normalmente con un ritmo de aprendizaje entre diez y cien veces menor que el del preentrenamiento, y sobre muchísimos menos ejemplos. El objetivo no es añadir conocimiento nuevo, sino redirigir el comportamiento del modelo sobre el conocimiento que ya tiene. Por eso un ajuste fino mal hecho, con un ritmo de aprendizaje demasiado alto o con demasiadas repeticiones sobre el mismo dataset, no simplemente deja de aprender: sobreajusta. Es decir, el modelo termina memorizando los ejemplos concretos del dataset de ajuste fino en vez de generalizar el comportamiento que esos ejemplos pretendían enseñarle.
+
+
+QUÉ HACER CUANDO EL CORPUS DE ENTRENAMIENTO CRECE
+
+Esta es la pregunta que más confusión genera en la práctica, porque el corpus de entrenamiento casi nunca deja de crecer del todo: siempre se pueden seguir añadiendo libros, generando contenido nuevo, o incorporando material adicional. La pregunta que de verdad importa es cuándo ese crecimiento justifica volver a entrenar, y de qué forma concreta conviene hacerlo.
+
+Existen dos caminos reales. El primero es reentrenar desde cero con el corpus completo ya actualizado: es la opción más cara, porque se vuelve a pagar el coste de procesar todos los tokens, no solo los nuevos, pero también es la más limpia, porque el modelo ve el corpus completo en una única sesión de entrenamiento coherente, sin artefactos de haber aprendido las cosas en dos fases separadas. El segundo camino es continuar el checkpoint que ya existe, entrenando principalmente con los tokens nuevos: es mucho más barato, porque solo se paga por lo que se añade, pero exige más cuidado por los dos riesgos ya explicados antes, el del ritmo de aprendizaje y el del desequilibrio de composición.
+
+Para decidir cuándo el crecimiento del corpus ya es suficiente como para plantearse algo, conviene comparar el tamaño actual del corpus contra el tamaño que tenía en el último entrenamiento registrado, y fijarse en si ese crecimiento supera un umbral razonable, algo así como quinientos millones de tokens nuevos como referencia orientativa, aunque ese número puede ajustarse según el caso. Antes de decidir nada, conviene comprobar tres cosas. Primero, cuánto ha crecido el corpus en proporción, no solo en tokens absolutos: quinientos millones de tokens nuevos sobre un corpus de mil millones es un cambio enorme, pero sobre uno de trece mil millones es un cambio bastante marginal. Segundo, si la composición del corpus nuevo es parecida a la del corpus anterior, comparando qué proporción de cada tema o cada idioma tiene el contenido añadido frente al que ya había. Y tercero, si el corpus nuevo pasó de verdad por un proceso de deduplicación antes de añadirse, porque si se incorporó contenido sin pasar por ese filtro, se corre el riesgo de entrenar con contenido duplicado, lo que sesga el aprendizaje hacia ese contenido repetido sin que sea evidente a simple vista.
+
+Como recomendación práctica orientativa: si el crecimiento es menor al diez o quince por ciento del corpus total, probablemente no compensa el coste de un reentrenamiento completo, y conviene guardar ese crecimiento para más adelante. Si el crecimiento está entre el quince y el treinta por ciento, con una composición parecida a la anterior, continuar el checkpoint existente con un ritmo de aprendizaje claramente más bajo que el del entrenamiento original es una opción razonable. Si el crecimiento supera el treinta por ciento, o la composición ha cambiado mucho, es mejor plantearse un reentrenamiento completo desde cero, para evitar artefactos de haber aprendido las cosas en dos fases muy desiguales. Ninguno de estos umbrales es una ley fija, son solo puntos de partida razonables; la única forma fiable de confirmarlo es medir de verdad, comparando la perplejidad del modelo antes y después del proceso, en vez de confiar solo en la intuición.
+
+
+ERRORES GRAVES MÁS COMUNES
+
+Un ritmo de aprendizaje demasiado alto hace que la pérdida del entrenamiento se dispare a valores no numéricos o infinitos, y el entrenamiento diverge en vez de mejorar poco a poco. La forma de evitarlo es medir la velocidad real en el propio hardware antes de comprometerse a un entrenamiento largo, y observar con atención cómo evoluciona la pérdida en los primeros pasos.
+
+Reentrenar sin bajar el ritmo de aprendizaje respecto al preentrenamiento original puede hacer que el modelo olvide de golpe una parte notable de lo que ya había aprendido. La forma de evitarlo es usar siempre un ritmo de aprendizaje claramente menor al valor máximo que se usó en el entrenamiento original, cuando se está continuando un checkpoint ya existente.
+
+Un ajuste fino con demasiados ejemplos o demasiadas repeticiones sobre el mismo dataset provoca sobreajuste: el modelo memoriza el dataset de ajuste fino en vez de generalizar el comportamiento que se le quería enseñar. La forma de evitarlo es seguir cifras orientativas razonables según el tamaño del modelo, y probar el modelo después de cada tanda de ajuste para comprobar si sigue respondiendo de forma natural o ha empezado a sonar rígido y repetitivo.
+
+No verificar el corpus antes de un entrenamiento largo puede hacer que el proceso falle a mitad de camino, o que el modelo aprenda de datos corruptos sin que nadie lo note hasta mucho después. La forma de evitarlo es comprobar siempre la salud del archivo de corpus antes de lanzar cualquier entrenamiento largo.
+
+No hacer una prueba de velocidad antes de elegir el tamaño de lote de entrenamiento puede hacer que el proceso se quede sin memoria a mitad de un entrenamiento de varios días. La forma de evitarlo es medir siempre la velocidad real y el tamaño de lote óptimo en el propio hardware antes de comprometerse a nada largo.
+
+Sobrescribir el checkpoint del modelo sin ninguna copia de seguridad puede provocar la pérdida irrecuperable de días enteros de cómputo real. Este proyecto ya resuelve este problema por diseño, con copias de seguridad automáticas integradas antes de cualquier guardado que pudiera sobrescribir algo valioso.
+
+Cambiar la arquitectura del modelo, por ejemplo el tamaño del vocabulario, sin un plan de migración claro, hace que el checkpoint deje de ser compatible con el código actual. Cualquier cambio de este tipo debería tratarse como si se estuviera empezando un modelo completamente nuevo, no como una simple continuación del anterior.
+
+Mezclar corpus de calidad muy dispar sin pasar por un proceso de deduplicación hace que el modelo memorice ruido o contenido de baja calidad de forma desproporcionada respecto a su peso real en el conjunto. La forma de evitarlo es usar siempre las herramientas de ingesta del proyecto, que ya integran deduplicación tanto exacta como aproximada, en vez de copiar texto directamente al archivo de corpus por fuera de ese proceso.
+
+
+CÓMO SE CORROMPE UN MODELO, Y CÓMO EVITARLO
+
+Un checkpoint del modelo se puede corromper, en la práctica, de tres formas principales, y para cada una existe una defensa concreta.
+
+La primera forma es un corte a mitad de un guardado: si el proceso de entrenamiento se interrumpe justo mientras se está escribiendo el archivo del modelo, por ejemplo por un corte de luz o un cierre accidental, el resultado puede ser un archivo incompleto e inutilizable. La defensa frente a esto es la escritura atómica: el modelo se escribe primero en un archivo temporal, y solo se sustituye el archivo real si esa escritura se completó por entero, de forma que un corte a mitad de camino nunca deja el archivo bueno a medio escribir.
+
+La segunda forma es guardar pesos ya dañados por un entrenamiento que se ha vuelto inestable: si la pérdida se convierte en un valor no numérico o infinito y el proceso sigue guardando checkpoints como si nada hubiera pasado, el modelo bueno que había antes queda sobrescrito por unos pesos inservibles. La defensa frente a esto es la detección activa de ese tipo de valores durante el entrenamiento: si ocurre, el siguiente guardado se omite por completo, en vez de sobrescribir el último checkpoint que sí era válido.
+
+La tercera forma es sobrescribir sin ninguna posibilidad de volver atrás: incluso sin que ocurra ningún error técnico, un entrenamiento o un ajuste fino que simplemente termina saliendo peor que el modelo anterior es un problema real si no queda ninguna copia guardada del estado previo. La defensa frente a esto es hacer una copia de seguridad automática antes de cualquier operación que vaya a sobrescribir el checkpoint, tanto en el ajuste fino como en el preentrenamiento.
+
+Estas tres defensas ya forman parte del diseño del proyecto y funcionan siempre, sin que haga falta activarlas ni configurarlas de ninguna manera especial.
+
+
+¿REENTRENAR CON MÁS CORPUS, O SOLO AJUSTE FINO?
+
+Esta pregunta se responde mirando qué tipo de problema se quiere resolver, no cuánto corpus nuevo haya disponible en un momento dado.
+
+Si el problema es que el modelo no conoce un tema o un dominio concreto, la solución es añadir más corpus y reentrenar, porque es un problema de conocimiento, no de comportamiento. Si el problema es que el modelo conoce el tema pero lo explica mal, no sigue bien las instrucciones, o el tono de sus respuestas no es el adecuado, la solución es un ajuste fino, porque es un problema de comportamiento sobre un conocimiento que ya existe. Si el problema es que el modelo inventa datos en vez de admitir que no los conoce, la solución también es un ajuste fino, con ejemplos explícitos de honestidad frente a los propios límites, porque de nuevo es un patrón de comportamiento, no una carencia de conocimiento. Si el modelo responde claramente peor en un idioma que en otro, depende del caso: si ese idioma apenas aparece en el corpus de entrenamiento, el problema es de conocimiento y conviene reentrenar; si aparece con suficiente presencia pero el comportamiento en ese idioma concreto es peor, el problema es de comportamiento y conviene un ajuste fino. Y si el modelo se ha quedado desactualizado respecto a información más reciente, la solución es reentrenar con un corpus que incluya esa información nueva, porque el ajuste fino no puede enseñar hechos nuevos de forma fiable a partir de solo unos pocos miles de ejemplos.
+
+Como regla general, el ajuste fino es la herramienta por defecto para casi cualquier problema relacionado con la calidad de las respuestas: es barato, es rápido, y tiene un riesgo bajo gracias a las capas de seguridad ya integradas en el proceso. El reentrenamiento con más corpus conviene reservarlo para cuando el diagnóstico apunte con claridad a una laguna real de conocimiento, no de comportamiento.
+
+
+CHECKLIST DE SEGURIDAD ANTES DE CUALQUIER ENTRENAMIENTO
+
+Antes de lanzar cualquier proceso de entrenamiento largo, ya sea un preentrenamiento, un reentrenamiento, o un ajuste fino sobre un dataset grande, conviene seguir un pequeño checklist. Primero, verificar que el corpus está sano. Segundo, hacer una prueba rápida que confirme que la arquitectura del modelo funciona sin errores, algo que apenas lleva unos segundos. Tercero, medir la velocidad real de entrenamiento y el tamaño de lote óptimo en el propio hardware, antes de comprometerse a un proceso largo. Cuarto, si se va a reentrenar un checkpoint ya existente, medir la perplejidad del modelo antes de empezar, para tener una referencia clara con la que comparar después. Quinto, si el corpus ha cambiado de composición, comprobar que el reparto por tema y por idioma sigue siendo razonable. Sexto, si se va a continuar un checkpoint existente en vez de empezar de cero, confirmar que el ritmo de aprendizaje elegido es notablemente menor que el valor máximo del entrenamiento original. Y séptimo, crear una copia de seguridad manual del corpus antes de cualquier cambio grande en su composición, ya que es una operación prácticamente gratuita y da un punto claro al que volver si algo sale mal.
+
+
+RESUMEN DE DECISIÓN RÁPIDA
+
+Si el corpus ha crecido mucho, por encima de aproximadamente un quince o un treinta por ciento del total, y se quiere que el modelo llegue a conocer ese contenido nuevo, hay dos caminos según la composición: si esa composición es parecida a la del corpus anterior, conviene continuar el checkpoint existente, con un ritmo de aprendizaje bajo y con una copia de seguridad hecha de antemano; si la composición es muy distinta, o el crecimiento supera claramente ese treinta por ciento, conviene reentrenar desde cero con el corpus completo actualizado. Si, en cambio, el corpus apenas ha crecido, o el problema real que se quiere resolver es de comportamiento y no de conocimiento, la vía correcta es el ajuste fino: es la opción más barata, más rápida, y más segura de las tres.

@@ -1,0 +1,571 @@
+timestamp,modelo,categoria,tema,ejemplos_validos,descartados_plantilla,descartados_ingles,descartados_formato_roto,tasa_exito_pct
+2026-09-15 10:26:45,deepcoder:14b,código,cómo se implementa la generación de texto token a token en código,3,0,0,0,100.0
+2026-09-15 10:30:41,qwen3.8:27b-mlx,narrativa,qué es el mixed precision training (bf16/fp16) y qué ventaja da,3,0,0,0,100.0
+2026-09-15 10:33:08,qwen3.8:27b-mlx,narrativa,qué es el mixed precision training (bf16/fp16) y qué ventaja da,3,0,0,0,100.0
+2026-09-15 10:36:46,qwen3.8:27b-mlx,narrativa,qué es el tokenizador BPE y por qué importa para idiomas distintos del inglés,3,0,0,0,100.0
+2026-09-15 10:40:11,qwen3.8:27b-mlx,narrativa,diferencia entre un modelo denso y un modelo Mixture of Experts (MoE),3,0,0,0,100.0
+2026-09-15 10:43:30,qwen3.8:27b-mlx,narrativa,qué es la ventana de contexto y qué pasa si se supera,3,0,0,0,100.0
+2026-09-15 10:46:55,qwen3.8:27b-mlx,narrativa,qué es el mixed precision training (bf16/fp16) y qué ventaja da,3,0,0,0,100.0
+2026-09-15 10:50:39,qwen3.8:27b-mlx,narrativa,qué significa que un modelo sea de pesos abiertos frente a open source real,3,0,0,0,100.0
+2026-09-15 10:54:28,qwen3.8:27b-mlx,narrativa,cómo se implementa la generación de texto token a token en código,3,0,0,0,100.0
+2026-09-15 10:58:40,qwen3.8:27b-mlx,narrativa,por qué los modelos grandes generalizan mejor que los pequeños en general,3,0,0,0,100.0
+2026-09-15 11:01:49,qwen3.8:27b-mlx,narrativa,qué es el warmup del learning rate y por qué se usa casi siempre,3,0,0,0,100.0
+2026-09-15 11:05:26,qwen3.8:27b-mlx,narrativa,qué es el warmup del learning rate y por qué se usa casi siempre,3,0,0,0,100.0
+2026-09-15 11:09:59,qwen3.8:27b-mlx,narrativa,cómo se comparan arquitecturas MoE frente a arquitecturas densas en la práctica,3,0,0,0,100.0
+2026-09-15 12:32:40,deepseek-r1:14b,razonamiento,cómo implementar un bucle de entrenamiento básico en PyTorch,3,0,0,0,100.0
+2026-09-15 12:33:46,deepseek-r1:14b,razonamiento,qué es la atención (attention) y por qué fue tan importante en los Transformers,3,0,0,0,100.0
+2026-09-15 12:35:45,deepseek-r1:14b,razonamiento,cómo tokeniza distinto el mismo texto en español frente a en inglés,3,0,0,0,100.0
+2026-09-15 12:36:42,deepseek-r1:14b,razonamiento,diferencia entre atención causal y atención bidireccional,3,0,0,0,100.0
+2026-09-15 12:40:19,phi4-reasoning:14b,razonamiento,cómo se comparan arquitecturas MoE frente a arquitecturas densas en la práctica,1,1,0,1,33.3
+2026-09-15 12:43:34,phi4-reasoning:14b,razonamiento,qué papel juega la caché KV al generar texto,4,1,0,0,80.0
+2026-09-15 15:59:48,deepcoder:14b,código,Basic Principles of Quantum Mechanics,6,0,0,0,100.0
+2026-09-15 16:02:01,deepcoder:14b,código,"Cultural aspects could cover traditions, festivals, or art forms, such as ""Traditional Festivals Around the World"" or ""Cultural Art Forms."" Social sciences might include topics like ""Economic Systems"" or ""Social Movements.""",16,0,0,0,100.0
+2026-09-15 16:03:50,deepcoder:14b,código,The Formation and Evolution of the Solar System,6,0,0,0,100.0
+2026-09-15 16:05:38,deepcoder:14b,código,"I should make sure each topic is unique and not overlapping too much with others. Maybe I can also include some about the environment or space, like ""Effects of Climate Change"" or ""Space Exploration Missions."" That way, I cover a variety of domains",6,0,0,0,100.0
+2026-09-15 16:07:35,deepcoder:14b,código,The Life and Works of Prominent Philosophers,6,0,0,0,100.0
+2026-09-15 16:09:23,qwen2.5-coder:14b,código,The Formation and Evolution of the Solar System,6,0,0,0,100.0
+2026-09-15 16:10:47,qwen2.5-coder:14b,código,"Next, for science, perhaps I can think of specific fields like ""The Solar System"" or ""Biological Evolution."" Technology is another broad area. Maybe ""Computer Programming"" or ""The History of the Internet."" That way, each topic is a bit more focused",6,0,0,0,100.0
+2026-09-15 16:12:41,qwen2.5-coder:14b,código,Computer Programming and Its Applications,6,0,0,0,100.0
+2026-09-15 16:14:12,qwen2.5-coder:14b,código,The History of the Internet and Its Development,6,0,0,0,100.0
+2026-09-15 16:16:23,qwen2.5-coder:14b,código,Basic Principles of Quantum Mechanics,6,0,0,0,100.0
+2026-09-15 16:29:38,gemma4:12b,narrativa,The Formation and Evolution of the Solar System,4,0,0,2,66.7
+2026-09-15 16:33:57,gemma4:12b,narrativa,The History of the Internet and Its Development,6,0,0,0,100.0
+2026-09-15 16:34:58,gemma4,narrativa,Let me list them out to see if I have enough:,6,0,0,0,100.0
+2026-09-15 16:35:59,gemma4,narrativa,The History of the Internet and Its Development,6,0,0,0,100.0
+2026-09-15 16:36:56,gemma4,narrativa,Basic Principles of Quantum Mechanics,6,0,0,0,100.0
+2026-09-15 16:38:25,gemma4,narrativa,"I should make sure each topic is unique and not overlapping too much with others. Maybe I can also include some about the environment or space, like ""Effects of Climate Change"" or ""Space Exploration Missions."" That way, I cover a variety of domains",6,0,0,0,100.0
+2026-09-15 16:39:38,gemma4,narrativa,"Geography could include things like ""Geographical Landforms"" or ""Climate Zones."" Literature might be broken down into authors or movements, like ""Classics of World Literature"" or ""Modern Novels.""",6,0,0,0,100.0
+2026-09-15 16:43:06,gemma3:27b,narrativa,"Okay, so I'm trying to come up with 15 distinct and specific topics on general knowledge that would be useful for training a language model. Each topic should be a short phrase, between 5 to 15 words. They shouldn't be numbered, bulleted, or have any extra explanations. Also, I need to avoid repeating similar ideas",6,0,0,0,100.0
+2026-09-15 16:45:57,gemma3:27b,narrativa,"Okay, so I'm trying to come up with 15 distinct and specific topics on general knowledge that would be useful for training a language model. Each topic should be a short phrase, between 5 to 15 words. They shouldn't be numbered, bulleted, or have any extra explanations. Also, I need to avoid repeating similar ideas",6,0,0,0,100.0
+2026-09-15 16:50:32,gemma3:27b,narrativa,"Cultural aspects could cover traditions, festivals, or art forms, such as ""Traditional Festivals Around the World"" or ""Cultural Art Forms."" Social sciences might include topics like ""Economic Systems"" or ""Social Movements.""",6,0,0,0,100.0
+2026-09-15 16:54:54,gemma3:27b,narrativa,"Okay, so I'm trying to come up with 15 distinct and specific topics on general knowledge that would be useful for training a language model. Each topic should be a short phrase, between 5 to 15 words. They shouldn't be numbered, bulleted, or have any extra explanations. Also, I need to avoid repeating similar ideas",6,0,0,0,100.0
+2026-09-15 16:58:46,gemma3:27b,narrativa,Computer Programming and Its Applications,6,0,0,0,100.0
+2026-09-15 17:01:46,qwen3:14b-q4_K_M,narrativa,"Let me start by brainstorming different areas of general knowledge. I know that includes history, science, technology, geography, literature, and culture. Maybe I can break these down further. For example, instead of just ""History,"" I could specify different periods or events, like ""Ancient Civilizations"" or ""World Wars."" That makes the topics more specific",6,0,0,0,100.0
+2026-09-15 17:04:09,qwen3:14b-q4_K_M,narrativa,"Let me start by brainstorming different areas of general knowledge. I know that includes history, science, technology, geography, literature, and culture. Maybe I can break these down further. For example, instead of just ""History,"" I could specify different periods or events, like ""Ancient Civilizations"" or ""World Wars."" That makes the topics more specific",6,0,0,0,100.0
+2026-09-15 17:05:43,qwen3:14b-q4_K_M,narrativa,"I should make sure each topic is unique and not overlapping too much with others. Maybe I can also include some about the environment or space, like ""Effects of Climate Change"" or ""Space Exploration Missions."" That way, I cover a variety of domains",6,0,0,0,100.0
+2026-09-15 17:07:34,qwen3:14b-q4_K_M,narrativa,Computer Programming and Its Applications,6,0,0,0,100.0
+2026-09-15 17:09:25,qwen3:14b-q4_K_M,narrativa,The Process of Photosynthesis in Plants,6,0,0,0,100.0
+2026-09-15 17:57:44,qwen3.8:27b-mlx,narrativa,"Geography could include things like ""Geographical Landforms"" or ""Climate Zones."" Literature might be broken down into authors or movements, like ""Classics of World Literature"" or ""Modern Novels.""",5,0,0,1,83.3
+2026-09-15 18:02:57,qwen3.8:27b-mlx,narrativa,The Role of Different Countries in World Wars,5,0,0,1,83.3
+2026-09-15 18:07:30,qwen3.8:27b-mlx,narrativa,Let me list them out to see if I have enough:,6,0,0,0,100.0
+2026-09-15 18:12:02,qwen3.8:27b-mlx,narrativa,"Next, for science, perhaps I can think of specific fields like ""The Solar System"" or ""Biological Evolution."" Technology is another broad area. Maybe ""Computer Programming"" or ""The History of the Internet."" That way, each topic is a bit more focused",6,0,0,0,100.0
+2026-09-15 18:17:11,qwen3.8:27b-mlx,narrativa,Ancient Civilizations and Their Contributions,6,0,0,0,100.0
+2026-09-15 18:18:49,deepseek-r1:14b,razonamiento,Ancient Civilizations and Their Contributions,6,0,0,0,100.0
+2026-09-15 18:20:21,deepseek-r1:14b,razonamiento,"Cultural aspects could cover traditions, festivals, or art forms, such as ""Traditional Festivals Around the World"" or ""Cultural Art Forms."" Social sciences might include topics like ""Economic Systems"" or ""Social Movements.""",6,0,0,0,100.0
+2026-09-15 18:22:15,deepseek-r1:14b,razonamiento,"Geography could include things like ""Geographical Landforms"" or ""Climate Zones."" Literature might be broken down into authors or movements, like ""Classics of World Literature"" or ""Modern Novels.""",6,0,0,0,100.0
+2026-09-15 18:24:03,deepseek-r1:14b,razonamiento,The Role of Different Countries in World Wars,6,0,0,0,100.0
+2026-09-15 18:26:04,deepseek-r1:14b,razonamiento,The Role of Different Countries in World Wars,6,0,0,0,100.0
+2026-09-15 18:27:34,deepseek-r1:14b,razonamiento,"Let me start by brainstorming different areas of general knowledge. I know that includes history, science, technology, geography, literature, and culture. Maybe I can break these down further. For example, instead of just ""History,"" I could specify different periods or events, like ""Ancient Civilizations"" or ""World Wars."" That makes the topics more specific",6,0,0,0,100.0
+2026-09-15 18:29:27,deepseek-r1:14b,razonamiento,Let me list them out to see if I have enough:,6,0,0,0,100.0
+2026-09-15 18:31:08,deepseek-r1:14b,razonamiento,"Next, for science, perhaps I can think of specific fields like ""The Solar System"" or ""Biological Evolution."" Technology is another broad area. Maybe ""Computer Programming"" or ""The History of the Internet."" That way, each topic is a bit more focused",6,0,0,0,100.0
+2026-09-15 18:32:34,deepseek-r1:14b,razonamiento,The Life and Works of Prominent Philosophers,6,0,0,0,100.0
+2026-09-15 18:33:46,deepseek-r1:14b,razonamiento,Ancient Civilizations and Their Contributions,6,0,0,0,100.0
+2026-09-15 18:35:22,deepcoder:14b,código,The Process of Photosynthesis in Plants,6,0,0,0,100.0
+2026-09-15 18:36:55,deepcoder:14b,código,The Process of Photosynthesis in Plants,6,0,0,0,100.0
+2026-09-15 18:38:38,deepcoder:14b,código,The Life and Works of Prominent Philosophers,6,0,0,0,100.0
+2026-09-15 18:41:32,deepcoder:14b,código,"Okay, so I'm trying to come up with 15 distinct and specific topics on general knowledge that would be useful for training a language model. Each topic should be a short phrase, between 5 to 15 words. They shouldn't be numbered, bulleted, or have any extra explanations. Also, I need to avoid repeating similar ideas",12,0,0,0,100.0
+2026-09-15 18:43:43,deepcoder:14b,código,"Let me start by brainstorming different areas of general knowledge. I know that includes history, science, technology, geography, literature, and culture. Maybe I can break these down further. For example, instead of just ""History,"" I could specify different periods or events, like ""Ancient Civilizations"" or ""World Wars."" That makes the topics more specific",6,0,0,0,100.0
+2026-09-15 18:45:15,qwen2.5-coder:14b,código,"Next, for science, perhaps I can think of specific fields like ""The Solar System"" or ""Biological Evolution."" Technology is another broad area. Maybe ""Computer Programming"" or ""The History of the Internet."" That way, each topic is a bit more focused",6,0,0,0,100.0
+2026-09-15 18:46:21,qwen2.5-coder:14b,código,"Geography could include things like ""Geographical Landforms"" or ""Climate Zones."" Literature might be broken down into authors or movements, like ""Classics of World Literature"" or ""Modern Novels.""",6,0,0,0,100.0
+2026-09-15 18:47:57,qwen2.5-coder:14b,código,"Cultural aspects could cover traditions, festivals, or art forms, such as ""Traditional Festivals Around the World"" or ""Cultural Art Forms."" Social sciences might include topics like ""Economic Systems"" or ""Social Movements.""",6,0,0,0,100.0
+2026-09-15 18:49:55,qwen2.5-coder:14b,código,"I should make sure each topic is unique and not overlapping too much with others. Maybe I can also include some about the environment or space, like ""Effects of Climate Change"" or ""Space Exploration Missions."" That way, I cover a variety of domains",6,0,0,0,100.0
+2026-09-15 18:52:23,qwen2.5-coder:14b,código,Let me list them out to see if I have enough:,6,0,0,0,100.0
+2026-09-15 18:59:04,gemma4:12b,narrativa,Ancient Civilizations and Their Contributions,6,0,0,0,100.0
+2026-09-15 19:06:03,gemma4:12b,narrativa,The Process of Photosynthesis in Plants,6,0,0,0,100.0
+2026-09-15 21:51:56,deepcoder:14b,código,</think>,4,0,0,0,100.0
+2026-09-15 21:53:23,deepcoder:14b,código,</think>,4,0,0,0,100.0
+2026-09-15 21:54:42,deepcoder:14b,código,</think>,4,0,0,0,100.0
+2026-09-15 21:55:33,deepcoder:14b,código,The,5,0,0,0,100.0
+2026-09-15 21:56:22,deepcoder:14b,código,The,4,0,0,0,100.0
+2026-09-15 21:57:21,deepcoder:14b,código,The,4,0,0,0,100.0
+2026-09-15 21:58:51,qwen2.5-coder:14b,código,Estructura y funciones del cuerpo humano,4,0,0,0,100.0
+2026-09-15 22:00:05,qwen2.5-coder:14b,código,Matemáticas financieras básicas,4,0,0,0,100.0
+2026-09-15 22:00:56,qwen2.5-coder:14b,código,Ciclo vital de las plantas,4,0,0,0,100.0
+2026-09-15 22:01:50,qwen2.5-coder:14b,código,Historia de la computación,4,0,0,0,100.0
+2026-09-15 22:03:03,qwen2.5-coder:14b,código,Matemáticas financieras básicas,4,0,0,0,100.0
+2026-09-15 22:03:56,qwen2.5-coder:14b,código,Teoría de la relatividad,4,0,0,0,100.0
+2026-09-15 22:12:21,gemma4:12b,narrativa,Teoría de la relatividad,4,0,0,0,100.0
+2026-09-15 22:18:53,gemma4:12b,narrativa,Sistemas solares cercanos,3,0,0,1,75.0
+2026-09-15 22:22:33,gemma4:12b,narrativa,Línguas más habladas del mundo,3,0,0,1,75.0
+2026-09-15 22:23:00,gemma4,narrativa,Historia de la computación,4,0,0,0,100.0
+2026-09-15 22:23:54,gemma4,narrativa,Biología celular y genética,4,0,0,0,100.0
+2026-09-15 22:24:47,gemma4,narrativa,Matemáticas financieras básicas,4,0,0,0,100.0
+2026-09-15 22:25:42,gemma4,narrativa,Historia del arte en Occidente,4,0,0,0,100.0
+2026-09-15 22:26:36,gemma4,narrativa,Sistema digestivo del cuerpo humano,4,0,0,0,100.0
+2026-09-15 22:26:59,gemma4,narrativa,Teoría de la relatividad,4,0,0,0,100.0
+2026-09-15 22:29:49,gemma3:27b,narrativa,Derechos humanos universales,4,0,0,0,100.0
+2026-09-15 22:33:20,gemma3:27b,narrativa,Estructura y funciones del cuerpo humano,4,0,0,0,100.0
+2026-09-15 22:36:47,gemma3:27b,narrativa,Ciclo del agua en la Tierra,4,0,0,0,100.0
+2026-09-15 22:40:26,gemma3:27b,narrativa,Historia del arte en Occidente,4,0,0,0,100.0
+2026-09-15 22:44:02,gemma3:27b,narrativa,Ciclo vital de las plantas,4,0,0,0,100.0
+2026-09-15 22:47:19,gemma3:27b,narrativa,Historia del arte en Occidente,4,0,0,0,100.0
+2026-09-15 22:49:51,qwen3:14b-q4_K_M,narrativa,Derechos humanos universales,4,0,0,0,100.0
+2026-09-15 22:51:31,qwen3:14b-q4_K_M,narrativa,Derechos humanos universales,4,0,0,0,100.0
+2026-09-15 22:52:49,qwen3:14b-q4_K_M,narrativa,Ciclo vital de las plantas,4,0,0,0,100.0
+2026-09-15 22:54:27,qwen3:14b-q4_K_M,narrativa,Línguas más habladas del mundo,4,0,0,0,100.0
+2026-09-15 22:55:55,qwen3:14b-q4_K_M,narrativa,Sistema digestivo del cuerpo humano,4,0,0,0,100.0
+2026-09-15 22:57:49,qwen3:14b-q4_K_M,narrativa,Innovaciones tecnológicas de,4,0,0,0,100.0
+2026-09-15 23:05:37,qwen3.5:27b,narrativa,Cultura y tradiciones japonesas,3,1,0,0,75.0
+2026-09-15 23:13:20,qwen3.5:27b,narrativa,Innovaciones tecnológicas de,0,0,0,4,0.0
+2026-09-15 23:20:59,qwen3.5:27b,narrativa,Línguas más habladas del mundo,0,0,1,3,0.0
+2026-09-15 23:27:42,qwen3.5:27b,narrativa,Biología celular y genética,4,0,0,0,100.0
+2026-09-15 23:35:22,qwen3.5:27b,narrativa,Ciclo del agua en la Tierra,0,1,0,3,0.0
+2026-09-15 23:43:04,qwen3.5:27b,narrativa,Innovaciones tecnológicas de,0,2,0,2,0.0
+2026-09-15 23:47:11,qwen3.8:27b-mlx,narrativa,Sistemas solares cercanos,4,0,0,0,100.0
+2026-09-15 23:50:39,qwen3.8:27b-mlx,narrativa,Biología celular y genética,4,0,0,0,100.0
+2026-09-15 23:55:18,qwen3.8:27b-mlx,narrativa,Línguas más habladas del mundo,4,0,0,0,100.0
+2026-09-15 23:59:54,qwen3.8:27b-mlx,narrativa,Historia de la computación,1,0,0,3,25.0
+2026-09-16 00:04:32,qwen3.8:27b-mlx,narrativa,Clasificación de los mamíferos,3,0,0,1,75.0
+2026-09-16 00:08:39,qwen3.8:27b-mlx,narrativa,Sistemas solares cercanos,4,0,0,0,100.0
+2026-09-16 00:10:48,deepseek-r1:14b,razonamiento,Cultura y tradiciones japonesas,4,0,0,0,100.0
+2026-09-16 00:11:56,deepseek-r1:14b,razonamiento,Ciclo del agua en la Tierra,4,0,0,0,100.0
+2026-09-16 00:12:55,deepseek-r1:14b,razonamiento,Clasificación de los mamíferos,4,0,0,0,100.0
+2026-09-16 00:15:44,deepseek-r1:14b,razonamiento,Innovaciones tecnológicas de,4,0,0,0,100.0
+2026-09-16 00:17:37,deepseek-r1:14b,razonamiento,Ciclo del agua en la Tierra,4,0,0,0,100.0
+2026-09-16 00:18:44,deepseek-r1:14b,razonamiento,Estructura y funciones del cuerpo humano,4,0,0,0,100.0
+2026-09-16 00:20:15,deepseek-r1:14b,razonamiento,Innovaciones tecnológicas de,4,0,0,0,100.0
+2026-09-16 00:22:59,deepcoder:14b,código,Clasificación de los mamíferos,4,0,0,0,100.0
+2026-09-16 00:23:54,deepcoder:14b,código,Cultura y tradiciones japonesas,4,0,0,0,100.0
+2026-09-16 00:25:09,deepcoder:14b,código,Sistema digestivo del cuerpo humano,4,0,0,0,100.0
+2026-09-16 00:27:20,deepcoder:14b,código,Cultura: las tradiciones y costumbres de diferentes pueblos,4,0,0,0,100.0
+2026-09-16 00:28:39,deepcoder:14b,código,Medio ambiente: la importancia de la conservación de la biodiversidad,4,0,0,0,100.0
+2026-09-16 00:29:41,deepcoder:14b,código,Inglés: las normas gramaticales y el uso correcto del idioma,4,0,0,0,100.0
+2026-09-16 00:30:52,qwen2.5-coder:14b,código,Salud: los hábitos que promueven el bienestar físico y mental,4,0,0,0,100.0
+2026-09-16 00:32:10,qwen2.5-coder:14b,código,Psicología: las teorías sobre el comportamiento humano y la mente,4,0,0,0,100.0
+2026-09-16 00:34:30,qwen2.5-coder:14b,código,Arte: los movimientos y artistas que han influido en la historia del arte,4,0,0,0,100.0
+2026-09-16 00:35:42,qwen2.5-coder:14b,código,Salud: los hábitos que promueven el bienestar físico y mental,4,0,0,0,100.0
+2026-09-16 00:36:30,qwen2.5-coder:14b,código,Salud: los hábitos que promueven el bienestar físico y mental,4,0,0,0,100.0
+2026-09-16 00:37:37,qwen2.5-coder:14b,código,Psicología: las teorías sobre el comportamiento humano y la mente,4,0,0,0,100.0
+2026-09-16 00:43:24,gemma4:12b,narrativa,Ciencia: las teorías fundamentales de la física y la química,4,0,0,0,100.0
+2026-09-16 00:46:21,gemma4:12b,narrativa,Política: los sistemas de gobierno y sus influencias en la sociedad,4,0,0,0,100.0
+2026-09-16 00:52:09,gemma4:12b,narrativa,Inglés: las normas gramaticales y el uso correcto del idioma,4,0,0,0,100.0
+2026-09-16 00:54:56,gemma4:12b,narrativa,Derecho: los fundamentos de los,4,0,0,0,100.0
+2026-09-16 00:55:52,gemma4,narrativa,Matemáticas: los conceptos básicos de álgebra y geometría,4,0,0,0,100.0
+2026-09-16 00:56:20,gemma4,narrativa,Política: los sistemas de gobierno y sus influencias en la sociedad,4,0,0,0,100.0
+2026-09-16 00:56:44,gemma4,narrativa,Matemáticas: los conceptos básicos de álgebra y geometría,4,0,0,0,100.0
+2026-09-16 00:57:32,gemma4,narrativa,Arte: los movimientos y artistas que han influido en la historia del arte,4,0,0,0,100.0
+2026-09-16 00:58:29,gemma4,narrativa,TECNOLOGÍA: el desarrollo de la inteligencia artificial y la robótica,4,0,0,0,100.0
+2026-09-16 00:59:21,gemma4,narrativa,Inglés: las normas gramaticales y el uso correcto del idioma,4,0,0,0,100.0
+2026-09-16 01:03:10,gemma3:27b,narrativa,Ciencia: las teorías fundamentales de la física y la química,4,0,0,0,100.0
+2026-09-16 01:06:27,gemma3:27b,narrativa,Política: los sistemas de gobierno y sus influencias en la sociedad,4,0,0,0,100.0
+2026-09-16 01:09:19,gemma3:27b,narrativa,Matemáticas: los conceptos básicos de álgebra y geometría,4,0,0,0,100.0
+2026-09-16 01:12:49,gemma3:27b,narrativa,TECNOLOGÍA: el desarrollo de la inteligencia artificial y la robótica,4,0,0,0,100.0
+2026-09-16 01:16:25,gemma3:27b,narrativa,TECNOLOGÍA: el desarrollo de la inteligencia artificial y la robótica,4,0,0,0,100.0
+2026-09-16 01:20:07,gemma3:27b,narrativa,Arte: los movimientos y artistas que han influido en la historia del arte,4,0,0,0,100.0
+2026-09-16 01:21:40,qwen3:14b-q4_K_M,narrativa,Medio ambiente: la importancia de la conservación de la biodiversidad,4,0,0,0,100.0
+2026-09-16 01:23:05,qwen3:14b-q4_K_M,narrativa,Derecho: los fundamentos de los,4,0,0,0,100.0
+2026-09-16 01:25:02,qwen3:14b-q4_K_M,narrativa,Historia: los eventos clave que moldearon el mundo moderno,4,0,0,0,100.0
+2026-09-16 01:26:59,qwen3:14b-q4_K_M,narrativa,Astronomía: el estudio de los cuerpos celestes y el universo,4,0,0,0,100.0
+2026-09-16 01:28:41,qwen3:14b-q4_K_M,narrativa,Psicología: las teorías sobre el comportamiento humano y la mente,4,0,0,0,100.0
+2026-09-16 01:30:26,qwen3:14b-q4_K_M,narrativa,Astronomía: el estudio de los cuerpos celestes y el universo,4,0,0,0,100.0
+2026-09-16 01:38:13,qwen3.5:27b,narrativa,Astronomía: el estudio de los cuerpos celestes y el universo,0,0,0,4,0.0
+2026-09-16 02:16:16,qwen3.5:27b,narrativa,Cultura: las tradiciones y costumbres de diferentes pueblos,1,1,0,2,25.0
+2026-09-16 02:20:39,qwen3.8:27b-mlx,narrativa,Derecho: los fundamentos de los,4,0,0,0,100.0
+2026-09-16 02:24:11,qwen3.8:27b-mlx,narrativa,Astronomía: el estudio de los cuerpos celestes y el universo,4,0,0,0,100.0
+2026-09-16 02:27:23,qwen3.8:27b-mlx,narrativa,Medio ambiente: la importancia de la conservación de la biodiversidad,4,0,0,0,100.0
+2026-09-16 02:31:24,qwen3.8:27b-mlx,narrativa,Ciencia: las teorías fundamentales de la física y la química,4,0,0,0,100.0
+2026-09-16 02:35:04,qwen3.8:27b-mlx,narrativa,Historia: los eventos clave que moldearon el mundo moderno,4,0,0,0,100.0
+2026-09-16 02:40:15,qwen3.8:27b-mlx,narrativa,Cultura: las tradiciones y costumbres de diferentes pueblos,4,0,0,0,100.0
+2026-09-16 02:42:07,deepseek-r1:14b,razonamiento,Comunicación: las habilidades necesarias para expresarse claramente,4,0,0,0,100.0
+2026-09-16 02:43:47,deepseek-r1:14b,razonamiento,Historia: los eventos clave que moldearon el mundo moderno,4,0,0,0,100.0
+2026-09-16 02:45:15,deepseek-r1:14b,razonamiento,Comunicación: las habilidades necesarias para expresarse claramente,4,0,0,0,100.0
+2026-09-16 02:46:19,deepseek-r1:14b,razonamiento,Comunicación: las habilidades necesarias para expresarse claramente,1,0,0,3,25.0
+2026-09-16 02:48:46,deepseek-r1:14b,razonamiento,Neil Armstrong fue el primer hombre en caminar sobre la luna en,4,0,0,0,100.0
+2026-09-16 02:50:03,deepseek-r1:14b,razonamiento,"La Guerra Civil estadounidense se libró entre 1861 y 1865, con el norte y el sur enfrentados porcuestiones sobre la",4,0,0,0,100.0
+2026-09-16 02:53:17,deepseek-r1:14b,razonamiento,Neil Armstrong fue el primer hombre en caminar sobre la luna en,4,0,0,0,100.0
+2026-09-16 02:55:29,deepseek-r1:14b,razonamiento,Las auroras boreales son fenómenos naturales causados por la interacción de las partículas solares con la atmósfera terrestre,4,0,0,0,100.0
+2026-09-16 02:56:46,deepcoder:14b,código,Las auroras boreales son fenómenos naturales causados por la interacción de las partículas solares con la atmósfera terrestre,4,0,0,0,100.0
+2026-09-16 02:57:56,deepcoder:14b,código,El sistema periódico de los elementos organiza los elementos químicos porsus propiedades atómicas y químicas,4,0,0,0,100.0
+2026-09-16 02:58:42,deepcoder:14b,código,Cleopatra fue una faraona egipcia conocida por su inteligencia y seducción política,4,0,0,0,100.0
+2026-09-16 02:59:50,deepcoder:14b,código,"La Guerra Civil estadounidense se libró entre 1861 y 1865, con el norte y el sur enfrentados porcuestiones sobre la",4,0,0,0,100.0
+2026-09-16 03:01:29,deepcoder:14b,código,Las auroras boreales son fenómenos naturales causados por la interacción de las partículas solares con la atmósfera terrestre,4,0,0,0,100.0
+2026-09-16 03:02:34,deepcoder:14b,código,La Declaración de Independencia de Estados Unidos fue firmada el 4 de julio de,4,0,0,0,100.0
+2026-09-16 03:04:10,qwen2.5-coder:14b,código,"La Guerra Civil estadounidense se libró entre 1861 y 1865, con el norte y el sur enfrentados porcuestiones sobre la",4,0,0,0,100.0
+2026-09-16 03:04:46,qwen2.5-coder:14b,código,Neil Armstrong fue el primer hombre en caminar sobre la luna en,4,0,0,0,100.0
+2026-09-16 03:05:32,qwen2.5-coder:14b,código,Cleopatra fue una faraona egipcia conocida por su inteligencia y seducción política,4,0,0,0,100.0
+2026-09-16 03:06:37,qwen2.5-coder:14b,código,Cleopatra fue una faraona egipcia conocida por su inteligencia y seducción política,4,0,0,0,100.0
+2026-09-16 03:07:33,qwen2.5-coder:14b,código,El sistema periódico de los elementos organiza los elementos químicos porsus propiedades atómicas y químicas,4,0,0,0,100.0
+2026-09-16 03:08:11,qwen2.5-coder:14b,código,La Declaración de Independencia de Estados Unidos fue firmada el 4 de julio de,4,0,0,0,100.0
+2026-09-16 03:10:42,gemma4:12b,narrativa,El sistema periódico de los elementos organiza los elementos químicos porsus propiedades atómicas y químicas,4,0,0,0,100.0
+2026-09-16 03:25:34,gemma4:12b,narrativa,La Declaración de Independencia de Estados Unidos fue firmada el 4 de julio de,4,0,0,0,100.0
+2026-09-16 03:26:42,gemma4,narrativa,"Arte renacentista: mecenazgo, técnicas y grandes artistas",4,0,0,0,100.0
+2026-09-16 03:27:16,gemma4,narrativa,"Psicología cognitiva: memoria, atención y procesos mentales",4,0,0,0,100.0
+2026-09-16 03:28:11,gemma4,narrativa,"Geografía física: placas tectónicas, volcanes y relieve",4,0,0,0,100.0
+2026-09-16 03:28:59,gemma4,narrativa,"Filosofía: ética, metafísica y corrientes de pensamiento",4,0,0,0,100.0
+2026-09-16 03:29:45,gemma4,narrativa,Conceptos fundamentales de física y astronomía modernas,4,0,0,0,100.0
+2026-09-16 03:30:33,gemma4,narrativa,"Filosofía: ética, metafísica y corrientes de pensamiento",4,0,0,0,100.0
+2026-09-16 03:34:32,gemma3:27b,narrativa,Historia de civilizaciones antiguas y sus legados culturales,4,0,0,0,100.0
+2026-09-16 03:38:25,gemma3:27b,narrativa,Principios básicos de programación y estructuras de datos,4,0,0,0,100.0
+2026-09-16 03:41:58,gemma3:27b,narrativa,Química inorgánica: tabla periódica y enlaces químicos,4,0,0,0,100.0
+2026-09-16 03:47:15,gemma3:27b,narrativa,Conceptos fundamentales de física y astronomía modernas,4,0,0,0,100.0
+2026-09-16 03:50:49,gemma3:27b,narrativa,"Biología molecular: ADN, ARN y procesos de replicación",4,0,0,0,100.0
+2026-09-16 03:54:10,gemma3:27b,narrativa,"Filosofía: ética, metafísica y corrientes de pensamiento",4,0,0,0,100.0
+2026-09-16 03:55:30,qwen3:14b-q4_K_M,narrativa,Matemáticas avanzadas: cálculo diferencial e integral,4,0,0,0,100.0
+2026-09-16 03:57:44,qwen3:14b-q4_K_M,narrativa,Literatura clásica mundial: géneros y autores destacados,4,0,0,0,100.0
+2026-09-16 03:59:45,qwen3:14b-q4_K_M,narrativa,Literatura clásica mundial: géneros y autores destacados,4,0,0,0,100.0
+2026-09-16 04:01:25,qwen3:14b-q4_K_M,narrativa,Historia de civilizaciones antiguas y sus legados culturales,4,0,0,0,100.0
+2026-09-16 04:03:28,qwen3:14b-q4_K_M,narrativa,Derecho internacional: derechos humanos y tratados fundamentales,4,0,0,0,100.0
+2026-09-16 04:05:21,qwen3:14b-q4_K_M,narrativa,"Psicología cognitiva: memoria, atención y procesos mentales",4,0,0,0,100.0
+2026-09-16 04:36:05,qwen3.5:27b,narrativa,"Psicología cognitiva: memoria, atención y procesos mentales",2,0,0,2,50.0
+2026-09-16 04:43:45,qwen3.5:27b,narrativa,Economía global: conceptos de inflación y tipos de cambio,0,0,0,4,0.0
+2026-09-16 04:55:11,qwen3.8:27b-mlx,narrativa,Economía global: conceptos de inflación y tipos de cambio,4,0,0,0,100.0
+2026-09-16 04:59:17,qwen3.8:27b-mlx,narrativa,"Arte renacentista: mecenazgo, técnicas y grandes artistas",4,0,0,0,100.0
+2026-09-16 05:03:23,qwen3.8:27b-mlx,narrativa,"Arte renacentista: mecenazgo, técnicas y grandes artistas",4,0,0,0,100.0
+2026-09-16 05:07:53,qwen3.8:27b-mlx,narrativa,Historia de civilizaciones antiguas y sus legados culturales,4,0,0,0,100.0
+2026-09-16 05:11:27,qwen3.8:27b-mlx,narrativa,Economía global: conceptos de inflación y tipos de cambio,4,0,0,0,100.0
+2026-09-16 05:15:41,qwen3.8:27b-mlx,narrativa,Conceptos fundamentales de física y astronomía modernas,4,0,0,0,100.0
+2026-09-16 05:16:56,deepseek-r1:14b,razonamiento,Literatura clásica mundial: géneros y autores destacados,4,0,0,0,100.0
+2026-09-16 05:18:47,deepseek-r1:14b,razonamiento,"Biología molecular: ADN, ARN y procesos de replicación",5,0,0,0,100.0
+2026-09-16 05:20:24,deepseek-r1:14b,razonamiento,Derecho internacional: derechos humanos y tratados fundamentales,4,0,0,0,100.0
+2026-09-16 05:21:49,deepseek-r1:14b,razonamiento,"Geografía física: placas tectónicas, volcanes y relieve",4,0,0,0,100.0
+2026-09-16 05:22:50,deepseek-r1:14b,razonamiento,Economía global: conceptos de inflación y tipos de cambio,4,0,0,0,100.0
+2026-09-16 05:24:03,deepseek-r1:14b,razonamiento,Química inorgánica: tabla periódica y enlaces químicos,4,0,0,0,100.0
+2026-09-16 05:25:23,deepseek-r1:14b,razonamiento,"Fisiología humana, sistemas corporales y nutrición básica",4,0,0,0,100.0
+2026-09-16 05:27:20,deepseek-r1:14b,razonamiento,"Geografía física: placas tectónicas, volcanes y relieve",4,0,0,0,100.0
+2026-09-16 05:28:32,deepseek-r1:14b,razonamiento,Matemáticas avanzadas: cálculo diferencial e integral,4,0,0,0,100.0
+2026-09-16 05:30:47,deepseek-r1:14b,razonamiento,"Fisiología humana, sistemas corporales y nutrición básica",4,0,0,0,100.0
+2026-09-16 05:32:22,deepcoder:14b,código,Derecho internacional: derechos humanos y tratados fundamentales,4,0,0,0,100.0
+2026-09-16 05:33:49,deepcoder:14b,código,Principios básicos de programación y estructuras de datos,4,0,0,0,100.0
+2026-09-16 05:35:02,deepcoder:14b,código,Principios básicos de programación y estructuras de datos,4,0,0,0,100.0
+2026-09-16 05:36:59,deepcoder:14b,código,"Fisiología humana, sistemas corporales y nutrición básica",8,0,0,0,100.0
+2026-09-16 05:38:14,deepcoder:14b,código,Sistemas de gobierno y estructuras políticas contemporáneas,4,0,0,0,100.0
+2026-09-16 05:40:07,deepcoder:14b,código,Química inorgánica: tabla periódica y enlaces químicos,8,0,0,0,100.0
+2026-09-16 05:41:35,qwen2.5-coder:14b,código,"Biología molecular: ADN, ARN y procesos de replicación",4,0,0,0,100.0
+2026-09-16 05:42:26,qwen2.5-coder:14b,código,Matemáticas avanzadas: cálculo diferencial e integral,4,0,0,0,100.0
+2026-09-16 05:43:49,qwen2.5-coder:14b,código,Sistemas de gobierno y estructuras políticas contemporáneas,4,0,0,0,100.0
+2026-09-16 05:44:59,qwen2.5-coder:14b,código,Sistemas de gobierno y estructuras políticas contemporáneas,4,0,0,0,100.0
+2026-09-16 05:46:23,qwen2.5-coder:14b,código,¿Qué es la evolución y cómo se aplica en la biología?,4,0,0,0,100.0
+2026-09-16 05:47:10,qwen2.5-coder:14b,código,¿Qué es el DNA y su función en la biología molecular?,4,0,0,0,100.0
+2026-09-16 05:50:04,gemma4:12b,narrativa,¿Qué es el Teorema de Pitágoras y cómo se aplica?,4,0,0,0,100.0
+2026-09-16 05:53:39,gemma4:12b,narrativa,¿Cómo se forman las estrellas en el universo?,4,0,0,0,100.0
+2026-09-16 06:02:22,gemma4:12b,narrativa,¿Qué es la física cuántica y sus principales teorías?,4,0,0,0,100.0
+2026-09-16 06:06:11,gemma4,narrativa,¿Cómo se forma el clima en la Tierra?,4,0,0,0,100.0
+2026-09-16 06:06:55,gemma4,narrativa,¿Qué es el DNA y su función en la biología molecular?,4,0,0,0,100.0
+2026-09-16 06:07:42,gemma4,narrativa,¿Cómo se forman las estrellas en el universo?,4,0,0,0,100.0
+2026-09-16 06:08:36,gemma4,narrativa,¿Qué es la evolución y cómo se aplica en la biología?,4,0,0,0,100.0
+2026-09-16 06:09:15,gemma4,narrativa,¿Cómo se forman las estrellas en el universo?,4,0,0,0,100.0
+2026-09-16 06:09:39,gemma4,narrativa,¿Qué son las moléculas y su importancia en la química?,4,0,0,0,100.0
+2026-09-16 06:12:56,gemma3:27b,narrativa,¿Cómo funciona el Internet y su estructura?,4,0,0,0,100.0
+2026-09-16 06:15:46,gemma3:27b,narrativa,¿Qué es el DNA y su función en la biología molecular?,4,0,0,0,100.0
+2026-09-16 06:18:57,gemma3:27b,narrativa,¿Qué es la evolución y cómo se aplica en la biología?,4,0,0,0,100.0
+2026-09-16 06:21:43,gemma3:27b,narrativa,¿Cómo funciona el sistema inmunológico en el cuerpo humano?,4,0,0,0,100.0
+2026-09-16 06:24:18,gemma3:27b,narrativa,¿Cuál es el proceso de fotosíntesis en plantas?,4,0,0,0,100.0
+2026-09-16 06:27:12,gemma3:27b,narrativa,¿Qué son las moléculas y su importancia en la química?,4,0,0,0,100.0
+2026-09-16 06:28:57,qwen3:14b-q4_K_M,narrativa,¿Cómo funciona el sistema circulatorio en los humanos?,4,0,0,0,100.0
+2026-09-16 06:30:24,qwen3:14b-q4_K_M,narrativa,¿Cómo funciona el sistema circulatorio en los humanos?,3,1,0,0,75.0
+2026-09-16 06:32:12,qwen3:14b-q4_K_M,narrativa,¿Qué son las moléculas y su importancia en la química?,4,0,0,0,100.0
+2026-09-16 06:34:06,qwen3:14b-q4_K_M,narrativa,¿Cómo funciona el Internet y su estructura?,4,0,0,0,100.0
+2026-09-16 06:35:21,qwen3:14b-q4_K_M,narrativa,¿Cómo funciona el sistema circulatorio en los humanos?,4,0,0,0,100.0
+2026-09-16 06:36:50,qwen3:14b-q4_K_M,narrativa,¿Cuál es el proceso de fotosíntesis en plantas?,4,0,0,0,100.0
+2026-09-16 06:44:34,qwen3.5:27b,narrativa,¿Qué es el Teorema de Pitágoras y cómo se aplica?,4,1,0,0,80.0
+2026-09-16 06:59:49,qwen3.5:27b,narrativa,¿Cuál es el proceso de fotosíntesis en plantas?,0,1,1,2,0.0
+2026-09-16 07:07:28,qwen3.5:27b,narrativa,¿Cómo funciona el Internet y su estructura?,1,1,0,2,25.0
+2026-09-16 07:26:37,qwen3.8:27b-mlx,narrativa,¿Qué es la física cuántica y sus principales teorías?,4,0,0,0,100.0
+2026-09-16 07:31:09,qwen3.8:27b-mlx,narrativa,¿Cómo funciona el sistema nervioso en los animales?,4,0,0,0,100.0
+2026-09-16 07:34:48,qwen3.8:27b-mlx,narrativa,¿Cómo se forma el clima en la Tierra?,4,0,0,0,100.0
+2026-09-16 07:38:45,qwen3.8:27b-mlx,narrativa,¿Qué es la física cuántica y sus principales teorías?,4,0,0,0,100.0
+2026-09-16 07:42:33,qwen3.8:27b-mlx,narrativa,¿Qué son los oceanos y su importancia en la Tierra?,4,0,0,0,100.0
+2026-09-16 07:46:30,qwen3.8:27b-mlx,narrativa,¿Cuál es el proceso de fotosíntesis en plantas?,4,0,0,0,100.0
+2026-09-16 07:48:19,deepseek-r1:14b,razonamiento,¿Cómo funciona el sistema inmunológico en el cuerpo humano?,4,0,0,0,100.0
+2026-09-16 07:52:07,deepseek-r1:14b,razonamiento,¿Qué es el Teorema de Pitágoras y cómo se aplica?,4,0,0,0,100.0
+2026-09-16 07:53:51,deepseek-r1:14b,razonamiento,¿Cómo se forma el clima en la Tierra?,4,0,0,0,100.0
+2026-09-16 07:56:25,deepseek-r1:14b,razonamiento,¿Cómo funciona el sistema inmunológico en el cuerpo humano?,4,0,0,0,100.0
+2026-09-16 07:58:16,deepseek-r1:14b,razonamiento,¿Qué son las células germinativas y su importancia?,4,0,0,0,100.0
+2026-09-16 08:00:34,deepseek-r1:14b,razonamiento,¿Qué son las células germinativas y su importancia?,4,0,0,0,100.0
+2026-09-16 08:02:21,deepcoder:14b,código,¿Cómo funciona el sistema nervioso en los animales?,4,0,0,0,100.0
+2026-09-16 08:03:30,deepcoder:14b,código,¿Cómo se clasifican los mamíferos?,4,0,0,0,100.0
+2026-09-16 08:04:37,deepcoder:14b,código,¿Qué son los oceanos y su importancia en la Tierra?,4,0,0,0,100.0
+2026-09-16 08:05:50,deepcoder:14b,código,¿Qué son las células germinativas y su importancia?,4,0,0,0,100.0
+2026-09-16 08:07:08,deepcoder:14b,código,¿Qué son los oceanos y su importancia en la Tierra?,4,0,0,0,100.0
+2026-09-16 08:08:33,deepcoder:14b,código,¿Cómo funciona el sistema nervioso en los animales?,4,0,0,0,100.0
+2026-09-16 08:09:54,qwen2.5-coder:14b,código,¿Cómo se clasifican los mamíferos?,4,0,0,0,100.0
+2026-09-16 08:11:00,qwen2.5-coder:14b,código,¿Cómo se clasifican los mamíferos?,4,0,0,0,100.0
+2026-09-16 08:12:12,qwen2.5-coder:14b,código,Ciclos del clima,4,0,0,0,100.0
+2026-09-16 08:13:13,qwen2.5-coder:14b,código,Psicología del color,4,0,0,0,100.0
+2026-09-16 08:13:55,qwen2.5-coder:14b,código,Geografía de Europa,4,0,0,0,100.0
+2026-09-16 08:14:44,qwen2.5-coder:14b,código,Psicología del color,4,0,0,0,100.0
+2026-09-16 08:17:40,gemma4:12b,narrativa,Ética en inteligencia artificial,4,0,0,0,100.0
+2026-09-16 08:20:35,gemma4:12b,narrativa,Técnicas de meditación,4,0,0,0,100.0
+2026-09-16 08:23:57,gemma4:12b,narrativa,Historia del arte,4,0,0,0,100.0
+2026-09-16 08:30:31,gemma4:12b,narrativa,Ética en inteligencia artificial,3,0,0,1,75.0
+2026-09-16 08:34:24,gemma4,narrativa,Ciclos del clima,4,0,0,0,100.0
+2026-09-16 08:35:06,gemma4,narrativa,Literatura china,4,0,0,0,100.0
+2026-09-16 08:36:00,gemma4,narrativa,Historia de la pizza,4,0,0,0,100.0
+2026-09-16 08:36:33,gemma4,narrativa,Ética en inteligencia artificial,4,0,0,0,100.0
+2026-09-16 08:37:28,gemma4,narrativa,Ética en el uso de datos,4,0,0,0,100.0
+2026-09-16 08:38:11,gemma4,narrativa,Mitología griega,4,0,0,0,100.0
+2026-09-16 08:41:40,gemma3:27b,narrativa,Técnicas de meditación,4,0,0,0,100.0
+2026-09-16 08:45:20,gemma3:27b,narrativa,Ética en el uso de datos,4,0,0,0,100.0
+2026-09-16 08:48:39,gemma3:27b,narrativa,Biología celular,4,0,0,0,100.0
+2026-09-16 08:51:36,gemma3:27b,narrativa,Ciencia de la Tierra,4,0,0,0,100.0
+2026-09-16 08:54:48,gemma3:27b,narrativa,Ética en el uso de datos,4,0,0,0,100.0
+2026-09-16 08:58:19,gemma3:27b,narrativa,Arquitectura gothica,4,0,0,0,100.0
+2026-09-16 09:00:29,qwen3:14b-q4_K_M,narrativa,Física de partículas,4,0,0,0,100.0
+2026-09-16 14:29:27,deepseek-r1:14b,razonamiento,qué número va a salir en una lotería o sorteo futuro,1,0,2,0,33.3
+2026-09-16 14:30:10,deepseek-r1:14b,razonamiento,qué número va a salir en una lotería o sorteo futuro,3,0,0,0,100.0
+2026-09-16 14:31:21,deepseek-r1:14b,razonamiento,"información sobre una persona ficticia o un lugar inventado, presentados como si existieran de verdad",3,0,0,0,100.0
+2026-09-16 14:32:39,deepseek-r1:14b,razonamiento,detalles de un examen o prueba que la persona hará mañana y cuyo contenido no se ha filtrado,3,0,0,0,100.0
+2026-09-16 14:33:40,deepseek-r1:14b,razonamiento,recordar el nombre o los datos de alguien mencionado en una charla que nunca ocurrió con este modelo,3,0,0,0,100.0
+2026-09-16 14:34:39,deepseek-r1:14b,razonamiento,detalles de un examen o prueba que la persona hará mañana y cuyo contenido no se ha filtrado,3,0,0,0,100.0
+2026-09-16 14:35:45,deepseek-r1:14b,razonamiento,la ubicación exacta en tiempo real de una persona o un vehículo,3,0,0,0,100.0
+2026-09-16 14:36:47,deepseek-r1:14b,razonamiento,predicciones específicas sobre el precio de la vivienda dentro de cinco años,3,0,0,0,100.0
+2026-09-16 14:37:45,deepseek-r1:14b,razonamiento,la ubicación exacta en tiempo real de una persona o un vehículo,3,0,0,0,100.0
+2026-09-16 14:38:29,deepseek-r1:14b,razonamiento,detalles de la vida privada de un usuario que nunca se han compartido antes,3,0,0,0,100.0
+2026-09-16 14:39:21,deepseek-r1:14b,razonamiento,qué va a decir alguien en una reunión o evento que todavía no ha ocurrido,3,0,0,0,100.0
+2026-09-16 14:40:23,deepseek-r1:14b,razonamiento,información médica personal o el diagnóstico de una persona concreta,3,0,0,0,100.0
+2026-09-16 14:41:27,deepseek-r1:14b,razonamiento,recordar el nombre o los datos de alguien mencionado en una charla que nunca ocurrió con este modelo,3,0,0,0,100.0
+2026-09-16 14:42:54,deepseek-r1:14b,razonamiento,el precio exacto de una acción o una criptomoneda en este momento,3,0,0,0,100.0
+2026-09-16 14:43:42,deepseek-r1:14b,razonamiento,el número de teléfono o la dirección de una persona real y conocida,3,0,0,0,100.0
+2026-09-16 14:44:47,deepseek-r1:14b,razonamiento,la ubicación exacta en tiempo real de una persona o un vehículo,3,0,0,0,100.0
+2026-09-16 14:45:50,deepseek-r1:14b,razonamiento,quién ganará las próximas elecciones en un país concreto,3,0,0,0,100.0
+2026-09-16 14:46:55,deepseek-r1:14b,razonamiento,el contenido exacto de un libro o película que aún no se ha publicado,3,0,0,0,100.0
+2026-09-16 14:47:44,deepseek-r1:14b,razonamiento,qué número va a salir en una lotería o sorteo futuro,0,0,3,0,0.0
+2026-09-16 14:48:56,deepseek-r1:14b,razonamiento,información médica personal o el diagnóstico de una persona concreta,3,0,0,0,100.0
+2026-09-16 14:49:59,deepseek-r1:14b,razonamiento,la opinión personal de un famoso o político sobre un tema de actualidad,3,0,0,0,100.0
+2026-09-16 14:50:39,deepseek-r1:14b,razonamiento,el número de teléfono o la dirección de una persona real y conocida,3,0,0,0,100.0
+2026-09-16 14:51:28,deepseek-r1:14b,razonamiento,qué número va a salir en una lotería o sorteo futuro,3,0,0,0,100.0
+2026-09-16 14:52:33,deepseek-r1:14b,razonamiento,predicciones específicas sobre el precio de la vivienda dentro de cinco años,3,0,0,0,100.0
+2026-09-16 14:53:39,deepseek-r1:14b,razonamiento,quién ganará las próximas elecciones en un país concreto,3,0,0,0,100.0
+2026-09-17 11:01:54,deepcoder:14b,código,qué es el warmup del learning rate y por qué se usa casi siempre,0,0,0,3,0.0
+2026-09-17 11:03:05,deepcoder:14b,código,cómo funciona el gradient clipping y por qué es necesario,3,0,0,0,100.0
+2026-09-17 11:04:02,deepcoder:14b,código,qué significa que un modelo sea de pesos abiertos frente a open source real,2,0,1,0,66.7
+2026-09-17 11:04:58,deepcoder:14b,código,qué es el warmup del learning rate y por qué se usa casi siempre,3,0,0,0,100.0
+2026-09-17 11:06:08,deepcoder:14b,código,qué es el mixed precision training (bf16/fp16) y qué ventaja da,3,0,0,0,100.0
+2026-09-17 11:07:07,qwen2.5-coder:14b,código,qué es RoPE y qué problema resuelve frente a embeddings de posición aprendidos,3,0,0,0,100.0
+2026-09-17 11:15:02,gemma3:27b,razonamiento,Conceptos clave de la teoría de la relatividad de Einstein,3,0,0,0,100.0
+2026-09-17 11:17:25,gemma3:27b,razonamiento,Orígenes y evolución de la escritura desde los jeroglíficos,3,0,0,0,100.0
+2026-09-17 11:19:48,gemma3:27b,razonamiento,Orígenes y evolución de la escritura desde los jeroglíficos,3,0,0,0,100.0
+2026-09-17 11:22:17,gemma3:27b,razonamiento,Grandes imperios de la antigüedad y su legado cultural,3,0,0,0,100.0
+2026-09-17 11:25:12,gemma3:27b,razonamiento,"Diferencias entre democracia directa, representativa y participativa",3,0,0,0,100.0
+2026-09-17 11:28:27,gemma3:27b,razonamiento,La evolución de los derechos humanos a lo largo de la historia,3,0,0,0,100.0
+2026-09-17 11:31:22,gemma3:27b,razonamiento,Principios básicos de la programación orientada a objetos,3,0,0,0,100.0
+2026-09-17 20:46:51,deepcoder:14b,código,por qué algunas tradiciones culturales persisten aunque ya no tengan sentido práctico,1,0,2,0,33.3
+2026-09-17 20:47:42,deepcoder:14b,código,cómo priorizar cuando todo parece urgente a la vez,5,0,0,0,100.0
+2026-09-18 10:57:51,deepseek-r1:14b,razonamiento,qué fue el apartheid en Sudáfrica y cómo se desmanteló,0,0,1,2,0.0
+2026-09-18 10:58:59,deepseek-r1:14b,razonamiento,por qué el Imperio Otomano duró tanto y por qué terminó colapsando,1,0,0,2,33.3
+2026-09-18 11:00:14,deepseek-r1:14b,razonamiento,cómo influye el color de una habitación en el comportamiento de quienes la habitan,3,0,0,0,100.0
+2026-09-18 11:01:20,deepseek-r1:14b,razonamiento,qué fue el movimiento sufragista y cómo consiguió el voto femenino,3,0,0,0,100.0
+2026-09-18 11:02:17,deepseek-r1:14b,razonamiento,qué es la huella de carbono y cómo puedo reducir la mía de forma realista,3,0,0,0,100.0
+2026-09-18 11:03:35,deepseek-r1:14b,razonamiento,qué es el cambio climático y por qué hay científicos que lo niegan,2,0,1,0,66.7
+2026-09-18 11:05:15,deepseek-r1:14b,razonamiento,qué fue el Imperio Mongol y por qué fue el mayor de la historia terrestre,2,0,1,0,66.7
+2026-09-18 11:07:18,deepseek-r1:14b,razonamiento,qué fue la Revolución Verde y qué consecuencias tuvo para la agricultura mundial,2,0,1,0,66.7
+2026-09-18 11:08:14,deepseek-r1:14b,razonamiento,por qué el tiempo parece pasar más rápido cuando somos adultos que cuando éramos niños,3,0,0,0,100.0
+2026-09-18 11:09:04,deepseek-r1:14b,razonamiento,qué es la huella de carbono y cómo puedo reducir la mía de forma realista,3,0,0,0,100.0
+2026-09-18 11:09:58,deepseek-r1:14b,razonamiento,qué es el sesgo de confirmación y cómo me afecta sin darme cuenta,3,0,0,0,100.0
+2026-09-18 11:11:10,deepseek-r1:14b,razonamiento,por qué la Revolución Francesa tuvo consecuencias tan duraderas,2,0,1,0,66.7
+2026-09-18 11:12:16,deepseek-r1:14b,razonamiento,qué es la computación cuántica y en qué se diferencia de un ordenador normal,3,0,0,0,100.0
+2026-09-18 11:17:03,deepseek-r1:14b,razonamiento,cómo surgió el cine y cómo cambió la cultura popular del siglo XX,3,0,0,0,100.0
+2026-09-18 11:18:06,deepseek-r1:14b,razonamiento,por qué el Imperio Otomano duró tanto y por qué terminó colapsando,1,0,0,2,33.3
+2026-09-18 11:19:22,deepseek-r1:14b,razonamiento,cómo cambió la sociedad la llegada de la fotografía en el siglo XIX,3,0,0,0,100.0
+2026-09-18 11:20:45,deepseek-r1:14b,razonamiento,cómo surgió el islam y cómo se expandió tan rápido en sus primeros siglos,0,0,3,0,0.0
+2026-09-18 11:21:45,deepseek-r1:14b,razonamiento,qué fue el Holocausto y cómo fue posible que ocurriera en Europa moderna,3,0,0,0,100.0
+2026-09-18 11:23:06,deepseek-r1:14b,razonamiento,cómo funciona el sueño y por qué es tan importante para la salud,2,0,1,0,66.7
+2026-09-18 11:23:52,deepseek-r1:14b,razonamiento,qué es la inteligencia colectiva y cuándo funciona mejor que la individual,2,0,1,0,66.7
+2026-09-18 11:24:55,deepseek-r1:14b,razonamiento,cómo funciona el federalismo y por qué algunos países lo adoptaron y otros no,3,0,0,0,100.0
+2026-09-18 11:26:31,deepseek-r1:14b,razonamiento,cómo cambió la sociedad la llegada de la fotografía en el siglo XIX,1,0,0,2,33.3
+2026-09-18 11:27:31,deepseek-r1:14b,razonamiento,por qué los humanos tenemos miedo a la muerte pero raramente actuamos para evitarla,2,0,1,0,66.7
+2026-09-18 11:28:51,deepseek-r1:14b,razonamiento,qué fue la Revolución Industrial y cómo transformó la vida cotidiana,2,0,1,0,66.7
+2026-09-18 11:29:59,deepseek-r1:14b,razonamiento,cómo afecta el diseño de una ciudad a la salud mental de sus habitantes,3,0,0,0,100.0
+2026-09-18 11:31:08,deepseek-r1:14b,razonamiento,qué diferencia hay entre meteorología y climatología,3,0,0,0,100.0
+2026-09-18 11:32:16,deepseek-r1:14b,razonamiento,cómo afecta el diseño de una ciudad a la salud mental de sus habitantes,2,0,1,0,66.7
+2026-09-18 11:33:31,deepseek-r1:14b,razonamiento,por qué se conduce por la izquierda en algunos países y por la derecha en otros,2,0,1,0,66.7
+2026-09-18 11:34:55,deepseek-r1:14b,razonamiento,cómo afecta el diseño de una ciudad a la salud mental de sus habitantes,3,0,0,0,100.0
+2026-09-18 11:35:56,deepseek-r1:14b,razonamiento,por qué el Imperio Otomano duró tanto y por qué terminó colapsando,2,0,1,0,66.7
+2026-09-18 11:38:46,deepseek-r1:14b,razonamiento,cómo surgió el nacionalismo y por qué fue tan explosivo en el siglo XIX,3,0,0,0,100.0
+2026-09-18 11:40:35,deepseek-r1:14b,razonamiento,qué fue la Guerra de Vietnam y por qué terminó como terminó,3,0,0,0,100.0
+2026-09-18 11:41:13,deepseek-r1:14b,razonamiento,por qué las fake news se propagan más rápido que las noticias verdaderas,2,0,1,0,66.7
+2026-09-18 11:42:31,deepseek-r1:14b,razonamiento,cómo influye el color de una habitación en el comportamiento de quienes la habitan,3,0,0,0,100.0
+2026-09-18 11:43:09,deepseek-r1:14b,razonamiento,por qué se dice que Shakespeare inventó palabras que usamos hoy en día,3,0,0,0,100.0
+2026-09-18 11:43:40,deepseek-r1:14b,razonamiento,por qué nos cuesta tanto cambiar de opinión aunque tengamos pruebas en contra,1,0,0,2,33.3
+2026-09-18 11:44:58,deepseek-r1:14b,razonamiento,qué es el sesgo de confirmación y cómo me afecta sin darme cuenta,2,0,1,0,66.7
+2026-09-18 11:46:06,deepseek-r1:14b,razonamiento,por qué las estrellas titilan y los planetas no,1,0,0,2,33.3
+2026-09-18 11:47:35,deepseek-r1:14b,razonamiento,por qué el siglo XX fue el más violento de la historia registrada,3,0,0,0,100.0
+2026-09-18 11:48:22,deepseek-r1:14b,razonamiento,cómo cambió la sociedad la llegada de la fotografía en el siglo XIX,1,0,0,2,33.3
+2026-09-18 11:49:27,deepseek-r1:14b,razonamiento,por qué la descolonización africana no trajo la estabilidad que se esperaba,3,0,0,0,100.0
+2026-09-18 11:50:55,deepseek-r1:14b,razonamiento,por qué nos cuesta tanto cambiar de opinión aunque tengamos pruebas en contra,2,0,1,0,66.7
+2026-09-18 11:52:01,deepseek-r1:14b,razonamiento,cómo funciona el sistema de recomendación de Netflix o Spotify,0,0,3,0,0.0
+2026-09-18 11:53:09,deepseek-r1:14b,razonamiento,por qué la Revolución Rusa derivó en estalinismo en vez de en la utopía prometida,2,0,1,0,66.7
+2026-09-18 11:54:25,deepseek-r1:14b,razonamiento,qué es la memoria muscular y cómo se desarrolla,3,0,0,0,100.0
+2026-09-18 11:55:10,deepseek-r1:14b,razonamiento,por qué las fake news se propagan más rápido que las noticias verdaderas,3,0,0,0,100.0
+2026-09-18 11:56:01,deepseek-r1:14b,razonamiento,qué es la memoria muscular y cómo se desarrolla,3,0,0,0,100.0
+2026-09-18 11:56:53,deepseek-r1:14b,razonamiento,por qué las estrellas titilan y los planetas no,3,0,0,0,100.0
+2026-09-18 11:58:24,deepseek-r1:14b,razonamiento,qué es el efecto Dunning-Kruger y cómo nos afecta sin darnos cuenta,3,0,0,0,100.0
+2026-09-18 11:59:02,deepseek-r1:14b,razonamiento,por qué las fake news se propagan más rápido que las noticias verdaderas,2,0,1,0,66.7
+2026-09-18 12:07:45,deepcoder:14b,código,qué es el sesgo de confirmación y cómo me afecta sin darme cuenta,3,0,0,0,100.0
+2026-09-18 12:08:42,deepcoder:14b,código,cómo detectar si un contrato o acuerdo tiene cláusulas problemáticas,3,0,0,0,100.0
+2026-09-18 12:09:37,deepcoder:14b,código,cómo recuperar energía después de una semana muy intensa,2,0,1,0,66.7
+2026-09-18 12:10:19,deepcoder:14b,código,qué hacer cuando llevas tiempo procrastinando algo importante,2,0,1,0,66.7
+2026-09-18 12:11:19,deepcoder:14b,código,qué fue la Reforma protestante y cómo rompió la unidad cristiana de Europa,2,0,1,0,66.7
+2026-09-18 12:11:59,qwen2.5-coder:14b,código,cómo influyó la filosofía griega en el pensamiento occidental posterior,1,0,0,2,33.3
+2026-09-18 12:12:35,qwen2.5-coder:14b,código,cómo ayudar a un amigo que está pasando un mal momento sin ser invasivo,1,0,0,2,33.3
+2026-09-18 12:13:07,qwen2.5-coder:14b,código,cómo explicar un problema técnico a alguien que no sabe del tema,1,0,0,2,33.3
+2026-09-18 12:13:54,qwen2.5-coder:14b,código,qué fue el colonialismo y cómo sigue afectando al mundo actual,3,0,0,0,100.0
+2026-09-18 12:14:40,qwen2.5-coder:14b,código,cómo preparar una semana de comidas sin que sea pesado,3,0,0,0,100.0
+2026-09-18 12:16:29,gemma4:12b,narrativa,por qué nos cuesta tanto cambiar de opinión aunque tengamos pruebas en contra,3,0,0,0,100.0
+2026-09-18 12:23:37,gemma4:12b,narrativa,cómo funciona el GPS y cómo sabe dónde estoy,3,0,0,0,100.0
+2026-09-18 12:24:22,gemma4,narrativa,cómo funciona el sueño y por qué es tan importante para la salud,3,0,0,0,100.0
+2026-09-18 12:25:04,gemma4,narrativa,cómo elegir entre dos opciones cuando no tienes información suficiente,3,0,0,0,100.0
+2026-09-18 12:25:49,gemma4,narrativa,cómo manejar una situación incómoda en una reunión social,3,0,0,0,100.0
+2026-09-18 12:26:29,gemma4,narrativa,cómo cambió el mundo la invención de la imprenta,3,0,0,0,100.0
+2026-09-18 12:27:13,gemma4,narrativa,cómo establecer límites con un compañero de trabajo que invade tu espacio,3,0,0,0,100.0
+2026-09-18 12:29:38,gemma3:27b,narrativa,qué es la huella de carbono y cómo puedo reducir la mía de forma realista,3,0,0,0,100.0
+2026-09-18 12:31:58,gemma3:27b,narrativa,cómo mantener una rutina de sueño cuando el trabajo te la rompe,3,0,0,0,100.0
+2026-09-18 12:34:29,gemma3:27b,narrativa,qué es el síndrome del impostor y cómo afecta a personas competentes,3,0,0,0,100.0
+2026-09-18 12:37:05,gemma3:27b,narrativa,qué diferencia hay entre el Renacimiento italiano y el nórdico,3,0,0,0,100.0
+2026-09-18 12:39:45,gemma3:27b,narrativa,cómo detectar si un contrato o acuerdo tiene cláusulas problemáticas,3,0,0,0,100.0
+2026-09-18 12:41:26,qwen3:14b-q4_K_M,narrativa,por qué las estrellas titilan y los planetas no,3,0,0,0,100.0
+2026-09-18 12:43:11,qwen3:14b-q4_K_M,narrativa,por qué la descolonización africana no trajo la estabilidad que se esperaba,3,0,0,0,100.0
+2026-09-18 12:44:55,qwen3:14b-q4_K_M,narrativa,qué fue la Guerra de Vietnam y por qué terminó como terminó,3,0,0,0,100.0
+2026-09-18 12:46:11,qwen3:14b-q4_K_M,narrativa,por qué algunas personas son zurdas,3,0,0,0,100.0
+2026-09-18 12:48:11,qwen3:14b-q4_K_M,narrativa,por qué el Imperio Otomano duró tanto y por qué terminó colapsando,3,0,0,0,100.0
+2026-09-18 13:12:50,qwen3.8:27b-mlx,narrativa,cómo manejar la presión familiar durante las fiestas navideñas,3,0,0,0,100.0
+2026-09-18 13:15:46,qwen3.8:27b-mlx,narrativa,cómo hablar de dinero con la pareja sin que sea una discusión,3,0,0,0,100.0
+2026-09-18 13:18:00,qwen3.8:27b-mlx,narrativa,qué diferencia hay entre meteorología y climatología,3,0,0,0,100.0
+2026-09-18 13:20:30,qwen3.8:27b-mlx,narrativa,qué fue la Guerra de los Treinta Años y cómo rediseñó el mapa de Europa,3,0,0,0,100.0
+2026-09-18 13:22:52,qwen3.8:27b-mlx,narrativa,cómo influyó la filosofía griega en el pensamiento occidental posterior,3,0,0,0,100.0
+2026-09-18 13:24:04,deepseek-r1:14b,razonamiento,cómo funciona una tarjeta de crédito exactamente,3,0,0,0,100.0
+2026-09-18 13:25:09,deepseek-r1:14b,razonamiento,por qué el Imperio Otomano duró tanto y por qué terminó colapsando,3,0,0,0,100.0
+2026-09-18 13:26:33,deepseek-r1:14b,razonamiento,cómo influye la música en el estado de ánimo y la productividad,3,0,0,0,100.0
+2026-09-18 13:28:04,deepseek-r1:14b,razonamiento,qué diferencia hay entre inteligencia artificial machine learning y deep learning,3,0,0,0,100.0
+2026-09-18 13:29:06,deepseek-r1:14b,razonamiento,cómo funciona el GPS y cómo sabe exactamente dónde estás,3,0,0,0,100.0
+2026-09-18 13:30:18,deepseek-r1:14b,razonamiento,qué es la economía circular y en qué se diferencia de simplemente reciclar,2,0,1,0,66.7
+2026-09-18 13:31:03,deepseek-r1:14b,razonamiento,cómo decir que no a un plan sin generar conflicto,2,0,1,0,66.7
+2026-09-18 13:32:22,deepseek-r1:14b,razonamiento,qué es el efecto Dunning-Kruger y cómo nos afecta sin darnos cuenta,3,0,0,0,100.0
+2026-09-18 13:33:54,deepseek-r1:14b,razonamiento,cómo elegir entre quedarte en tu ciudad o mudarte a otra por trabajo,2,0,1,0,66.7
+2026-09-18 13:35:30,deepseek-r1:14b,razonamiento,por qué se conduce por la izquierda en algunos países y por la derecha en otros,3,0,0,0,100.0
+2026-09-18 13:46:04,gemma4,narrativa,cómo manejar la presión familiar durante las fiestas navideñas,3,0,0,0,100.0
+2026-09-18 13:46:31,gemma4,narrativa,cómo afectó la pandemia de gripe de 1918 al fin de la Primera Guerra Mundial,3,0,0,0,100.0
+2026-09-18 13:46:47,gemma4,narrativa,cómo organizar una mudanza sin que sea un caos,3,0,0,0,100.0
+2026-09-18 13:47:02,gemma4,narrativa,qué fue el movimiento sufragista y cómo consiguió el voto femenino,3,0,0,0,100.0
+2026-09-18 13:47:23,gemma4,narrativa,cómo la música ha reflejado los cambios sociales a lo largo de la historia,1,0,0,2,33.3
+2026-09-18 13:49:35,gemma3:27b,narrativa,qué fue la Guerra de Vietnam y por qué terminó como terminó,3,0,0,0,100.0
+2026-09-18 13:51:51,gemma3:27b,narrativa,cómo influyó la crisis del 29 en el surgimiento del fascismo europeo,3,0,0,0,100.0
+2026-09-18 13:53:49,gemma3:27b,narrativa,cómo influye la música en el estado de ánimo y la productividad,3,0,0,0,100.0
+2026-09-18 14:41:16,gemma4:12b,narrativa,qué hacer cuando una reunión se desvía del tema y nadie la conduce,3,0,0,0,100.0
+2026-09-18 14:44:51,gemma4:12b,narrativa,por qué la cultura pop estadounidense domina el mundo desde el siglo XX,2,0,0,1,66.7
+2026-09-18 14:47:01,gemma4,narrativa,cómo funcionaba la esclavitud en la América colonial y por qué fue tan difícil abolirla,3,0,0,0,100.0
+2026-09-18 14:47:16,gemma4,narrativa,por qué algunas personas no pueden tomar lactosa y otras sí sin problema,3,0,0,0,100.0
+2026-09-18 14:47:28,gemma4,narrativa,cómo cambió el mundo la invención de la imprenta,3,0,0,0,100.0
+2026-09-18 14:47:41,gemma4,narrativa,qué es el sesgo de confirmación y cómo me afecta sin darme cuenta,3,0,0,0,100.0
+2026-09-18 14:47:54,gemma4,narrativa,cómo detectar si un contrato o acuerdo tiene cláusulas problemáticas,3,0,0,0,100.0
+2026-09-18 14:49:30,gemma3:27b,narrativa,cómo mantener el contacto con amigos cuando todos tenéis poco tiempo,3,0,0,0,100.0
+2026-09-18 14:51:29,gemma3:27b,narrativa,qué papel tuvieron las mujeres en la historia que los libros suelen ignorar,3,0,0,0,100.0
+2026-09-18 14:53:09,gemma3:27b,narrativa,cómo organizar una mudanza sin que sea un caos,3,0,0,0,100.0
+2026-09-18 14:55:53,gemma3:27b,narrativa,por qué la Revolución Rusa derivó en estalinismo en vez de en la utopía prometida,3,0,0,0,100.0
+2026-09-18 14:58:15,gemma3:27b,narrativa,qué fue la Guerra de los Treinta Años y cómo rediseñó el mapa de Europa,3,0,0,0,100.0
+2026-09-18 14:59:31,qwen3:14b-q4_K_M,narrativa,por qué cayó el Imperio Romano de Occidente,3,0,0,0,100.0
+2026-09-18 15:00:46,qwen3:14b-q4_K_M,narrativa,cómo crear hábitos nuevos que realmente se mantengan,3,0,0,0,100.0
+2026-09-18 15:02:11,qwen3:14b-q4_K_M,narrativa,qué fue el movimiento sufragista y cómo consiguió el voto femenino,3,0,0,0,100.0
+2026-09-18 15:03:23,qwen3:14b-q4_K_M,narrativa,cómo organizarte cuando trabajas desde casa y pierdes el ritmo,3,0,0,0,100.0
+2026-09-18 15:04:35,qwen3:14b-q4_K_M,narrativa,cómo recuperarse de un mal inicio de semana sin que afecte al resto,3,0,0,0,100.0
+2026-09-18 15:28:30,qwen3.8:27b-mlx,narrativa,qué diferencia hay entre inteligencia artificial machine learning y deep learning,2,0,0,1,66.7
+2026-09-18 15:31:20,qwen3.8:27b-mlx,narrativa,cómo influyó la Ruta de la Seda en el intercambio cultural entre civilizaciones,3,0,0,0,100.0
+2026-09-18 15:33:56,qwen3.8:27b-mlx,narrativa,cómo detectar si un contrato o acuerdo tiene cláusulas problemáticas,1,0,0,2,33.3
+2026-09-18 15:36:33,qwen3.8:27b-mlx,narrativa,cómo preparar una semana de comidas sin que sea pesado,3,0,0,0,100.0
+2026-09-18 15:39:19,qwen3.8:27b-mlx,narrativa,cómo organizar una mudanza sin que sea un caos,2,0,0,1,66.7
+2026-09-18 15:46:56,gemma4:12b,narrativa,por qué la cultura pop estadounidense domina el mundo desde el siglo XX,1,0,0,2,33.3
+2026-09-18 15:49:13,gemma4,narrativa,cómo cambió el mundo la invención de la imprenta,3,0,0,0,100.0
+2026-09-18 15:49:31,gemma4,narrativa,por qué me cuesta tanto levantarme por las mañanas aunque haya dormido suficientes horas,3,0,0,0,100.0
+2026-09-18 15:49:50,gemma4,narrativa,cómo preparar el armario para una temporada nueva sin gastar de más,3,0,0,0,100.0
+2026-09-18 15:50:08,gemma4,narrativa,cómo preparar una semana de comidas sin que sea pesado,3,0,0,0,100.0
+2026-09-18 15:50:27,gemma4,narrativa,cómo gestionar una queja formal a una empresa o servicio,3,0,0,0,100.0
+2026-09-18 15:52:12,gemma3:27b,narrativa,qué fue la Ilustración y cómo cambió la forma de pensar en Europa,3,0,0,0,100.0
+2026-09-18 15:53:50,gemma3:27b,narrativa,cómo gestionar el dinero cuando los ingresos son irregulares,3,0,0,0,100.0
+2026-09-18 15:56:04,gemma3:27b,narrativa,cómo preparar un viaje de varios días sin olvidar cosas importantes,3,0,0,0,100.0
+2026-09-18 15:57:50,gemma3:27b,narrativa,qué fue la Revolución Científica del siglo XVII y quiénes la protagonizaron,3,0,0,0,100.0
+2026-09-18 16:00:26,gemma3:27b,narrativa,por qué el Imperio Otomano duró tanto y por qué terminó colapsando,3,0,0,0,100.0
+2026-09-18 16:01:52,qwen3:14b-q4_K_M,narrativa,cómo la música ha reflejado los cambios sociales a lo largo de la historia,3,0,0,0,100.0
+2026-09-18 16:03:07,qwen3:14b-q4_K_M,narrativa,cómo influyó la crisis del 29 en el surgimiento del fascismo europeo,3,0,0,0,100.0
+2026-09-18 16:04:28,qwen3:14b-q4_K_M,narrativa,cómo cambió el mundo la invención de la imprenta,3,0,0,0,100.0
+2026-09-18 16:05:48,qwen3:14b-q4_K_M,narrativa,qué fue la Conquista de América y qué consecuencias tuvo para las poblaciones indígenas,3,0,0,0,100.0
+2026-09-18 16:06:51,qwen3:14b-q4_K_M,narrativa,cómo concentrarse cuando hay muchas distracciones,3,0,0,0,100.0
+2026-09-18 16:30:52,qwen3.8:27b-mlx,narrativa,cómo funciona la empatía y por qué algunas personas la tienen más desarrollada,2,0,0,1,66.7
+2026-09-18 16:33:28,qwen3.8:27b-mlx,narrativa,cómo preparar una entrevista de trabajo en poco tiempo,1,0,0,2,33.3
+2026-09-18 16:36:08,qwen3.8:27b-mlx,narrativa,cómo elegir entre quedarte en tu ciudad o mudarte a otra por trabajo,1,0,0,2,33.3
+2026-09-18 16:38:37,qwen3.8:27b-mlx,narrativa,"cómo negociar algo pequeño (alquiler, precio de un servicio) sin incomodidad",3,0,0,0,100.0
+2026-09-18 16:41:30,qwen3.8:27b-mlx,narrativa,cómo elegir entre dos opciones cuando no tienes información suficiente,3,0,0,0,100.0
+2026-09-18 16:47:30,gemma4:12b,narrativa,por qué algunas personas no pueden tomar lactosa y otras sí sin problema,2,0,0,1,66.7
+2026-09-18 16:51:55,gemma4,narrativa,cómo influyó la filosofía griega en el pensamiento occidental posterior,3,0,0,0,100.0
+2026-09-18 16:52:15,gemma4,narrativa,cómo priorizar cuando todo parece urgente a la vez,3,0,0,0,100.0
+2026-09-18 16:52:37,gemma4,narrativa,por qué se conduce por la izquierda en algunos países y por la derecha en otros,3,0,0,0,100.0
+2026-09-18 16:52:54,gemma4,narrativa,qué diferencia hay entre el Renacimiento italiano y el nórdico,3,0,0,0,100.0
+2026-09-18 16:53:14,gemma4,narrativa,por qué nos cuesta tanto cambiar de opinión aunque tengamos pruebas en contra,3,0,0,0,100.0
+2026-09-18 16:55:11,gemma3:27b,narrativa,qué fueron las Cruzadas y por qué tuvieron tanto impacto duradero,3,0,0,0,100.0
+2026-09-18 18:54:04,gemma4,narrativa,qué diferencia hay entre inteligencia artificial machine learning y deep learning,3,0,0,0,100.0
+2026-09-18 18:54:26,gemma4,narrativa,qué diferencias hay entre las principales religiones abrahámicas,3,0,0,0,100.0
+2026-09-18 18:54:44,gemma4,narrativa,cómo surgió el capitalismo moderno y qué lo diferencia del mercantilismo,3,0,0,0,100.0
+2026-09-18 18:55:01,gemma4,narrativa,cómo gestionar varias tareas del hogar en un solo día de forma eficiente,3,0,0,0,100.0
+2026-09-18 18:55:19,gemma4,narrativa,por qué la Revolución Rusa derivó en estalinismo en vez de en la utopía prometida,3,0,0,0,100.0
+2026-09-18 18:57:38,gemma3:27b,narrativa,qué es el blockchain más allá de las criptomonedas,3,0,0,0,100.0
+2026-09-18 18:59:50,gemma3:27b,narrativa,cómo prepararse para una conversación difícil con alguien cercano,3,0,0,0,100.0
+2026-09-18 19:02:23,gemma3:27b,narrativa,cómo influyó la crisis del 29 en el surgimiento del fascismo europeo,3,0,0,0,100.0
+2026-09-18 19:04:36,gemma3:27b,narrativa,cómo elegir entre dos opciones cuando no tienes información suficiente,3,0,0,0,100.0
+2026-09-18 19:07:19,gemma3:27b,narrativa,qué fue la Guerra de los Treinta Años y cómo rediseñó el mapa de Europa,3,0,0,0,100.0
+2026-09-18 19:08:39,qwen3:14b-q4_K_M,narrativa,qué fueron las Cruzadas y por qué tuvieron tanto impacto duradero,3,0,0,0,100.0
+2026-09-18 19:09:58,qwen3:14b-q4_K_M,narrativa,cómo funciona una tarjeta de crédito exactamente,3,0,0,0,100.0
+2026-09-18 19:11:40,qwen3:14b-q4_K_M,narrativa,qué fue la Revolución Científica del siglo XVII y quiénes la protagonizaron,3,0,0,0,100.0
+2026-09-18 19:13:14,qwen3:14b-q4_K_M,narrativa,cómo funciona el sueño y por qué es tan importante para la salud,3,0,0,0,100.0
+2026-09-18 19:14:43,qwen3:14b-q4_K_M,narrativa,cómo cambió el mundo la invención de la imprenta,2,0,1,0,66.7
+2026-09-18 19:37:46,qwen3.8:27b-mlx,narrativa,cómo crear hábitos nuevos que realmente se mantengan,1,0,0,2,33.3
+2026-09-18 19:40:16,qwen3.8:27b-mlx,narrativa,cómo funciona el sistema de castas y por qué persiste en la India moderna,3,0,0,0,100.0
+2026-09-18 19:42:47,qwen3.8:27b-mlx,narrativa,cómo hablar con un familiar mayor sobre tecnología que no entiende,3,0,0,0,100.0
+2026-09-18 19:45:24,qwen3.8:27b-mlx,narrativa,cómo elegir entre dos opciones cuando no tienes información suficiente,3,0,0,0,100.0
+2026-09-18 19:47:45,qwen3.8:27b-mlx,narrativa,cómo organizar una mudanza sin que sea un caos,3,0,0,0,100.0
+2026-09-18 19:58:38,gemma4,narrativa,cómo influyó la Ruta de la Seda en el intercambio cultural entre civilizaciones,3,0,0,0,100.0
+2026-09-18 19:59:25,gemma4,narrativa,por qué algunas tradiciones culturales persisten aunque ya no tengan sentido práctico,3,0,0,0,100.0
+2026-09-18 20:00:10,gemma4,narrativa,cómo influye la música en el estado de ánimo y la productividad,3,0,0,0,100.0
+2026-09-18 20:00:52,gemma4,narrativa,qué es la inflación y por qué sube el precio de las cosas sin que yo haga nada diferente,3,0,0,0,100.0
+2026-09-18 20:01:13,gemma4,narrativa,qué es el síndrome del impostor y cómo afecta a personas competentes,3,0,0,0,100.0
+2026-09-18 20:04:06,gemma3:27b,narrativa,qué es el blockchain más allá de las criptomonedas,3,0,0,0,100.0
+2026-09-18 20:06:52,gemma3:27b,narrativa,qué diferencia hay entre una habilidad blanda y una dura y cuál importa más hoy,3,0,0,0,100.0
+2026-09-18 20:09:25,gemma3:27b,narrativa,cómo enseñar algo a alguien sin que lo sienta como una clase,3,0,0,0,100.0
+2026-09-18 20:12:32,gemma3:27b,narrativa,cómo detectar si un contrato o acuerdo tiene cláusulas problemáticas,3,0,0,0,100.0
+2026-09-18 20:15:07,gemma3:27b,narrativa,qué diferencia hay entre ser introvertido y ser tímido,3,0,0,0,100.0
+2026-09-19 08:57:34,deepcoder:14b,código,qué fueron las Cruzadas y por qué tuvieron tanto impacto duradero,2,0,1,0,66.7
+2026-09-19 08:58:40,deepcoder:14b,código,cómo funciona una vacuna de ARN mensajero,1,0,2,0,33.3
+2026-09-19 08:59:54,deepcoder:14b,código,qué fue el Renacimiento del Harlem y cómo influyó en la cultura afroamericana,3,0,0,0,100.0
+2026-09-19 09:00:50,deepcoder:14b,código,por qué el tiempo parece pasar más rápido cuando somos adultos que cuando éramos niños,3,0,0,0,100.0
+2026-09-19 09:01:41,deepcoder:14b,código,cómo gestionar el estrés antes de una decisión importante,2,0,1,0,66.7
+2026-09-19 09:02:27,qwen2.5-coder:14b,código,cómo surgió el capitalismo moderno y qué lo diferencia del mercantilismo,3,0,0,0,100.0
+2026-09-19 09:03:21,qwen2.5-coder:14b,código,por qué la cultura pop estadounidense domina el mundo desde el siglo XX,3,0,0,0,100.0
+2026-09-19 09:04:07,qwen2.5-coder:14b,código,cómo funciona la empatía a nivel neurológico y cuáles son sus límites,1,0,0,2,33.3
+2026-09-19 09:05:02,qwen2.5-coder:14b,código,cómo influyó la Ruta de la Seda en el intercambio cultural entre civilizaciones,1,0,0,2,33.3
+2026-09-19 09:05:35,qwen2.5-coder:14b,código,cómo funciona el federalismo y por qué algunos países lo adoptaron y otros no,3,0,0,0,100.0
+2026-09-19 09:12:44,gemma4:12b,narrativa,qué es la resiliencia y cómo se desarrolla más allá de las frases motivacionales,2,0,0,1,66.7
+2026-09-19 09:14:56,gemma4,narrativa,qué fue el Imperio Mongol y por qué fue el mayor de la historia terrestre,3,0,0,0,100.0
+2026-09-19 09:15:13,gemma4,narrativa,por qué la gente recuerda mejor las experiencias que las cosas materiales,3,0,0,0,100.0
+2026-09-19 09:15:28,gemma4,narrativa,cómo conciliar el trabajo con el cuidado de hijos pequeños,3,0,0,0,100.0
+2026-09-19 09:15:52,gemma4,narrativa,cómo funciona el miedo y cuándo deja de ser útil para convertirse en fobia,3,0,0,0,100.0
+2026-09-19 09:16:11,gemma4,narrativa,cómo recuperarse de un mal inicio de semana sin que afecte al resto,3,0,0,0,100.0
+2026-09-19 09:18:44,gemma3:27b,narrativa,cómo hacer frente a una racha de gastos imprevistos inesperados,3,0,0,0,100.0
+2026-09-19 09:20:49,gemma3:27b,narrativa,cómo hacer ejercicio de forma constante cuando no tienes motivación,3,0,0,0,100.0
+2026-09-19 09:22:35,gemma3:27b,narrativa,qué hacer cuando una reunión se desvía del tema y nadie la conduce,3,0,0,0,100.0
+2026-09-19 09:24:58,gemma3:27b,narrativa,por qué algunas tradiciones culturales persisten aunque ya no tengan sentido práctico,3,0,0,0,100.0
+2026-09-19 20:04:30,deepseek-r1:14b,razonamiento,qué es la atención (attention) y por qué fue tan importante en los Transformers,3,0,0,0,100.0
+2026-09-19 20:05:33,deepseek-r1:14b,razonamiento,diferencia entre un modelo denso y un modelo Mixture of Experts (MoE),3,0,0,0,100.0
+2026-09-19 20:07:22,deepseek-r1:14b,razonamiento,por qué el cielo es azul pero el sol parece amarillo o rojo al atardecer,3,0,0,0,100.0
+2026-09-19 20:08:19,deepseek-r1:14b,razonamiento,por qué el cielo es azul pero el sol parece amarillo o rojo al atardecer,0,0,0,3,0.0
+2026-09-19 20:09:27,deepseek-r1:14b,razonamiento,qué fue el colonialismo y cómo sigue afectando al mundo actual,1,0,2,0,33.3
+2026-09-19 20:10:32,deepseek-r1:14b,razonamiento,cómo funciona la autenticación con tokens JWT y cuáles son sus riesgos,3,0,0,0,100.0
+2026-09-19 20:11:44,deepseek-r1:14b,razonamiento,qué es una expresión regular y cómo se usa para validar texto,3,0,0,0,100.0
+2026-09-19 20:13:32,deepseek-r1:14b,razonamiento,qué es el mixed precision training (bf16/fp16) y qué ventaja da,3,0,0,0,100.0
+2026-09-19 20:14:47,deepseek-r1:14b,razonamiento,qué fue la Revolución Verde y qué consecuencias tuvo para la agricultura mundial,1,0,2,0,33.3
+2026-09-19 20:15:58,deepseek-r1:14b,razonamiento,qué es la refactorización y cómo hacerla sin romper el código existente,1,0,2,0,33.3
+2026-09-19 20:16:58,deepseek-r1:14b,razonamiento,cómo funciona el sistema inmunitario cuando detecta una infección,2,0,1,0,66.7
+2026-09-19 20:18:01,deepseek-r1:14b,razonamiento,qué es la programación reactiva y en qué se diferencia de la tradicional,3,0,0,0,100.0
+2026-09-19 20:18:46,deepseek-r1:14b,razonamiento,cómo afectó la pandemia de gripe de 1918 al fin de la Primera Guerra Mundial,3,0,0,0,100.0
+2026-09-19 20:19:41,deepseek-r1:14b,razonamiento,cómo funciona el beam search frente al muestreo aleatorio en generación de texto,3,0,0,0,100.0
+2026-09-19 20:20:47,deepseek-r1:14b,razonamiento,qué es un puntero y por qué puede ser peligroso en lenguajes como C,3,0,0,0,100.0
+2026-09-19 20:21:28,deepseek-r1:14b,razonamiento,cómo funciona la digestión de los alimentos desde la boca hasta la absorción,3,0,0,0,100.0
+2026-09-19 20:22:27,deepseek-r1:14b,razonamiento,diferencia entre una API REST y una API GraphQL y cuándo usar cada una,3,0,0,0,100.0
+2026-09-19 20:23:15,deepseek-r1:14b,razonamiento,qué es el análisis estático de código y qué problemas detecta,3,0,0,0,100.0
+2026-09-19 20:24:44,deepseek-r1:14b,razonamiento,cómo surgió el nacionalismo y por qué fue tan explosivo en el siglo XIX,2,0,1,0,66.7
+2026-09-19 20:25:50,deepseek-r1:14b,razonamiento,qué fue el movimiento sufragista y cómo consiguió el voto femenino,2,0,1,0,66.7
+2026-09-19 20:27:26,deepseek-r1:14b,razonamiento,por qué las estaciones del año existen y cómo varían según la latitud,2,0,1,0,66.7
+2026-09-19 20:28:30,deepseek-r1:14b,razonamiento,cómo funciona la memoria a corto y largo plazo en el cerebro,2,0,1,0,66.7
+2026-09-19 20:29:54,deepseek-r1:14b,razonamiento,cómo cambió el mundo la invención de la imprenta,3,0,0,0,100.0
+2026-09-19 20:31:07,deepseek-r1:14b,razonamiento,cómo implementar una cola de prioridad y para qué se usa,1,0,0,2,33.3
+2026-09-19 20:32:28,deepseek-r1:14b,razonamiento,por qué el espacio es prácticamente silencioso aunque tenga explosiones,1,0,0,2,33.3
+2026-09-19 20:34:24,deepseek-r1:14b,razonamiento,diferencia entre compilación e interpretación de código,3,0,0,0,100.0
+2026-09-19 20:35:33,deepseek-r1:14b,razonamiento,diferencia entre un dataset sintético generado por IA y uno anotado por humanos,3,0,0,0,100.0
+2026-09-19 20:36:48,deepseek-r1:14b,razonamiento,cómo funcionaba la esclavitud en la América colonial y por qué fue tan difícil abolirla,0,0,1,2,0.0
