@@ -104,4 +104,4 @@ Antes de abrir un issue, revisa la sección 15 ("Solución de problemas comunes"
 
 ## Licencia
 
-*(Pendiente — añade aquí la licencia que quieras usar antes de publicar el repositorio.)*
+*Apache 2.0*
